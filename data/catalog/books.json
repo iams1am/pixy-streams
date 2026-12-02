@@ -17473,8 +17473,8 @@
       "year": 1888,
       "score": null,
       "overview": "\"The Republic\" by Plato is a Socratic dialogue written around 375 BC. Through conversations between Socrates and various Athenians, the work explores the meaning of justice and whether the just person is happier than the unjust. Socrates examines existing forms of government and proposes an ideal city-state ruled by philosopher-kings. The dialogue ranges across profound questions: the nature of the soul, the role of poetry, love, aging, and the purpose of political power itself.",
-      "poster": "",
-      "poster_small": "",
+      "poster": "https://covers.openlibrary.org/b/id/15223028-L.jpg",
+      "poster_small": "https://covers.openlibrary.org/b/id/15223028-M.jpg",
       "backdrop": "",
       "accent": "",
       "genres": [
@@ -17508,7 +17508,7 @@
       "rights": "Public domain in the USA (Project Gutenberg)",
       "ol_checked_at": "2026-12-02T03:36:02.821Z",
       "ol_matcher": 2,
-      "ol_cover_id": 0,
+      "ol_cover_id": 15223028,
       "ol_key": "/works/OL380265W"
     },
     {

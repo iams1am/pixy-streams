@@ -29,7 +29,7 @@ const COVER_MATCHER_VERSION = 2;
    scan of the same work, while 0 keeps the typographic fallback (or LibriVox
    album art). Recheck before removing an entry. */
 const COVER_OVERRIDES = new Map([
-  [1497, 0], // blank library binding
+  [1497, 15223028], // blank library binding; use the 2019 edition jacket
   [6593, 14980965], // blank cloth scan; use the 1963 edition jacket
   [8492, 15282245], // blank white scan; use the 2015 edition jacket
   [63469, 0], // blank cloth scan
