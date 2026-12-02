@@ -24,6 +24,18 @@ const OPEN_LIBRARY_COVERS = "https://covers.openlibrary.org/b/id";
 const COVER_LOOKUPS = 220;
 const COVER_CACHE_DAYS = 90;
 const COVER_MATCHER_VERSION = 2;
+/* Open Library's first hit is sometimes a blank scan, a library binding or
+   another book's jacket. Keyed by Gutenberg id: a cover id swaps in a better
+   scan of the same work, while 0 keeps the typographic fallback (or LibriVox
+   album art). Recheck before removing an entry. */
+const COVER_OVERRIDES = new Map([
+  [1497, 0], // blank library binding
+  [6593, 14980965], // blank cloth scan; use the 1963 edition jacket
+  [8492, 15282245], // blank white scan; use the 2015 edition jacket
+  [63469, 0], // blank cloth scan
+  [78009, 0], // blank cloth scan
+  [78053, 0], // cover belongs to another book
+]);
 const SPACING_MS = 700;
 const GUTENDEX_TIMEOUT_MS = 30_000;
 /* Popular English pages are cached by Gutendex and answer in well under a
@@ -349,6 +361,12 @@ export async function booksCatalog({ fetchJson, sleep, previous }) {
     if (hit.cover) {
       item.poster = `${OPEN_LIBRARY_COVERS}/${hit.cover}-L.jpg`;
       item.poster_small = `${OPEN_LIBRARY_COVERS}/${hit.cover}-M.jpg`;
+    }
+    if (COVER_OVERRIDES.has(item.gutenberg_id)) {
+      const replacement = COVER_OVERRIDES.get(item.gutenberg_id);
+      item.poster = replacement ? `${OPEN_LIBRARY_COVERS}/${replacement}-L.jpg` : "";
+      item.poster_small = replacement ? `${OPEN_LIBRARY_COVERS}/${replacement}-M.jpg` : "";
+      item.ol_cover_id = replacement;
     }
     // A first-publication year after the author's death usually means a later
     // edition or translation matched; keep it out of the metadata then.
