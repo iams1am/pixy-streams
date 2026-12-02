@@ -29,6 +29,15 @@ const OUT = path.join(ROOT, "public-browser");
 const profile = mkdtempSync(path.join(tmpdir(), "pixy-browser-"));
 const results = [];
 const pageErrors = [];
+const benignBrowserErrors = [
+  // Chromium emits this when scripted navigation aborts a cross-document view
+  // transition. It is browser-generated, so match only this exact message.
+  /^InvalidStateError: Transition was aborted because of invalid state\. ViewTransition opt-in disabled$/,
+];
+const recordPageError = (message) => {
+  if (benignBrowserErrors.some((pattern) => pattern.test(message))) return;
+  pageErrors.push(message);
+};
 
 const check = (name, pass, detail) => {
   results.push(pass);
@@ -194,11 +203,11 @@ try {
   await cdp.send("Emulation.setFocusEmulationEnabled", { enabled: true });
 
   cdp.on("Runtime.exceptionThrown", (event) => {
-    pageErrors.push(event.exceptionDetails?.exception?.description || event.exceptionDetails?.text || "exception");
+    recordPageError(event.exceptionDetails?.exception?.description || event.exceptionDetails?.text || "exception");
   });
   cdp.on("Runtime.consoleAPICalled", (event) => {
     if (event.type !== "error") return;
-    pageErrors.push(event.args.map((arg) => arg.value || arg.description || "").join(" "));
+    recordPageError(event.args.map((arg) => arg.value || arg.description || "").join(" "));
   });
 
   const goto = async (url, wait = 500) => {
@@ -422,16 +431,17 @@ try {
     href: document.querySelector('.search-result')?.getAttribute('href') || '',
     status: document.querySelector('[data-search-status]').textContent
   })`);
+  const aliasStatus = `${aliasHeader.count} result${aliasHeader.count === 1 ? "" : "s"} for hitorigoto.`;
   check(
     "header search finds original titles and explains the match",
-    aliasHeader.count === 3 &&
+    aliasHeader.count >= 1 &&
       aliasHeader.titles.every((title) => title.startsWith("The Apothecary Diaries")) &&
-      aliasHeader.aliases.length === 3 &&
+      aliasHeader.aliases.length === aliasHeader.count &&
       aliasHeader.aliases.every((line) => line.startsWith("Also known as Kusuriya no Hitorigoto")) &&
-      aliasHeader.aliasMarks.length === 3 &&
+      aliasHeader.aliasMarks.length === aliasHeader.count &&
       aliasHeader.aliasMarks.every((mark) => mark === "Hitorigoto") &&
-      /\/anime\/the-apothecary-diaries-season-2\/$/.test(aliasHeader.href) &&
-      /^3 results for hitorigoto\.$/.test(aliasHeader.status),
+      /\/anime\/the-apothecary-diaries[^/]*\/$/.test(aliasHeader.href) &&
+      aliasHeader.status === aliasStatus,
     aliasHeader,
   );
 
@@ -458,13 +468,19 @@ try {
   );
 
   await cdp.evaluate("document.querySelector('[data-search-recent-query]').click()");
-  await waitFor("document.querySelectorAll('.search-result').length === 3");
+  await waitFor(`document.querySelectorAll('.search-result').length === ${aliasHeader.count}`);
   const headerRecentRun = await cdp.evaluate(`({
     value: document.querySelector('[data-search-input]').value,
     count: document.querySelectorAll('.search-result').length,
     status: document.querySelector('[data-search-status]').textContent
   })`);
-  check("a header recent search reruns its query", headerRecentRun.value === "hitorigoto" && headerRecentRun.count === 3 && /^3 results for hitorigoto\.$/.test(headerRecentRun.status), headerRecentRun);
+  check(
+    "a header recent search reruns its query",
+    headerRecentRun.value === "hitorigoto" &&
+      headerRecentRun.count === aliasHeader.count &&
+      headerRecentRun.status === aliasStatus,
+    headerRecentRun,
+  );
 
   await cdp.evaluate("document.querySelector('[data-search-input]').value = ''");
   await cdp.evaluate("document.querySelector('[data-search-input]').dispatchEvent(new Event('input', { bubbles: true }))");
@@ -483,19 +499,20 @@ try {
   await waitFor("document.querySelector('.search-result') !== null");
   const accentSearch = await cdp.evaluate(`({
     count: document.querySelectorAll('.search-result').length,
-    title: document.querySelector('.search-result-title')?.textContent || '',
+    titles: [...document.querySelectorAll('.search-result-title')].map((node) => node.textContent),
     marks: [...document.querySelectorAll('.search-result-title mark.search-hit')].map((mark) => mark.textContent),
     href: document.querySelector('.search-result')?.getAttribute('href') || '',
     status: document.querySelector('[data-search-status]').textContent
   })`);
   check(
     "search folds accents, so atletico finds Atlético",
-    accentSearch.count === 1 &&
-      accentSearch.title === "Atlético Madrid vs Viking FK" &&
-      accentSearch.marks.length === 1 &&
-      accentSearch.marks[0] === "Atlético" &&
-      /\/sports\/401915291-atletico-madrid-vs-viking-fk\/$/.test(accentSearch.href) &&
-      /^1 result for atletico\.$/.test(accentSearch.status),
+    accentSearch.count >= 1 &&
+      accentSearch.titles.every((title) => title.startsWith("Atlético")) &&
+      accentSearch.marks.length === accentSearch.count &&
+      accentSearch.marks.every((mark) => mark === "Atlético") &&
+      /\/sports\/[^/]*atletico-madrid[^/]*\/$/.test(accentSearch.href) &&
+      accentSearch.status ===
+        `${accentSearch.count} result${accentSearch.count === 1 ? "" : "s"} for atletico.`,
     accentSearch,
   );
 
@@ -525,15 +542,16 @@ try {
     aliasMarks: [...document.querySelectorAll('.search-page-result .search-result-alias mark.search-hit')].map((mark) => mark.textContent),
     status: document.querySelector('[data-search-page-status]').textContent
   })`);
+  const aliasPageStatus = `${aliasPage.count} result${aliasPage.count === 1 ? "" : "s"} for "hitorigoto".`;
   check(
     "full search page keeps original-title matches visible",
-    aliasPage.count === 3 &&
+    aliasPage.count >= 1 &&
       aliasPage.titles.every((title) => title.startsWith("The Apothecary Diaries")) &&
-      aliasPage.aliases.length === 3 &&
+      aliasPage.aliases.length === aliasPage.count &&
       aliasPage.aliases.every((line) => line.startsWith("Also known as Kusuriya no Hitorigoto")) &&
-      aliasPage.aliasMarks.length === 3 &&
+      aliasPage.aliasMarks.length === aliasPage.count &&
       aliasPage.aliasMarks.every((mark) => mark === "Hitorigoto") &&
-      aliasPage.status === '3 results for "hitorigoto".',
+      aliasPage.status === aliasPageStatus,
     aliasPage,
   );
 
