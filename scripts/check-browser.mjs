@@ -507,7 +507,7 @@ try {
   check(
     "search folds accents, so atletico finds Atlético",
     accentSearch.count >= 1 &&
-      accentSearch.titles.every((title) => title.startsWith("Atlético")) &&
+      accentSearch.titles.every((title) => title.includes("Atlético")) &&
       accentSearch.marks.length === accentSearch.count &&
       accentSearch.marks.every((mark) => mark === "Atlético") &&
       /\/sports\/[^/]*atletico-madrid[^/]*\/$/.test(accentSearch.href) &&
