@@ -5,9 +5,9 @@ title = "Pixy Streams"
 theme = "alert"
 
 [params]
-  description = "Discover movies, TV series, anime and live sport in one place."
-  tagline = "Movies, TV, anime and sport - all in one place"
-  keywords = "movies, TV, series, anime, sport, streaming, watch online, trailers, where to watch"
+  description = "Free, open-source streaming discovery: movies, TV, anime, books, audiobooks and live sport in one place."
+  tagline = "Movies, TV, anime, books and sport - all in one place"
+  keywords = "free movies, public domain films, TV, series, anime, free books, audiobooks, sport, streaming, where to watch"
   author = "Pixy Streams"
   logoText = "Pixy"
   logoAccent = "Streams"
@@ -17,6 +17,7 @@ theme = "alert"
 
   # Brand
   themeColor = "#ff6b35"
+  themeColorDark = "#07080b"
 
   # Social / contact
   github = "https://github.com/iams1am/pixy-streams"
@@ -26,6 +27,34 @@ theme = "alert"
 
   # Feature flags (used by templates)
   showAttribution = true
+
+# Content Security Policy host allowlists (see layouts/_partials/security-headers.html).
+# scripts/check-site.mjs fails the build if a page loads from a host not listed here.
+[params.security]
+  imgHosts = [
+    "https://image.tmdb.org",
+    "https://s4.anilist.co",
+    "https://static.tvmaze.com",
+    "https://archive.org",
+    "https://*.archive.org",
+    "https://a.espncdn.com",
+    "https://*.thesportsdb.com",
+    "https://i.ytimg.com",
+    "https://upload.wikimedia.org",
+    "https://covers.openlibrary.org",
+    "https://images-assets.nasa.gov",
+  ]
+  mediaHosts = [
+    "https://archive.org",
+    "https://*.archive.org",
+    "https://images-assets.nasa.gov",
+  ]
+  frameHosts = [
+    "https://www.youtube-nocookie.com",
+    "https://www.youtube.com",
+    "https://archive.org",
+    "https://player.vimeo.com",
+  ]
 
 # Main navigation menu
 [[menu.main]]
@@ -118,19 +147,21 @@ theme = "alert"
   weight = 3
 
 [[menu.main]]
-  name = "Watch Free"
-  url = "/watch/"
+  identifier = "books"
+  name = "Books"
+  url = "/books/"
   weight = 6
+
+[[menu.main]]
+  name = "Watch free"
+  url = "/watch/"
+  weight = 7
 
 [[menu.main]]
   name = "My List"
   url = "/my-list/"
-  weight = 7
-
-[[menu.main]]
-  name = "About"
-  url = "/about/"
   weight = 8
+
 
 [markup]
   [markup.goldmark]
@@ -162,5 +193,12 @@ theme = "alert"
 [outputFormats.calendar]
   mediaType = "text/calendar"
   baseName = "event"
+  isPlainText = true
+  notAlternative = true
+
+# One combined feed of upcoming fixtures, suitable for calendar subscriptions.
+[outputFormats.fixtures]
+  mediaType = "text/calendar"
+  baseName = "calendar"
   isPlainText = true
   notAlternative = true

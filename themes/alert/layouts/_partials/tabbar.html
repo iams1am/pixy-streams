@@ -1,0 +1,33 @@
+{{- /* Mobile tab bar, like a streaming app. Shown below 768px; the header
+       drawer still carries the full navigation. Current-page state is
+       computed at build time, the same way as the header. */ -}}
+{{- $here := .RelPermalink -}}
+{{- $tabs := slice
+  (dict "label" "Home" "url" "/" "icon" "home" "exact" true)
+  (dict "label" "Search" "url" "/search/" "icon" "search")
+  (dict "label" "Free" "url" "/watch/" "icon" "play")
+  (dict "label" "Books" "url" "/books/" "icon" "book")
+  (dict "label" "My List" "url" "/my-list/" "icon" "list") -}}
+<nav class="tabbar" aria-label="Quick navigation">
+  {{- range $tabs }}
+  {{- $href := partial "link.html" .url }}
+  {{- $current := false }}
+  {{- if .exact }}{{ $current = eq $here $href }}{{ else }}{{ $current = hasPrefix $here $href }}{{ end }}
+  <a class="tabbar-link" href="{{ $href }}"{{ if $current }} aria-current="page"{{ end }}>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      {{- if eq .icon "home" }}
+      <path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h5v-6h4v6h5V9.5"></path>
+      {{- else if eq .icon "search" }}
+      <circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      {{- else if eq .icon "play" }}
+      <rect x="2.5" y="4" width="19" height="16" rx="3"></rect><path d="m10 9 5 3-5 3z"></path>
+      {{- else if eq .icon "book" }}
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+      {{- else }}
+      <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"></path>
+      {{- end }}
+    </svg>
+    <span>{{ .label }}</span>
+  </a>
+  {{- end }}
+</nav>

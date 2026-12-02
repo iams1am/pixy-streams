@@ -38,6 +38,8 @@ import {
   SPORTS_GROUP_LABELS,
 } from "./lib/sports-model.mjs";
 import { formatDay, formatRuntime, isoDate, shorten, slugify, stripHtml, uniqueSlugFactory } from "./lib/text-utils.mjs";
+import { tvmazeSeriesCatalog } from "./sources/tvmaze.mjs";
+import { booksCatalog } from "./sources/books.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -133,7 +135,7 @@ function retryAfterMs(value) {
 }
 
 async function fetchJson(url, options = {}) {
-  const { retries = 2, backoff = 1200, ...init } = options;
+  const { retries = 2, backoff = 1200, timeoutMs = TIMEOUT_MS, ...init } = options;
   let lastError;
 
   for (let attempt = 1; attempt <= retries; attempt++) {
@@ -145,7 +147,7 @@ async function fetchJson(url, options = {}) {
           Accept: "application/json",
           ...(init.headers || {}),
         },
-        signal: AbortSignal.timeout(TIMEOUT_MS),
+        signal: AbortSignal.timeout(timeoutMs),
       });
       if (!res.ok) {
         const error = new Error(`${res.status} ${res.statusText}`);
@@ -915,7 +917,9 @@ async function enrichSeries(items, previous) {
 
 async function seriesCatalog() {
   if (!TMDB_KEY && !TMDB_TOKEN) {
-    throw new Error("no TMDB credentials (set TMDB_API_KEY or TMDB_READ_TOKEN)");
+    // No TMDB key: TVmaze needs none and still gives posters, backdrops,
+    // ratings and episode guides. TMDB takes over as soon as a key is set.
+    return tvmazeSeriesCatalog({ fetchJson, sleep, previous: await existing("series"), userAgent: UA });
   }
 
   const [genres, trending, topRated, onTheAir] = await Promise.all([
@@ -1318,6 +1322,7 @@ async function main() {
     { name: "movies", run: moviesCatalog },
     { name: "series", run: seriesCatalog },
     { name: "sports", run: sportsCatalog },
+    { name: "books", run: (previous) => booksCatalog({ fetchJson, sleep, previous }) },
   ].filter((job) => wants(job.name));
 
   let live = 0;

@@ -1,0 +1,18 @@
+{{- /* Turns an official YouTube trailer URL into a privacy-enhanced embed URL
+       (youtube-nocookie.com). Anything else returns an empty string, so a
+       non-YouTube trailer simply opens in a new tab instead of the dialog. */ -}}
+{{- $url := . | default "" -}}
+{{- $id := "" -}}
+{{- with findRESubmatch `^https?://(?:www\.|m\.)?youtube\.com/watch\?(?:[^#]*&)?v=([A-Za-z0-9_-]{11})` $url 1 -}}
+  {{- $id = index (index . 0) 1 -}}
+{{- end -}}
+{{- if not $id -}}
+  {{- with findRESubmatch `^https?://youtu\.be/([A-Za-z0-9_-]{11})` $url 1 -}}
+    {{- $id = index (index . 0) 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- $embed := "" -}}
+{{- with $id -}}
+  {{- $embed = printf "https://www.youtube-nocookie.com/embed/%s?autoplay=1&rel=0" . -}}
+{{- end -}}
+{{- return $embed -}}

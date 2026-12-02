@@ -1,0 +1,49 @@
+{{ define "main" }}
+<div class="page-header">
+  <div class="container">
+    <p class="hero-eyebrow">Free books · Public domain</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.description }}<p class="page-description">{{ . }}</p>{{ end }}
+  </div>
+</div>
+
+{{ $catalog := site.Data.catalog.books }}
+{{ if $catalog }}
+  <div class="container">{{ partial "catalogue-freshness.html" (dict "catalog" $catalog "maxAge" 90 "partialNote" "Partial refresh: part of the Gutenberg list was unavailable this build and will fill in on a later one.") }}</div>
+
+  {{ partial "category-filter.html" (dict "items" $catalog.items) }}
+
+  {{ partial "rail.html" (dict
+    "id" "audiobooks"
+    "title" "Listen free"
+    "subtitle" "Audiobooks read by LibriVox volunteers, playing right here"
+    "items" (partial "catalog-items.html" (dict "items" $catalog.items "list" "audiobooks" "limit" 24))) }}
+
+  {{ range $catalog.shelves }}
+    {{ $subtitle := cond (eq .list "popular") "The most-downloaded books on Project Gutenberg" (printf "Free %s books from Project Gutenberg" (lower .label)) }}
+    {{ partial "rail.html" (dict
+      "id" .list
+      "title" .label
+      "subtitle" $subtitle
+      "items" (partial "catalog-items.html" (dict "items" $catalog.items "list" .list "limit" 20))) }}
+  {{ end }}
+
+  {{ partial "catalog-grid.html" (dict
+    "id" "all-books"
+    "items" $catalog.items
+    "title" "All books"
+    "subtitle" "Every book in this build, most downloaded first"
+    "sorts" (slice
+      (dict "value" "default" "label" "Most downloaded")
+      (dict "value" "title" "label" "A to Z"))) }}
+{{ end }}
+
+{{ with .Content }}
+<section class="mission-section">
+  <div class="container">
+    <h2>About the book library</h2>
+    <div class="mission-content">{{ . }}</div>
+  </div>
+</section>
+{{ end }}
+{{ end }}

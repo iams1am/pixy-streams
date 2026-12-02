@@ -1,19 +1,20 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.LanguageCode }}" dir="{{ or site.Language.LanguageDirection `ltr` }}" data-theme="light">
+<html lang="{{ site.Language.LanguageCode }}" dir="{{ or site.Language.LanguageDirection `ltr` }}" data-theme="dark">
 <head>
   {{ partial "head.html" . }}
   {{ partial "head/css.html" . }}
 </head>
-<body>
+<body class="kind-{{ .Kind }} type-{{ .Type }}">
   <a class="skip-link" href="#main-content">Skip to content</a>
   {{ partial "header.html" . }}
-  
+
   <main id="main-content">
     {{ block "main" . }}{{ end }}
   </main>
-  
+
   {{ partial "footer.html" . }}
-  
+  {{ partial "tabbar.html" . }}
+
   {{ partial "head/js.html" . }}
 </body>
 </html>

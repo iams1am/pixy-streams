@@ -1,0 +1,38 @@
+{{- /* Security policy for a static host. GitHub Pages cannot send custom
+       response headers, so the Content Security Policy and referrer policy are
+       delivered as <meta> tags. Host allowlists live in hugo.toml under
+       [params.security]; scripts/check-site.mjs fails the build if a page loads
+       an image, media file or frame from a host that is not listed.
+
+       Not available through <meta>: frame-ancestors, HSTS and report-to. Add
+       them as real headers if the site moves behind a CDN or custom domain. */ -}}
+{{- $sec := site.Params.security | default dict -}}
+{{- $img := slice "'self'" -}}
+{{- range ($sec.imgHosts | default slice) }}{{ $img = $img | append . }}{{ end -}}
+{{- $media := slice "'self'" -}}
+{{- range ($sec.mediaHosts | default slice) }}{{ $media = $media | append . }}{{ end -}}
+{{- $frames := slice "'self'" -}}
+{{- range ($sec.frameHosts | default slice) }}{{ $frames = $frames | append . }}{{ end -}}
+{{- $policy := slice
+  "default-src 'self'"
+  "script-src 'self'"
+  "style-src 'self' 'unsafe-inline'"
+  (printf "img-src %s" (delimit $img " "))
+  (printf "media-src %s" (delimit $media " "))
+  (printf "frame-src %s" (delimit $frames " "))
+  "font-src 'self'"
+  "connect-src 'self'"
+  "manifest-src 'self'"
+  "worker-src 'self'"
+  "object-src 'none'"
+  "base-uri 'self'"
+  "form-action 'self'"
+-}}
+{{- if hugo.IsProduction -}}
+  {{- /* DOM XSS sinks (innerHTML and friends) refuse plain strings in
+         browsers that support Trusted Types. The site's scripts build DOM
+         nodes with createElement/textContent, so no policy is needed. */ -}}
+  {{- $policy = $policy | append "require-trusted-types-for 'script'" "trusted-types 'none'" -}}
+{{- end }}
+<meta http-equiv="Content-Security-Policy" content="{{ delimit $policy "; " }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">

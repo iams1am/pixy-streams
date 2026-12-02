@@ -1,10 +1,13 @@
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
-      <div class="footer-section">
-        <h2>{{ site.Title }}</h2>
+      <div class="footer-section footer-brand">
+        <a href="{{ "" | relURL }}" class="logo" aria-label="{{ site.Title }} home">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span class="logo-text">{{ site.Params.logoText | default "Pixy" }}<span class="logo-accent">{{ site.Params.logoAccent | default "Streams" }}</span></span>
+        </a>
         <p>{{ site.Params.description }}</p>
-        <p class="footer-tagline">{{ site.Params.tagline }}</p>
+        <p class="footer-tagline">Free to use, open source, no accounts and no tracking. Full-length titles play here only when their rights are on record; everything else links to the service that holds them.</p>
       </div>
 
       <div class="footer-section">
@@ -13,6 +16,7 @@
           {{ range site.Menus.main }}
           <li><a href="{{ .URL }}">{{ .Name }}</a></li>
           {{ end }}
+          <li><a href="{{ partial "link.html" "/genres/" }}">Genres</a></li>
           <li><a href="{{ partial "link.html" "/search/" }}">Search</a></li>
         </ul>
       </div>
@@ -20,34 +24,35 @@
       <div class="footer-section">
         <h2>Data &amp; credits</h2>
         <ul class="footer-links">
-          <li><a href="https://www.themoviedb.org/" target="_blank" rel="noopener">Movie &amp; TV data: TMDB</a></li>
-          <li><a href="https://anilist.co/" target="_blank" rel="noopener">Anime data: AniList</a></li>
-          <li><a href="https://www.espn.com/" target="_blank" rel="noopener">Fixtures: ESPN scoreboards</a></li>
-          <li><a href="https://www.thesportsdb.com/" target="_blank" rel="noopener">Sports backup: TheSportsDB</a></li>
-          {{ with site.Params.github }}
-          <li><a href="{{ . }}" target="_blank" rel="noopener">Source on GitHub</a></li>
-          {{ end }}
+          <li><a href="https://www.themoviedb.org/" rel="noopener noreferrer" target="_blank">Films and TV: TMDB</a></li>
+          <li><a href="https://www.tvmaze.com/" rel="noopener noreferrer" target="_blank">TV data: TVmaze (CC BY-SA)</a></li>
+          <li><a href="https://anilist.co/" rel="noopener noreferrer" target="_blank">Anime: AniList</a></li>
+          <li><a href="https://www.gutenberg.org/" rel="noopener noreferrer" target="_blank">Books: Project Gutenberg</a></li>
+          <li><a href="https://librivox.org/" rel="noopener noreferrer" target="_blank">Audiobooks: LibriVox</a></li>
+          <li><a href="https://archive.org/" rel="noopener noreferrer" target="_blank">Free films: Internet Archive</a></li>
+          <li><a href="https://www.espn.com/" rel="noopener noreferrer" target="_blank">Fixtures: ESPN, TheSportsDB</a></li>
         </ul>
       </div>
 
       <div class="footer-section">
-        <h2>How it works</h2>
-        <p>
-          Pixy Streams is a discovery layer. We link to official trailers and to the
-          services that hold the rights to each title. Public-domain films are streamed
-          from the Internet Archive; we do not host video.
-        </p>
+        <h2>Pixy Streams</h2>
+        <ul class="footer-links">
+          <li><a href="{{ partial "link.html" "/about/" }}">About and rights</a></li>
+          <li><a href="{{ partial "link.html" "/watch/" }}">How free films are verified</a></li>
+          <li><a href="{{ partial "link.html" "/my-list/" }}">My List</a></li>
+          {{ with site.Params.github }}
+          <li><a href="{{ . }}" rel="noopener noreferrer" target="_blank">Source code on GitHub</a></li>
+          {{ end }}
+        </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <p>&copy; {{ now.Year }} {{ site.Title }}. All rights reserved.</p>
+      <p>&copy; {{ now.Year }} {{ site.Title }}. Code under the MIT licence; metadata and artwork belong to their owners.</p>
       {{ if site.Params.showAttribution }}
-      <p class="footer-attribution">
-        This product uses the TMDB API but is not endorsed or certified by TMDB.
-      </p>
+      <p class="footer-attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
       {{ end }}
-      <p>Built with <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a></p>
+      <p>Built with <a href="https://gohugo.io" rel="noopener noreferrer" target="_blank">Hugo</a></p>
     </div>
   </div>
 </footer>

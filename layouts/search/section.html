@@ -26,6 +26,14 @@
   <section class="container search-page" aria-label="Search results">
     <p class="search-page-status" data-search-page-status role="status" aria-live="polite">Type at least two characters to search.</p>
 
+    <section class="search-page-recent" data-search-page-recent hidden aria-labelledby="search-page-recent-heading">
+      <div class="search-page-recent-head">
+        <h2 id="search-page-recent-heading">Recent searches</h2>
+        <button type="button" class="search-page-recent-clear" data-search-page-recent-clear>Clear</button>
+      </div>
+      <div class="search-suggestions" data-search-page-recent-list></div>
+    </section>
+
     <div class="search-page-filters" data-search-page-filters hidden>
       <h2 class="search-page-filters-label" id="search-page-filter-label">Filter by type</h2>
       <div class="search-type-filters" role="group" aria-labelledby="search-page-filter-label" data-search-page-types></div>

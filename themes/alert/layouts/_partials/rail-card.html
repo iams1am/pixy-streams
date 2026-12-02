@@ -12,7 +12,9 @@
 {{- $cached := or $item.stale $liveStale -}}
 {{- $badge := $item.badge -}}
 {{- if and $isEvent $liveStale }}{{ $badge = "Cached score" }}{{ end -}}
-<a class="rail-card{{ if $isEvent }} is-event{{ end }}" href="{{ $href }}" data-genres="{{ delimit $genres "," }}" data-sort-title="{{ $item.title }}"{{ with $item.score }} data-sort-score="{{ . }}"{{ end }}{{ with $item.year }} data-sort-year="{{ . }}"{{ end }}{{ with $item.kickoff }} data-sort-time="{{ . }}"{{ end }}{{ with $item.state }} data-state="{{ . }}"{{ end }}>
+{{- $rank := $item.rank | default 0 -}}
+<a class="rail-card{{ if $isEvent }} is-event{{ end }}{{ if $rank }} is-ranked{{ end }}" href="{{ $href }}" data-genres="{{ delimit $genres "," }}" data-sort-title="{{ $item.title }}"{{ with $item.score }} data-sort-score="{{ . }}"{{ end }}{{ with $item.year }} data-sort-year="{{ . }}"{{ end }}{{ with $item.kickoff }} data-sort-time="{{ . }}"{{ end }}{{ with $item.state }} data-state="{{ . }}"{{ end }}>
+  {{- if $rank }}<span class="rank-number" aria-hidden="true">{{ $rank }}</span><div class="rail-card-body">{{ end -}}
   {{- if and $isEvent $item.home $item.away $item.home.logo $item.away.logo -}}
   <div class="rail-poster poster-match">
     <img class="crest" src="{{ $item.home.logo }}" alt="{{ $item.home.name }}" width="64" height="64" loading="lazy" decoding="async">
@@ -34,7 +36,7 @@
   <div class="rail-poster">
     {{- if $item.poster -}}
     {{- if $item.poster_small -}}
-    <img src="{{ $item.poster_small }}" srcset="{{ $item.poster_small }} 230w, {{ $item.poster }} 460w" sizes="(max-width: 640px) 45vw, 168px" alt="{{ $item.title }}" width="230" height="345" loading="lazy" decoding="async">
+    <img src="{{ $item.poster_small }}" srcset="{{ $item.poster_small }} 230w, {{ $item.poster }} 460w" sizes="(max-width: 640px) 40vw, 212px" alt="{{ $item.title }}" width="230" height="345" loading="lazy" decoding="async">
     {{- else -}}
     <img src="{{ $item.poster }}" alt="{{ $item.title }}" width="300" height="450" loading="lazy" decoding="async">
     {{- end -}}
@@ -42,6 +44,9 @@
     {{ partial "poster-fallback.html" (dict "title" $item.title "accent" $item.accent) }}
     {{- end -}}
     {{ with $item.badge }}<span class="badge">{{ . }}</span>{{ end }}
+    {{- with $item.score }}
+    <span class="card-rating"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6-4.9-4.6 6.6-.8z"/></svg><span class="visually-hidden">Rated </span>{{ . }}</span>
+    {{- end }}
   </div>
   {{- end -}}
   <h3 class="rail-title">{{ $item.title }}</h3>
@@ -61,4 +66,5 @@
   {{- else -}}
   {{ with $item.meta }}<p class="rail-meta">{{ . }}</p>{{ end }}
   {{- end -}}
+  {{- if $rank }}</div>{{ end -}}
 </a>

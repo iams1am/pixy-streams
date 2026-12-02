@@ -4,14 +4,14 @@ on:
   push:
     branches: [main]
   schedule:
-    # Refresh the catalogue daily, so rails and fixtures do not go stale.
+    # Refresh the catalogue daily, so rails, fixtures and books do not go stale.
     - cron: "0 5 * * *"
   workflow_dispatch:
 
+# Least privilege: the build job can only read the repository. Publishing
+# rights are granted to the deploy job alone.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -24,20 +24,26 @@ defaults:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      # Third-party actions are pinned to full commit SHAs (the tag is noted
+      # beside each). Dependabot proposes updates in .github/dependabot.yml.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           submodules: recursive
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
+        uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
           hugo-version: "0.154.5"
           extended: true
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
 
@@ -48,7 +54,8 @@ jobs:
         run: node scripts/check-config.mjs
 
       - name: Refresh catalogue
-        # Missing keys are fine: each source falls back to its committed JSON.
+        # Missing keys are fine: TV falls back to TVmaze, and every other source
+        # keeps its committed JSON when it cannot be refreshed.
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
           TMDB_READ_TOKEN: ${{ secrets.TMDB_READ_TOKEN }}
@@ -61,10 +68,12 @@ jobs:
 
       - name: Setup Pages
         id: pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
 
       - name: Build
-        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: hugo --gc --minify --cleanDestinationDir --baseURL "${BASE_URL}/"
 
       - name: Report catalogue coverage
         run: node scripts/fetch-catalog.mjs --status
@@ -79,16 +88,20 @@ jobs:
         run: node scripts/check-browser.mjs
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: ./public
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

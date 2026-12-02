@@ -1,0 +1,92 @@
+{{- /* Builds up to five billboard slides for the homepage.
+
+       Order: titles with wide backdrop art first (TV, anime and films
+       interleaved), then a free film and a free book so the playable and
+       readable parts of the site are always on the front page. Each slide is a
+       flat dict so home.html never needs to know where it came from. */ -}}
+{{- $pools := slice -}}
+{{- with site.Data.catalog.series -}}
+  {{- $pools = $pools | append (dict "items" (partial "catalog-items.html" (dict "items" .items "list" "trending" "limit" 8)) "label" "Trending on TV") -}}
+{{- end -}}
+{{- with site.Data.catalog.anime -}}
+  {{- $pools = $pools | append (dict "items" (partial "catalog-items.html" (dict "items" .items "list" "trending" "limit" 8)) "label" "Trending anime") -}}
+{{- end -}}
+{{- with site.Data.catalog.movies -}}
+  {{- $pools = $pools | append (dict "items" (partial "catalog-items.html" (dict "items" .items "list" "trending" "limit" 8)) "label" "Trending film") -}}
+{{- end -}}
+
+{{- $art := slice -}}
+{{- range $round := seq 0 7 -}}
+  {{- range $pools -}}
+    {{- if gt (len .items) $round -}}
+      {{- $it := index .items $round -}}
+      {{- if and $it.backdrop (lt (len $art) 4) -}}
+        {{- $art = $art | append (dict
+          "title" $it.title
+          "url" (partial "item-url.html" $it)
+          "backdrop" $it.backdrop
+          "poster" ($it.poster_small | default $it.poster | default "")
+          "overview" ($it.overview | default "")
+          "score" ($it.score | default "")
+          "year" ($it.year | default "")
+          "format" ($it.format | default "")
+          "genres" (first 2 ($it.genres | default slice))
+          "trailer" ($it.trailer | default "")
+          "eyebrow" (printf "%s%s" .label (cond (ne ($it.source | default "") "") (printf " · %s" $it.source) ""))
+          "action" "Details"
+          "actionIcon" "info") -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $free := false -}}
+{{- with site.Data.playback.samples -}}
+  {{- range first 1 (where .items "poster" "!=" "") -}}
+    {{- $free = dict
+      "title" .title
+      "url" (partial "link.html" (printf "/watch/%s/" .slug))
+      "backdrop" ""
+      "poster" .poster
+      "overview" .overview
+      "score" ""
+      "year" .year
+      "format" (printf "%d min" (int .runtime))
+      "genres" (first 2 (.genres | default slice))
+      "trailer" ""
+      "eyebrow" "Free to watch · Public domain"
+      "action" "Play free"
+      "actionIcon" "play"
+      "free" true -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $book := false -}}
+{{- with site.Data.catalog.books -}}
+  {{- range first 1 (where .items "poster" "!=" "") -}}
+    {{- $book = dict
+      "title" .title
+      "url" (partial "item-url.html" .)
+      "backdrop" ""
+      "poster" .poster
+      "overview" (.overview | default "")
+      "score" ""
+      "year" ""
+      "byline" (.author | default "")
+      "format" (cond (.has_audio | default false) "Book + audiobook" "Book")
+      "genres" (first 2 (.genres | default slice))
+      "trailer" ""
+      "eyebrow" "Free to read · Project Gutenberg"
+      "action" "Read free"
+      "actionIcon" "book"
+      "free" true -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $slides := slice -}}
+{{- with index $art 0 }}{{ $slides = $slides | append . }}{{ end -}}
+{{- with $free }}{{ $slides = $slides | append . }}{{ end -}}
+{{- if gt (len $art) 1 }}{{ $slides = $slides | append (index $art 1) }}{{ end -}}
+{{- with $book }}{{ $slides = $slides | append . }}{{ end -}}
+{{- range after 2 $art }}{{ if lt (len $slides) 5 }}{{ $slides = $slides | append . }}{{ end }}{{ end -}}
+{{- return $slides -}}

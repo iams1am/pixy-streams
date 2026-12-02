@@ -1,0 +1,13 @@
+# Keeps the pinned GitHub Actions in .github/workflows up to date. The site
+# itself has no npm dependencies, so Actions are the only supply chain here.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"

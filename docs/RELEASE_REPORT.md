@@ -10,8 +10,13 @@
 
 Phase 5 (content requests and accounts) was skipped by owner instruction. It is
 not part of this release and nothing external was created for it. Follow-up
-Phases 7–9 later added the full `/search/` results page, its type filters,
-scheduled-fixture calendar downloads and `robots.txt`; see
+Phases 7–19 later added the full `/search/` results page, its type filters,
+scheduled-fixture calendar downloads, `robots.txt`, a visual polish pass
+(cinematic mastheads, labelled sections and editorial monogram covers),
+original-title search, browser-local recent searches in the header and on
+`/search/`, accent-insensitive matching, a complete 404 recovery grid, a
+combined sports fixtures calendar, match highlighting in search results, and a
+verified public-domain library that now holds six films; see
 `docs/PHASE_STATUS.md` for that work and its evidence.
 
 ## What changed
@@ -113,7 +118,7 @@ All commands were run on 25 November 2026 against the final working tree.
   credentialed path was previously verified against a local mock, but not
   against the live TMDB API in this environment.
 - **No cast data** exists in any catalogue source or curated item.
-- **Three verified films.** `/watch/` is limited to the public-domain Internet
+- **Six verified films.** `/watch/` is limited to the public-domain Internet
   Archive records in the rights registry. Provider embeds expose no progress API,
   so Continue Watching is native-player only.
 - **Sports are a snapshot.** Scores and states reflect the last build, not a live

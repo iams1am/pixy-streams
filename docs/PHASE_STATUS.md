@@ -2,13 +2,20 @@
 
 Phases 1 and 2 are complete against `plan.md`, Phase 3 is complete for the
 verified Internet Archive library, Phase 4 (4.1-4.5) is complete, Phase 6
-(6.1-6.5) is complete, and Phases 7-9 add full search results, type filters,
-scheduled-fixture calendar downloads and robots.txt beyond the six phases in
-`plan.md`. Phase 5 was skipped by owner instruction;
-its proposed backend decision remains unbuilt in `docs/BACKEND_DECISION.md`.
-Verifications were run on 2026-11-25, 2026-11-26 and 2026-11-27 against Hugo
-extended 0.154.5, Node 22.14 and headless Edge 157. Phase 6.3 measurements are
-lab data from the local production build.
+(6.1-6.5) is complete, Phases 7-9 add full search results, type filters,
+scheduled-fixture calendar downloads and robots.txt, Phase 10 is a visual polish
+pass on the shared mastheads and monogram covers, Phase 11 adds original-title
+search, Phase 12 adds browser-local recent searches, Phase 13 brings the same
+list to the header drawer, Phase 14 makes matching accent-insensitive, Phase 15
+completes the 404 recovery links, Phase 16 adds a combined fixtures calendar
+feed, Phase 17 adds a fourth verified film, Phase 18 adds a fifth, Phase 19
+highlights query matches in search results, and Phase 20 adds a sixth, beyond the
+six phases in `plan.md`.
+Phase 5 was skipped by owner instruction; its proposed backend decision remains
+unbuilt in
+`docs/BACKEND_DECISION.md`. Verifications were run on 2026-11-25, 2026-11-26,
+2026-11-27 and 2026-12-01 against Hugo extended 0.154.5, Node 22.14 and headless
+Edge 157. Phase 6.3 measurements are lab data from the local production build.
 
 ## Phase 1.1 — Baseline audit — Complete
 
@@ -205,8 +212,9 @@ lab data from the local production build.
 ### 3.1 Playback source model — Complete
 
 - `data/playback/registry.json` holds full-content sources separately from the
-  catalogue: **3 verified sources**, all Internet Archive MP4 derivatives of films
-  that are public domain in the United States (`his_girl_friday`,
+  catalogue: **three verified sources at the close of Phase 3**, all Internet
+  Archive MP4 derivatives of films that are public domain in the United States
+  (`his_girl_friday`,
   `TheGeneral1926`, `the-cabinet-of-dr.-caligari-1920.`). Each record pins the
   exact file, and `data/playback/samples.json` is the curated library those
   records point at.
@@ -823,6 +831,373 @@ a dependency or a new rights claim.
 - The sports snapshot was refreshed to 25 ESPN events (9 finished, 16 scheduled);
   `check-catalog.mjs` now passes without warnings.
 
+## Phase 10 - Visual polish - Complete
+
+A CSS-led pass across the shared browse surfaces, plus the section labels that
+name each catalogue. No route, data schema, dependency or playback rule changed.
+The home hero and title-page artwork treatment were kept because they already
+carried the design.
+
+- **Cinematic mastheads.** The flat blue page header used by films, TV, anime,
+  sports, genres, My List, watch and search now has a deep navy-to-brand-blue
+  base with soft teal and orange light fields. It matches the home hero's depth
+  without adding artwork, glass effects or a new image request.
+- **Readable section labels.** Each catalogue, the genre hub, watch library and
+  search page now has a descriptive eyebrow ("Film catalogue", "Scores &
+  fixtures", "Public domain · Verified rights", and so on). The old teal eyebrow
+  sat at low contrast on the blue field; the labels now use a light tint on a
+  subtle dark pill.
+- **Editorial monogram covers.** Most film and TV records still have no TMDB
+  artwork, so the fallback is now a deliberate typographic cover: a scaled
+  monogram in a thin ring, a balanced title, an inner frame and a restrained
+  light sweep over the existing accent gradient. Container units let the same
+  markup scale from a 132 px mobile rail card to a 220 px detail poster.
+- **Card affordance.** Rail and watch-card titles now take the primary colour
+  on hover and keyboard focus, making the whole card read as one target.
+- **QA gap fixed.** The 390 px overflow loop skipped the home page because its
+  route is empty; the guard now allows home through, and the matrix also checks
+  `/movies/`.
+- **Browser coverage.** The suite gained an assertion for the six descriptive
+  masthead labels and now runs 31 checks, including the existing calendar,
+  search, playback, focus and overflow coverage.
+
+### Verification
+
+- Production build: 206 Hugo pages; `check-site.mjs` passes on 151 HTML pages,
+  7,138 references, 114 search entries, 3 watch pages and 89 playback states.
+- `check-config.mjs`: pass, 94 text files scanned.
+- `check-catalog.mjs`: pass — 16 films, 5 series, 65 anime, 25 sports events.
+- `check-playback.mjs`: pass — 3 verified sources, 3 samples and 114 catalogue ids.
+- Unit tests: 35/35.
+- `check-browser.mjs`: 31/31, including the six masthead labels and home/movies
+  at 390 px; no uncaught page errors.
+- A separate 360, 390, 768, 1024 and 1440 px sweep across home, films, TV, anime,
+  sports, watch, search and a title page found no horizontal page overflow.
+- Light renders were reviewed at 1440 px for the films page, home rails, search,
+  watch and a title page; dark renders were checked for the films page and home
+  rails. The static server is development-only; no live deployment was
+  performed.
+
+## Phase 11 - Original-title search - Complete
+
+Search previously matched the display title, metadata line and genres only. The
+catalogue already stores original titles, and 60 of 65 anime have one that
+differs from the English display title, so a romanised title such as "Kusuriya no
+Hitorigoto" found nothing. The build-time index now carries an `aliases` array for
+every catalogue title whose original title differs.
+
+- **Shared matcher.** `search-core.js` includes aliases in the haystack and ranks
+  display-title prefix hits above display-title contains hits, then original-title
+  hits, then metadata or genre matches. The header drawer and `/search/` therefore
+  rank the same way.
+- **Visible explanation.** When the original title is what matched, both search
+  surfaces add a muted "Also known as ..." line under the normal metadata. A
+  display-title match does not add the line.
+- **No new request or state.** The aliases travel in the existing `/search.json`;
+  there is no extra fetch, storage key, dependency or route.
+- **Coverage.** The browser suite now checks original-title lookup through both
+  the header and the full page. A query for "hitorigoto" returns all three
+  Apothecary Diaries seasons, with the original title shown for each.
+
+### Verification
+
+- Production build: 206 Hugo pages.
+- `check-site.mjs`: pass on 151 pages, 7,138 references and 114 search entries.
+- `check-config.mjs`: pass, 94 files scanned.
+- Unit tests: 35/35.
+- `check-browser.mjs`: 33/33, including both original-title assertions and no
+  uncaught page errors.
+- The generated index contains the alias for The Apothecary Diaries Season 3:
+  `Kusuriya no Hitorigoto 3rd Season`.
+
+## Phase 12 - Recent searches - Complete
+
+The empty search page offered genre discovery but no way back to a query the
+visitor had already run. `/search/` now lists up to six recent searches from this
+browser, newest first, with a Clear control.
+
+- **Shared local record.** The header drawer and full page use the same
+  `pixy:search:recent` key (`{ version: 1, items: [...] }`). Queries are trimmed,
+  capped at 80 characters, deduplicated case-insensitively and limited to six.
+- **When a query is kept.** The header records the query when a result or the
+  view-all option opens. The full page records it on submit, when a result opens,
+  when a genre or type action runs, and when a query URL loads. Plain typing does
+  not fill the list with partial queries.
+- **Recovery path.** Selecting a recent search reruns it, moves it back to the
+  front and returns focus to the field. Clear removes the storage key and hides
+  the section immediately.
+- **No new surface.** At this stage the list appeared only on an empty `/search/`
+  state, above the existing genre discovery. There is no extra fetch, backend, account or
+  dependency, and blocked storage falls back to an empty list.
+
+### Verification
+
+- Production build: 206 Hugo pages.
+- `check-site.mjs`: pass on 151 pages, 7,138 references and 114 search entries.
+- `check-config.mjs`: pass, 94 files scanned.
+- Unit tests: 35/35.
+- `check-browser.mjs`: 36/36, including a header result being remembered, the
+  recent search appearing on an empty page, and Clear removing it.
+- The headless browser now starts with extensions disabled so environment
+  extensions cannot inject console errors into the page-error assertion.
+
+## Phase 13 - Recent searches in the header - Complete
+
+Phase 12 wrote the shared recent-search record from the header, but only the
+full search page displayed it. The header now shows the same list when its field
+is empty, so a visitor can repeat a search from any page without returning to
+`/search/` first.
+
+- **Shared display.** The header discovery state renders up to six recent
+  queries above the genre chips, with a Clear control. It reads the existing
+  `pixy:search:recent` record and adds no second storage key.
+- **Rerun and clear.** Choosing a query fills the field, moves that query back
+  to the front, returns focus to the field and runs the normal search path. Clear
+  removes the record and immediately rebuilds the genre discovery state.
+- **Compact and accessible.** Recent queries use the existing suggestion pill
+  styling and are labelled "Search again for …". The section works in the desktop
+  panel and the in-flow mobile drawer, with no extra fetch or dependency.
+
+### Verification
+
+- Production build: 206 Hugo pages.
+- `check-site.mjs`: pass on 151 pages, 7,138 references and 114 search entries.
+- `check-config.mjs`: pass, 94 files scanned.
+- Unit tests: 35/35.
+- `check-browser.mjs`: 39/39, including the empty header showing the last query,
+  rerunning it from the drawer, and clearing the shared record; no page errors.
+
+## Phase 14 - Accent-insensitive search - Complete
+
+The catalogue includes titles such as "Atlético Madrid vs Viking FK", but the
+shared matcher compared lowercased text only. A visitor typing the normal
+unaccented spelling "atletico" therefore found nothing.
+
+- **Folded matching.** `search-core.js` normalises the query and each entry's
+  title, alternate titles, metadata and genres with NFKD, then removes combining
+  marks. Both the header drawer and `/search/` use the same folded terms.
+- **Display unchanged.** Only matching uses the folded text. Titles, metadata,
+  result ordering and the "Also known as …" explanation still use the original
+  catalogue strings.
+- **No index or request change.** The build-time index remains unchanged, and
+  there is no new dependency, fetch or storage key.
+
+### Verification
+
+- Production build: 206 Hugo pages.
+- `check-site.mjs`: pass on 151 pages, 7,138 references and 114 search entries.
+- `check-config.mjs`: pass, 94 files scanned.
+- Unit tests: 35/35.
+- `check-browser.mjs`: 40/40. The added assertion searches for "atletico" and
+  receives the one Atlético Madrid fixture with its accented display title; no
+  page errors.
+
+## Phase 15 - Not-found recovery - Complete
+
+The 404 page offered only Home, Movies, Anime and Sports. A visitor who followed
+an old TV, free-film or genre link had no direct route back to that part of the
+catalogue.
+
+- **Complete destinations.** The quick-link grid now has eight entries: Home,
+  Movies, TV, Anime, Sports, Watch Free, Genres and Search. Each uses the existing
+  quick-link card, inline icon and base-path helper, so no new CSS, JavaScript or
+  asset is needed.
+- **Base-path safe.** Every route is generated through `partial "link.html"`, so
+  the GitHub Pages 404 stays inside `/pixy-streams/` rather than linking to the
+  domain root.
+- **Checked at both levels.** The post-build checker requires the eight routes
+  and exactly eight recovery cards; the browser test checks the labels and hrefs
+  in the rendered 404.
+- **Inline search (Phase 16).** The 404 masthead now carries a GET search form
+  that submits to `/search/` with `q`, so recovery does not depend on finding the
+  Search card. It works without JavaScript; the browser test submits it and
+  checks the recovered results.
+
+### Verification
+
+- Production build: 206 Hugo pages.
+- `check-site.mjs`: pass on 151 pages, 7,138 references, 114 search entries and
+  the new not-found recovery check.
+- `check-config.mjs`: pass, 94 files scanned.
+- Unit tests: 35/35.
+- `check-browser.mjs`: 41/41, including the eight 404 destinations in order; no
+  page errors. Phase 16 re-verifies the page at 43/43 with the inline form.
+
+## Phase 16 - Combined fixtures calendar - Complete
+
+Phase 9 added a calendar file to each scheduled event, but a visitor who wanted
+the whole schedule had to open every fixture. `/sports/calendar.ics` now exports
+every scheduled fixture in one feed.
+
+- **Build-time feed.** A `fixtures` output format on the sports section emits
+  `sports/calendar.ics` from the same catalogue snapshot, UTC kick-off data and
+  `ics-text.html` escaping partial as the per-event files. Football and
+  basketball produce one two-hour event; motorsport weekends produce one event
+  per session, with the race at two hours.
+- **Subscription metadata.** The feed declares `X-WR-CALNAME`, `X-WR-CALDESC`,
+  `X-WR-TIMEZONE:UTC`, a 12-hour refresh interval and a published TTL. Events are
+  transparent so a fixture reminder does not mark the whole afternoon busy.
+- **Discoverable.** The sports desk shows a "Download all upcoming fixtures"
+  action beside the league chips, and the section head advertises the feed with
+  `<link rel="alternate" type="text/calendar">`. The link only appears when the
+  snapshot has scheduled events.
+- **Checks.** `check-config.mjs` requires the new output format, template and
+  section front matter. `check-site.mjs` validates the feed markers, the event
+  count against the scheduled pages, unique UIDs, UTC starts, absolute URLs and
+  the sports-page links. `check-browser.mjs` fetches the feed from the rendered
+  sports page, and submits the 404 search form as part of the same run.
+
+### Verification
+
+- Production build: 199 Hugo pages, including 150 HTML pages and 10 scheduled
+  `event.ics` outputs plus `sports/calendar.ics`.
+- `check-config.mjs`: pass, 94 files scanned.
+- `check-catalog.mjs`: pass — 16 films, 5 series, 65 anime and 24 sports events
+  (14 finished, 10 scheduled).
+- `check-site.mjs`: pass on 150 HTML pages, 7,096 references, 113 search entries,
+  3 watch pages and 89 playback states.
+- `check-playback.mjs`: pass — 3 verified sources, 3 samples and 114 catalogue ids.
+- Unit tests: 35/35.
+- `check-browser.mjs`: 43/43, including the combined feed with 10 events and the
+  404 search recovery; no uncaught page errors.
+
+Phases 17–19 later added two films and search highlighting; see Phase 19 for the
+current combined build and check counts.
+
+## Phase 17 - A fourth verified film - Complete
+
+The watch library stopped at three public-domain films even though the rights
+registry and native-player pipeline could accept another verified source.
+**Night of the Living Dead (1968)** is now approved for US playback.
+
+- **Rights record.** The Internet Archive item metadata records the Creative
+  Commons Public Domain Mark 1.0; the archive's own blog explains that the film
+  entered the US public domain when its title card omitted the copyright notice.
+  The registry cites the metadata, the mark, the blog and the item page, names
+  the reviewer and limits availability to the US.
+- **Pinned transfer.** The record names the exact H.264 derivative
+  `Night of the Living Dead - (1968).mp4` (558,667,836 bytes, 96.6 minutes). A
+  ranged request returned `206 Partial Content`, a valid `ftyp isom` header and
+  CORS; the Internet Archive poster endpoint returned 200. No video is re-hosted.
+- **Library, player and search.** The new sample entry generates a native
+  `<video>` watch page with the existing resume, slow-stream, error and rights
+  panels, and the film appears in `/search/` as a Free film. The only code change
+  is the unit-test count; the page and index remain data-driven.
+
+### Verification
+
+- `check-playback.mjs`: pass — 4 verified sources, 4 samples and 114 catalogue ids.
+- Production build: 200 Hugo pages.
+- `check-site.mjs`: pass on 151 pages, 7,135 references, 114 search entries,
+  4 watch pages and 90 playback states. The new page's player points at the
+  verified MP4 and includes its rights panel.
+- `check-config.mjs`: pass, 94 files scanned.
+- Unit tests: 35/35.
+- `check-browser.mjs`: 43/43; existing search, watch-history, calendar and
+  navigation flows still pass with no page errors.
+
+## Phase 18 - A fifth verified film - Complete
+
+**Detour (1945)** joins the free-film library, bringing the verified registry to
+five public-domain sources.
+
+- **Rights record.** The `Detour_66` Internet Archive item records a Public
+  Domain licence; the item page states "Usage: Public Domain". The recorded
+  license URL resolves to Creative Commons' US public-domain certification. The
+  registry cites the item metadata, that certification and the item page, names
+  the reviewer and limits availability to the US.
+- **Pinned transfer.** The sample uses the exact 512 kb H.264 derivative
+  `DetourPresentedByMoviePowder_512kb.mp4` (294,506,910 bytes, 67.6 minutes). A
+  ranged request returned `206 Partial Content`, `ftyp isom` and CORS; the
+  Internet Archive poster endpoint returned 200. No video is re-hosted.
+- **Library, player and search.** `/watch/detour/` is generated with the native
+  player, resume prompts, slow-stream/error handling and rights panel, and the
+  film is indexed as a Free film. Its `Film Noir` and `Crime` genres add two
+  term pages, so the build grows by three pages while search grows by one.
+- **Data-driven.** The only code change is the unit-test count; the page and
+  index remain generated from `samples.json` and `registry.json`.
+
+### Verification
+
+- `check-playback.mjs`: pass — 5 verified sources, 5 samples and 115 catalogue ids.
+- Production build: 203 Hugo pages.
+- `check-site.mjs`: pass on 153 pages, 7,209 references, 115 search entries,
+  5 watch pages and 91 playback states.
+- `check-config.mjs`: pass, 94 files scanned.
+- Unit tests: 35/35.
+- `check-browser.mjs`: 43/43; existing search, watch-history, calendar and
+  navigation flows still pass with no page errors.
+
+## Phase 19 - Search match highlighting - Complete
+
+Search found the right titles but did not show which part of a title matched,
+and an accent-folded or original-title hit was easy to miss. Results now mark
+the matching text in place.
+
+- **Shared helpers.** `search-core.js` gains `foldWithMap`, `mergeRanges`,
+  `highlightRanges` and `appendHighlighted`. The folded string keeps a map back
+  to each source character, so a match found in "atletico" wraps the original
+  "Atlético" without changing the displayed text.
+- **Safe DOM only.** Both renderers append text nodes and `<mark
+  class="search-hit">` elements; no `innerHTML` and no query text is parsed as
+  markup. Adjacent and overlapping term ranges are merged, and multi-word
+  queries highlight every term.
+- **Both surfaces.** The header results and the full `/search/` page highlight
+  titles, and the "Also known as ..." line highlights the original title that
+  matched. The mark inherits the surrounding colour and only adds a soft teal
+  tint and stronger weight, so it works in both themes.
+- **Coverage.** The browser suite adds three assertions: a literal match
+  ("dune" → Dune: Part Two), an accent-folded match ("atletico" → Atlético) and
+  an alias match ("hitorigoto" → Kusuriya no Hitorigoto). Existing search,
+  recent-search and filter checks still pass.
+
+### Verification
+
+- Production build: 203 Hugo pages.
+- `check-config.mjs`: pass, 94 files scanned.
+- `check-catalog.mjs`: pass — 16 films, 5 series, 65 anime and 24 sports events
+  (14 finished, 10 scheduled).
+- `check-playback.mjs`: pass — 5 verified sources, 5 samples and 115 catalogue ids.
+- Unit tests: 35/35.
+- `check-site.mjs`: pass on 153 HTML pages, 7,209 references, 115 search entries,
+  5 watch pages and 91 playback states.
+- `check-browser.mjs`: 44/44, including the three highlighting assertions; no
+  uncaught page errors.
+
+## Phase 20 - A sixth verified film - Complete
+
+**The Little Shop of Horrors (1960)** is now approved for US playback, bringing
+the verified registry to six public-domain sources.
+
+- **Rights record.** The `TheLittleShopOfHorrors1960` Internet Archive item
+  records a Creative Commons Public Domain Mark 1.0 in its metadata and belongs
+  to the archive's `feature_films` collection. The registry cites the item
+  metadata, that mark and the item page, names the reviewer and limits
+  availability to the US.
+- **Pinned transfer.** The sample uses the exact 512 kb derivative
+  `The-Little-Shop-of-Horrors_512kb.mp4` (350,647,792 bytes, 72.5 minutes). A
+  ranged request returned `206 Partial Content` with
+  `Content-Range: bytes 0-1023/350647792` and `video/mp4`; the item page and the
+  Internet Archive poster endpoint both returned 200. No video is re-hosted.
+- **Library, player and search.** `/watch/the-little-shop-of-horrors/` is
+  generated with the native player, resume prompt, slow-stream notice and rights
+  panel, and the film is indexed as a Free film. Its Comedy, Horror and Classic
+  genres already had term pages, so the build grows by one page while search
+  grows by one entry.
+- **Data-driven.** The only code change is the unit-test count; the page and
+  index remain generated from `samples.json` and `registry.json`.
+
+### Verification
+
+- `check-playback.mjs`: pass — 6 verified sources, 6 samples and 116 catalogue ids.
+- Production build: 204 Hugo pages.
+- `check-site.mjs`: pass on 154 HTML pages, 7,249 references, 116 search entries,
+  6 watch pages and 92 playback states.
+- `check-config.mjs`: pass, 94 files scanned.
+- Unit tests: 35/35.
+- `check-browser.mjs`: 44/44; existing search, highlighting, watch-history,
+  calendar and navigation flows still pass with no page errors.
+
 ## Phase 5.1 - Backend decision - Proposed (awaiting approval)
 
 - Full decision record: `docs/BACKEND_DECISION.md`.
@@ -860,7 +1235,7 @@ a dependency or a new rights claim.
 
 ## Known limitations
 
-- Only three public-domain films are approved for playback. Everything else is
+- Six public-domain films are approved for playback. Everything else is
   discovery: `official_provider`, `trailer_only` or `unavailable`. Trailers and
   provider links are never treated as rights evidence.
 - No `TMDB_API_KEY`/`TMDB_READ_TOKEN` here, so movies and series are still the
@@ -889,12 +1264,15 @@ a dependency or a new rights claim.
 
 ## Next
 
-Phases 1-4 and 6-9 are complete. Phase 5 was skipped by owner instruction:
+Phases 1-4 and 6-20 are complete. Phase 5 was skipped by owner instruction:
 the Cloudflare Workers + D1 decision remains a proposal in
 `docs/BACKEND_DECISION.md`, no external resources exist, and there is no request
-UI or admin workflow. Search now covers queries, genre discovery and type
-filters, and pagination is unnecessary at 106 entries. Scheduled fixtures can be
-exported to a calendar, and the site advertises its sitemap through robots.txt.
+UI or admin workflow. Search now covers queries, original titles, accent-folded
+matching, match highlighting, genre discovery, type filters and browser-local
+recent searches in the header and on `/search/`. The 404 page links every browse
+destination and offers an inline search. Pagination is unnecessary at 116
+entries. Scheduled fixtures can be exported one by one or as a combined feed, and
+the site advertises its sitemap through robots.txt.
 The meaningful remaining work is content and assurance rather than another
 frontend phase: more public-domain films through the existing rights registry,
 live TMDB credentials for artwork, trailers, providers and episode guides, and a

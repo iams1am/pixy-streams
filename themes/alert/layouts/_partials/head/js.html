@@ -1,24 +1,24 @@
-{{ $core := resources.Get "js/search-core.js" }}
-{{ if $core }}
-  {{ if hugo.IsProduction }}
-    {{ $core = $core | minify | fingerprint }}
-  {{ end }}
-  <script src="{{ $core.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $core.Data.Integrity }}"{{ end }} defer></script>
+{{- /* One deferred bundle for every page: the shared search matcher, the main
+       interactions and the billboard/audio module. The full search page adds
+       its own script. Production builds are minified, fingerprinted and carry
+       Subresource Integrity hashes. */ -}}
+{{ $parts := slice }}
+{{ range slice "js/search-core.js" "js/main.js" "js/experience.js" }}
+  {{ with resources.Get . }}{{ $parts = $parts | append . }}{{ end }}
 {{ end }}
-
-{{ $js := resources.Get "js/main.js" }}
-{{ if $js }}
+{{ with $parts }}
+  {{ $bundle := . | resources.Concat "js/app.js" }}
   {{ if hugo.IsProduction }}
-    {{ $js = $js | minify | fingerprint }}
+    {{ $bundle = $bundle | minify | fingerprint "sha384" }}
   {{ end }}
-  <script src="{{ $js.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $js.Data.Integrity }}"{{ end }} defer></script>
+  <script src="{{ $bundle.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $bundle.Data.Integrity }}"{{ end }} defer></script>
 {{ end }}
 
 {{ if eq .Type "search" }}
-  {{ $searchPage := resources.Get "js/search-page.js" }}
-  {{ if $searchPage }}
+  {{ with resources.Get "js/search-page.js" }}
+    {{ $searchPage := . }}
     {{ if hugo.IsProduction }}
-      {{ $searchPage = $searchPage | minify | fingerprint }}
+      {{ $searchPage = $searchPage | minify | fingerprint "sha384" }}
     {{ end }}
     <script src="{{ $searchPage.RelPermalink }}" {{ if hugo.IsProduction }}integrity="{{ $searchPage.Data.Integrity }}"{{ end }} defer></script>
   {{ end }}

@@ -7,6 +7,19 @@
       The link is broken, the title was renamed, or it never existed. Nothing crashed -
       it is just not here.
     </p>
+    <form class="search-page-form not-found-search" action="{{ partial "link.html" "/search/" }}" method="get" role="search">
+      <label class="visually-hidden" for="not-found-query">Search the catalogue</label>
+      <input
+        class="search-page-input"
+        id="not-found-query"
+        type="search"
+        name="q"
+        placeholder="Search movies, series, anime and sport"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false">
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
   </div>
 </div>
 
@@ -33,6 +46,16 @@
         </div>
         <h2>Movies</h2>
       </a>
+      <a href="{{ partial "link.html" "/tv/" }}" class="quick-link-card">
+        <div class="quick-link-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="15" rx="2"></rect>
+            <path d="M8 22h8"></path>
+            <path d="M12 19v3"></path>
+          </svg>
+        </div>
+        <h2>TV</h2>
+      </a>
       <a href="{{ partial "link.html" "/anime/" }}" class="quick-link-card">
         <div class="quick-link-icon">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -53,6 +76,35 @@
           </svg>
         </div>
         <h2>Sports</h2>
+      </a>
+      <a href="{{ partial "link.html" "/watch/" }}" class="quick-link-card">
+        <div class="quick-link-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="10 8 16 12 10 16 10 8"></polygon>
+          </svg>
+        </div>
+        <h2>Watch Free</h2>
+      </a>
+      <a href="{{ partial "link.html" "/genres/" }}" class="quick-link-card">
+        <div class="quick-link-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+        </div>
+        <h2>Genres</h2>
+      </a>
+      <a href="{{ partial "link.html" "/search/" }}" class="quick-link-card">
+        <div class="quick-link-icon">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+        </div>
+        <h2>Search</h2>
       </a>
     </div>
   </div>

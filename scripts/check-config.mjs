@@ -58,6 +58,10 @@ check("hugo configuration", () => {
   if (!/\[\[menu\.main\]\]/.test(config)) fail("hugo.toml: no [[menu.main]] entries");
   if (!/^enableRobotsTXT\s*=\s*true/m.test(config)) fail("hugo.toml: enableRobotsTXT is not true");
   if (!/\[outputFormats\.calendar\]/.test(config)) fail("hugo.toml: no calendar output format");
+  if (!/\[outputFormats\.fixtures\]/.test(config)) fail("hugo.toml: no fixtures output format");
+  if (!/^outputs:\s*\[[^\]]*fixtures/m.test(read("content/sports/_index.md"))) {
+    fail("content/sports/_index.md: fixtures output is not enabled");
+  }
 });
 
 check("required content and data", () => {
@@ -68,11 +72,16 @@ check("required content and data", () => {
     "content/anime/_index.md",
     "content/sports/_index.md",
     "content/watch/_index.md",
+    "content/books/_index.md",
+    "content/books/_content.gotmpl",
+    "layouts/books/section.html",
+    "layouts/book/page.html",
     "content/my-list/_index.md",
     "content/search/_index.md",
     "layouts/search/section.html",
     "layouts/robots.txt",
     "layouts/sport-event/page.calendar.ics",
+    "layouts/sports/section.fixtures.ics",
     "layouts/_partials/ics-text.html",
     "themes/alert/assets/js/search-core.js",
     "themes/alert/assets/js/search-page.js",
@@ -82,12 +91,16 @@ check("required content and data", () => {
     "scripts/fetch-catalog.mjs",
     "scripts/check-site.mjs",
     "scripts/check-playback.mjs",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "static/fonts/OFL-Inter.txt",
+    "static/fonts/OFL-SpaceGrotesk.txt",
   ];
   for (const file of required) {
     if (!existsSync(path.join(ROOT, file))) fail(`missing ${file}`);
   }
 
-  for (const name of ["movies", "series", "anime", "sports"]) {
+  for (const name of ["movies", "series", "anime", "sports", "books"]) {
     const file = `data/catalog/${name}.json`;
     if (!existsSync(path.join(ROOT, file))) {
       fail(`missing ${file}`);

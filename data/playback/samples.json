@@ -1,7 +1,7 @@
 {
   "source": "Internet Archive",
   "source_url": "https://archive.org",
-  "generated_at": "2026-11-20T00:00:00.000Z",
+  "generated_at": "2026-12-01T00:00:00.000Z",
   "note": "Curated public-domain films. Every item has a matching verified source in data/playback/registry.json and a rights record linked from its watch page.",
   "items": [
     {
@@ -63,6 +63,66 @@
       "source_id": "ia-the-cabinet-of-dr-caligari",
       "added_at": "2026-11-20",
       "note": "Silent film with English intertitles, streamed from the Internet Archive's verified MP4 derivative."
+    },
+    {
+      "id": "sample-night-of-the-living-dead",
+      "slug": "night-of-the-living-dead",
+      "title": "Night of the Living Dead",
+      "year": 1968,
+      "runtime": 97,
+      "language": "en",
+      "genres": ["Horror", "Classic"],
+      "director": "George A. Romero",
+      "overview": "Seven strangers barricade themselves in a Pennsylvania farmhouse as the recently dead rise and close in.",
+      "poster": "https://archive.org/services/img/night-of-the-living-dead_1968",
+      "source": "Internet Archive",
+      "source_url": "https://archive.org/details/night-of-the-living-dead_1968",
+      "license": "Public domain in the United States",
+      "license_url": "https://archive.org/details/night-of-the-living-dead_1968",
+      "archive_id": "night-of-the-living-dead_1968",
+      "source_id": "ia-night-of-the-living-dead",
+      "added_at": "2026-12-01",
+      "note": "Black-and-white horror film with English dialogue, streamed from the Internet Archive's verified MP4 derivative. Contains depictions of violence."
+    },
+    {
+      "id": "sample-detour",
+      "slug": "detour",
+      "title": "Detour",
+      "year": 1945,
+      "runtime": 68,
+      "language": "en",
+      "genres": ["Film Noir", "Crime", "Classic"],
+      "director": "Edgar G. Ulmer",
+      "overview": "A nightclub pianist hitchhiking to California takes a dead man's identity and is pulled into a blackmail scheme.",
+      "poster": "https://archive.org/services/img/Detour_66",
+      "source": "Internet Archive",
+      "source_url": "https://archive.org/details/Detour_66",
+      "license": "Public domain in the United States",
+      "license_url": "https://archive.org/details/Detour_66",
+      "archive_id": "Detour_66",
+      "source_id": "ia-detour",
+      "added_at": "2026-12-01",
+      "note": "Black-and-white film noir with English dialogue, streamed from the Internet Archive's verified MP4 derivative."
+    },
+    {
+      "id": "sample-the-little-shop-of-horrors",
+      "slug": "the-little-shop-of-horrors",
+      "title": "The Little Shop of Horrors",
+      "year": 1960,
+      "runtime": 73,
+      "language": "en",
+      "genres": ["Comedy", "Horror", "Classic"],
+      "director": "Roger Corman",
+      "overview": "A hapless flower-shop assistant raises a strange plant that thrives on human blood and talks him into feeding it.",
+      "poster": "https://archive.org/services/img/TheLittleShopOfHorrors1960",
+      "source": "Internet Archive",
+      "source_url": "https://archive.org/details/TheLittleShopOfHorrors1960",
+      "license": "Public domain in the United States",
+      "license_url": "https://archive.org/details/TheLittleShopOfHorrors1960",
+      "archive_id": "TheLittleShopOfHorrors1960",
+      "source_id": "ia-the-little-shop-of-horrors",
+      "added_at": "2026-12-01",
+      "note": "Black-and-white comedy horror with English dialogue, streamed from the Internet Archive's verified MP4 derivative. Contains comic violence."
     }
   ]
 }

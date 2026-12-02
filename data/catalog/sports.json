@@ -1,8 +1,8 @@
 {
   "source": "ESPN",
   "source_url": "https://www.espn.com",
-  "generated_at": "2026-11-27T05:03:11.973Z",
-  "count": 25,
+  "generated_at": "2026-11-30T19:39:33.456Z",
+  "count": 24,
   "items": [
     {
       "slug": "401915378-sabah-fk-vs-barcelona",
@@ -79,9 +79,9 @@
       "href": "https://www.espn.com/soccer/match/_/gameId/401915378/barcelona-sabah-fk",
       "source": "ESPN",
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401915378/barcelona-sabah-fk",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
       "slug": "401915293-slavia-prague-vs-villarreal",
@@ -112,7 +112,7 @@
         "abbreviation": "VIL",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
         "record": "2-0-3",
-        "form": "WLWLL",
+        "form": "WWLWL",
         "color": "ffff00",
         "link": "https://www.espn.com/soccer/club/_/id/102/villarreal"
       },
@@ -158,9 +158,9 @@
       "href": "https://www.espn.com/soccer/match/_/gameId/401915293/villarreal-slavia-prague",
       "source": "ESPN",
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401915293/villarreal-slavia-prague",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
       "slug": "401915291-atletico-madrid-vs-viking-fk",
@@ -181,7 +181,7 @@
         "abbreviation": "ATM",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
         "record": "2-1-2",
-        "form": "WWLLW",
+        "form": "WWWLL",
         "color": "ca3624",
         "link": "https://www.espn.com/soccer/club/_/id/1068/atletico-madrid"
       },
@@ -191,7 +191,7 @@
         "abbreviation": "VFK",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/510.png",
         "record": "1-1-3",
-        "form": "LLWWL",
+        "form": "WLLWW",
         "color": "000080",
         "link": "https://www.espn.com/soccer/club/_/id/510/viking-fk"
       },
@@ -237,9 +237,9 @@
       "href": "https://www.espn.com/soccer/match/_/gameId/401915291/viking-fk-atletico-madrid",
       "source": "ESPN",
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401915291/viking-fk-atletico-madrid",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
       "slug": "401915292-club-brugge-vs-liverpool",
@@ -260,7 +260,7 @@
         "abbreviation": "BRU",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/570.png",
         "record": "3-0-2",
-        "form": "LWDWW",
+        "form": "LLWDW",
         "color": "0081ff",
         "link": "https://www.espn.com/soccer/club/_/id/570/club-brugge"
       },
@@ -270,7 +270,7 @@
         "abbreviation": "LIV",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
         "record": "4-0-1",
-        "form": "WWWLL",
+        "form": "DWWWL",
         "color": "d11317",
         "link": "https://www.espn.com/soccer/club/_/id/364/liverpool"
       },
@@ -322,9 +322,9 @@
       "href": "https://www.espn.com/soccer/match/_/gameId/401915292/liverpool-club-brugge",
       "source": "ESPN",
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401915292/liverpool-club-brugge",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
       "slug": "401915376-internazionale-vs-vfb-stuttgart",
@@ -345,7 +345,7 @@
         "abbreviation": "INT",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/110.png",
         "record": "3-0-2",
-        "form": "WDWWL",
+        "form": "WWDWW",
         "color": "00239c",
         "link": "https://www.espn.com/soccer/club/_/id/110/internazionale"
       },
@@ -355,7 +355,7 @@
         "abbreviation": "VFB",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/134.png",
         "record": "2-1-2",
-        "form": "LDWLW",
+        "form": "DLDWL",
         "color": "ffffff",
         "link": "https://www.espn.com/soccer/club/_/id/134/vfb-stuttgart"
       },
@@ -401,9 +401,9 @@
       "href": "https://www.espn.com/soccer/match/_/gameId/401915376/vfb-stuttgart-internazionale",
       "source": "ESPN",
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401915376/vfb-stuttgart-internazionale",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
       "slug": "401915377-lille-vs-bayern-munich",
@@ -424,7 +424,7 @@
         "abbreviation": "LILL",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/166.png",
         "record": "1-1-3",
-        "form": "WLWDW",
+        "form": "LWLWD",
         "color": "c2051b",
         "link": "https://www.espn.com/soccer/club/_/id/166/lille"
       },
@@ -434,7 +434,7 @@
         "abbreviation": "MUN",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132.png",
         "record": "2-2-1",
-        "form": "LDWWD",
+        "form": "DLDWW",
         "color": "dc052d",
         "link": "https://www.espn.com/soccer/club/_/id/132/bayern-munich"
       },
@@ -486,9 +486,9 @@
       "href": "https://www.espn.com/soccer/match/_/gameId/401915377/bayern-munich-lille",
       "source": "ESPN",
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401915377/bayern-munich-lille",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
       "slug": "401915374-paris-saint-germain-vs-as-roma",
@@ -509,7 +509,7 @@
         "abbreviation": "PSG",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/160.png",
         "record": "4-1-0",
-        "form": "DWWWW",
+        "form": "WDWWW",
         "color": "011F68",
         "link": "https://www.espn.com/soccer/club/_/id/160/paris-saint-germain"
       },
@@ -519,7 +519,7 @@
         "abbreviation": "ROMA",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/104.png",
         "record": "1-2-2",
-        "form": "DWWLW",
+        "form": "WDWWL",
         "color": "990a2c",
         "link": "https://www.espn.com/soccer/club/_/id/104/as-roma"
       },
@@ -565,9 +565,9 @@
       "href": "https://www.espn.com/soccer/match/_/gameId/401915374/as-roma-paris-saint-germain",
       "source": "ESPN",
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401915374/as-roma-paris-saint-germain",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
       "slug": "401915375-shakhtar-donetsk-vs-fenerbahce",
@@ -598,7 +598,7 @@
         "abbreviation": "FEN",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/436.png",
         "record": "2-2-1",
-        "form": "WDWWL",
+        "form": "WWDWW",
         "color": "ffff00",
         "link": "https://www.espn.com/soccer/club/_/id/436/fenerbahce"
       },
@@ -644,9 +644,9 @@
       "href": "https://www.espn.com/soccer/match/_/gameId/401915375/fenerbahce-shakhtar-donetsk",
       "source": "ESPN",
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401915375/fenerbahce-shakhtar-donetsk",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
       "slug": "401915373-sporting-cp-vs-manchester-united",
@@ -667,7 +667,7 @@
         "abbreviation": "SCP",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2250.png",
         "record": "3-1-1",
-        "form": "DWWWW",
+        "form": "LDWWW",
         "color": "008127",
         "link": "https://www.espn.com/soccer/club/_/id/2250/sporting-cp"
       },
@@ -677,7 +677,7 @@
         "abbreviation": "MAN",
         "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
         "record": "2-1-2",
-        "form": "DLDWL",
+        "form": "LDLDW",
         "color": "da020e",
         "link": "https://www.espn.com/soccer/club/_/id/360/manchester-united"
       },
@@ -729,9 +729,9 @@
       "href": "https://www.espn.com/soccer/match/_/gameId/401915373/manchester-united-sporting-cp",
       "source": "ESPN",
       "source_url": "https://www.espn.com/soccer/match/_/gameId/401915373/manchester-united-sporting-cp",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
       "slug": "600057450-qatar-airways-qatar-grand-prix",
@@ -742,10 +742,10 @@
       "sport": "Motorsport",
       "league": "Formula 1",
       "league_key": "racing/f1",
-      "state": "scheduled",
-      "state_label": "Scheduled",
-      "status_detail": "11/27 - 8:30 AM EST",
-      "badge": "",
+      "state": "finished",
+      "state_label": "Final",
+      "status_detail": "Final",
+      "badge": "FT",
       "home": null,
       "away": null,
       "home_score": "",
@@ -758,14 +758,14 @@
       "date_label": "Fri 27 Nov",
       "kickoff": "2026-11-27T13:30:00Z",
       "venue": "",
-      "overview": "",
+      "overview": "Final",
       "poster": "",
       "backdrop": "",
       "accent": "",
       "genres": [
         "Motorsport"
       ],
-      "meta": "Formula 1 · Fri 27 Nov, 13:30 UTC",
+      "meta": "Formula 1 · Final",
       "trailer": "",
       "watch": [],
       "broadcasts": [
@@ -778,8 +778,8 @@
       ],
       "links": {
         "fixture": "https://www.espn.com/f1/race/_/id/600057450",
-        "recap": "",
-        "results": "",
+        "recap": "https://www.espn.com/f1/report/_/id/600057450",
+        "results": "https://www.espn.com/f1/results/_/id/600057450",
         "boxscore": "",
         "highlights": ""
       },
@@ -787,100 +787,100 @@
         {
           "label": "FP1",
           "kickoff": "2026-11-27T13:30:00Z",
-          "state": "scheduled",
-          "state_label": "Scheduled",
-          "status_detail": "11/27 - 8:30 AM EST"
+          "state": "finished",
+          "state_label": "Final",
+          "status_detail": "Final"
         },
         {
           "label": "FP2",
           "kickoff": "2026-11-27T17:00:00Z",
-          "state": "scheduled",
-          "state_label": "Scheduled",
-          "status_detail": "11/27 - 12:00 PM EST"
+          "state": "finished",
+          "state_label": "Final",
+          "status_detail": "Final"
         },
         {
           "label": "FP3",
           "kickoff": "2026-11-28T14:30:00Z",
-          "state": "scheduled",
-          "state_label": "Scheduled",
-          "status_detail": "11/28 - 9:30 AM EST"
+          "state": "finished",
+          "state_label": "Final",
+          "status_detail": "Final"
         },
         {
           "label": "Qual",
           "kickoff": "2026-11-28T18:00:00Z",
-          "state": "scheduled",
-          "state_label": "Scheduled",
-          "status_detail": "11/28 - 1:00 PM EST"
+          "state": "finished",
+          "state_label": "Final",
+          "status_detail": "Final"
         },
         {
           "label": "Race",
           "kickoff": "2026-11-29T16:00:00Z",
-          "state": "scheduled",
-          "state_label": "Scheduled",
-          "status_detail": "11/29 - 11:00 AM EST"
+          "state": "finished",
+          "state_label": "Final",
+          "status_detail": "Final"
         }
       ],
       "lists": [
-        "upcoming"
+        "results"
       ],
       "href": "https://www.espn.com/f1/race/_/id/600057450",
       "source": "ESPN",
       "source_url": "https://www.espn.com/f1/race/_/id/600057450",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
-      "slug": "401884720-werder-bremen-vs-borussia-monchengladbach",
-      "id": "espn-401884720",
-      "title": "Werder Bremen vs Borussia Mönchengladbach",
+      "slug": "401884724-sc-freiburg-vs-rb-leipzig",
+      "id": "espn-401884724",
+      "title": "SC Freiburg vs RB Leipzig",
       "kind": "event",
       "group": "football",
       "sport": "Soccer",
       "league": "Bundesliga",
       "league_key": "soccer/ger.1",
-      "state": "scheduled",
-      "state_label": "Scheduled",
-      "status_detail": "Scheduled",
-      "badge": "",
+      "state": "finished",
+      "state_label": "Full time",
+      "status_detail": "FT",
+      "badge": "FT",
       "home": {
-        "name": "Werder Bremen",
-        "short_name": "Bremen",
-        "abbreviation": "SVW",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/137.png",
-        "record": "5-3-2",
-        "form": "WLWLW",
-        "color": "03915c",
-        "link": "https://www.espn.com/soccer/club/_/id/137/werder-bremen"
+        "name": "SC Freiburg",
+        "short_name": "Freiburg",
+        "abbreviation": "SCF",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/126.png",
+        "record": "7-2-2",
+        "form": "DWWWW",
+        "color": "DA0308",
+        "link": "https://www.espn.com/soccer/club/_/id/126/sc-freiburg"
       },
       "away": {
-        "name": "Borussia Mönchengladbach",
-        "short_name": "Gladbach",
-        "abbreviation": "BMG",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/268.png",
-        "record": "1-1-8",
-        "form": "LLDWW",
+        "name": "RB Leipzig",
+        "short_name": "RB Leipzig",
+        "abbreviation": "RBL",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/11420.png",
+        "record": "7-1-3",
+        "form": "DWWWL",
         "color": "ffffff",
-        "link": "https://www.espn.com/soccer/club/_/id/268/borussia-monchengladbach"
+        "link": "https://www.espn.com/soccer/club/_/id/11420/rb-leipzig"
       },
-      "home_score": "",
-      "away_score": "",
-      "score": "",
+      "home_score": "2",
+      "away_score": "2",
+      "score": "2-2",
       "year": 2026,
-      "date": "2026-11-27",
-      "time": "19:30",
-      "time_utc": "19:30 UTC",
-      "date_label": "Fri 27 Nov",
-      "kickoff": "2026-11-27T19:30:00Z",
-      "venue": "Weserstadion",
-      "overview": "",
+      "date": "2026-11-29",
+      "time": "14:30",
+      "time_utc": "14:30 UTC",
+      "date_label": "Sun 29 Nov",
+      "kickoff": "2026-11-29T14:30:00Z",
+      "venue": "Europa-Park Stadion",
+      "overview": "FT",
       "poster": "",
       "backdrop": "",
       "accent": "",
       "genres": [
         "Football"
       ],
-      "meta": "Bundesliga · Fri 27 Nov, 19:30 UTC",
+      "meta": "Bundesliga · Full time 2-2",
       "trailer": "",
       "watch": [],
       "broadcasts": [
@@ -892,7 +892,7 @@
         }
       ],
       "links": {
-        "fixture": "https://www.espn.com/soccer/match/_/gameId/401884720/borussia-monchengladbach-werder-bremen",
+        "fixture": "https://www.espn.com/soccer/match/_/gameId/401884724/rb-leipzig-sc-freiburg",
         "recap": "",
         "results": "",
         "boxscore": "",
@@ -900,66 +900,224 @@
       },
       "sessions": [],
       "lists": [
-        "upcoming"
+        "results"
       ],
-      "href": "https://www.espn.com/soccer/match/_/gameId/401884720/borussia-monchengladbach-werder-bremen",
+      "href": "https://www.espn.com/soccer/match/_/gameId/401884724/rb-leipzig-sc-freiburg",
       "source": "ESPN",
-      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884720/borussia-monchengladbach-werder-bremen",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884724/rb-leipzig-sc-freiburg",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
-      "slug": "401875004-venezia-vs-bologna",
-      "id": "espn-401875004",
-      "title": "Venezia vs Bologna",
+      "slug": "401884725-tsg-hoffenheim-vs-fc-augsburg",
+      "id": "espn-401884725",
+      "title": "TSG Hoffenheim vs FC Augsburg",
       "kind": "event",
       "group": "football",
       "sport": "Soccer",
-      "league": "Serie A",
-      "league_key": "soccer/ita.1",
-      "state": "scheduled",
-      "state_label": "Scheduled",
-      "status_detail": "Scheduled",
-      "badge": "",
+      "league": "Bundesliga",
+      "league_key": "soccer/ger.1",
+      "state": "finished",
+      "state_label": "Full time",
+      "status_detail": "FT",
+      "badge": "FT",
       "home": {
-        "name": "Venezia",
-        "short_name": "Venezia",
-        "abbreviation": "VEN",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/17530.png",
-        "record": "2-0-10",
-        "form": "LWLLL",
-        "color": "000000",
-        "link": "https://www.espn.com/soccer/club/_/id/17530/venezia"
+        "name": "TSG Hoffenheim",
+        "short_name": "Hoffenheim",
+        "abbreviation": "TSG",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/7911.png",
+        "record": "4-0-7",
+        "form": "LWLWD",
+        "color": "003399",
+        "link": "https://www.espn.com/soccer/club/_/id/7911/tsg-hoffenheim"
       },
       "away": {
-        "name": "Bologna",
-        "short_name": "Bologna",
-        "abbreviation": "BOL",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/107.png",
-        "record": "5-3-4",
-        "form": "DWWWW",
-        "color": "04043d",
-        "link": "https://www.espn.com/soccer/club/_/id/107/bologna"
+        "name": "FC Augsburg",
+        "short_name": "Augsburg",
+        "abbreviation": "FCA",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3841.png",
+        "record": "4-3-4",
+        "form": "WWLLW",
+        "color": "ffffff",
+        "link": "https://www.espn.com/soccer/club/_/id/3841/fc-augsburg"
       },
-      "home_score": "",
-      "away_score": "",
-      "score": "",
+      "home_score": "0",
+      "away_score": "4",
+      "score": "0-4",
       "year": 2026,
-      "date": "2026-11-27",
-      "time": "19:45",
-      "time_utc": "19:45 UTC",
-      "date_label": "Fri 27 Nov",
-      "kickoff": "2026-11-27T19:45:00Z",
-      "venue": "Stadio Pier Luigi Penzo",
-      "overview": "",
+      "date": "2026-11-29",
+      "time": "16:30",
+      "time_utc": "16:30 UTC",
+      "date_label": "Sun 29 Nov",
+      "kickoff": "2026-11-29T16:30:00Z",
+      "venue": "PreZero Arena",
+      "overview": "FT",
       "poster": "",
       "backdrop": "",
       "accent": "",
       "genres": [
         "Football"
       ],
-      "meta": "Serie A · Fri 27 Nov, 19:45 UTC",
+      "meta": "Bundesliga · Full time 0-4",
+      "trailer": "",
+      "watch": [],
+      "broadcasts": [
+        {
+          "name": "Fandango",
+          "type": "STREAMING",
+          "market": "National",
+          "region": "US"
+        }
+      ],
+      "links": {
+        "fixture": "https://www.espn.com/soccer/match/_/gameId/401884725/fc-augsburg-tsg-hoffenheim",
+        "recap": "",
+        "results": "",
+        "boxscore": "",
+        "highlights": ""
+      },
+      "sessions": [],
+      "lists": [
+        "results"
+      ],
+      "href": "https://www.espn.com/soccer/match/_/gameId/401884725/fc-augsburg-tsg-hoffenheim",
+      "source": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884725/fc-augsburg-tsg-hoffenheim",
+      "observed_at": "2026-11-30T19:39:33.456Z",
+      "stale": false,
+      "fetched_at": "2026-11-30T19:39:33.456Z"
+    },
+    {
+      "slug": "401884727-borussia-dortmund-vs-bayer-leverkusen",
+      "id": "espn-401884727",
+      "title": "Borussia Dortmund vs Bayer Leverkusen",
+      "kind": "event",
+      "group": "football",
+      "sport": "Soccer",
+      "league": "Bundesliga",
+      "league_key": "soccer/ger.1",
+      "state": "finished",
+      "state_label": "Full time",
+      "status_detail": "FT",
+      "badge": "FT",
+      "home": {
+        "name": "Borussia Dortmund",
+        "short_name": "Dortmund",
+        "abbreviation": "DOR",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/124.png",
+        "record": "7-3-1",
+        "form": "LDWWW",
+        "color": "ffee00",
+        "link": "https://www.espn.com/soccer/club/_/id/124/borussia-dortmund"
+      },
+      "away": {
+        "name": "Bayer Leverkusen",
+        "short_name": "Leverkusen",
+        "abbreviation": "B04",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/131.png",
+        "record": "7-1-3",
+        "form": "WWWWL",
+        "color": "DA0308",
+        "link": "https://www.espn.com/soccer/club/_/id/131/bayer-leverkusen"
+      },
+      "home_score": "1",
+      "away_score": "2",
+      "score": "1-2",
+      "year": 2026,
+      "date": "2026-11-29",
+      "time": "18:30",
+      "time_utc": "18:30 UTC",
+      "date_label": "Sun 29 Nov",
+      "kickoff": "2026-11-29T18:30:00Z",
+      "venue": "Signal Iduna Park",
+      "overview": "FT",
+      "poster": "",
+      "backdrop": "",
+      "accent": "",
+      "genres": [
+        "Football"
+      ],
+      "meta": "Bundesliga · Full time 1-2",
+      "trailer": "",
+      "watch": [],
+      "broadcasts": [
+        {
+          "name": "Fandango",
+          "type": "STREAMING",
+          "market": "National",
+          "region": "US"
+        }
+      ],
+      "links": {
+        "fixture": "https://www.espn.com/soccer/match/_/gameId/401884727/bayer-leverkusen-borussia-dortmund",
+        "recap": "",
+        "results": "",
+        "boxscore": "",
+        "highlights": ""
+      },
+      "sessions": [],
+      "lists": [
+        "results"
+      ],
+      "href": "https://www.espn.com/soccer/match/_/gameId/401884727/bayer-leverkusen-borussia-dortmund",
+      "source": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884727/bayer-leverkusen-borussia-dortmund",
+      "observed_at": "2026-11-30T19:39:33.456Z",
+      "stale": false,
+      "fetched_at": "2026-11-30T19:39:33.456Z"
+    },
+    {
+      "slug": "401875095-lecce-vs-atalanta",
+      "id": "espn-401875095",
+      "title": "Lecce vs Atalanta",
+      "kind": "event",
+      "group": "football",
+      "sport": "Soccer",
+      "league": "Serie A",
+      "league_key": "soccer/ita.1",
+      "state": "finished",
+      "state_label": "Full time",
+      "status_detail": "FT",
+      "badge": "FT",
+      "home": {
+        "name": "Lecce",
+        "short_name": "Lecce",
+        "abbreviation": "LEC",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/113.png",
+        "record": "3-1-9",
+        "form": "LLDLL",
+        "color": "FCED0B",
+        "link": "https://www.espn.com/soccer/club/_/id/113/lecce"
+      },
+      "away": {
+        "name": "Atalanta",
+        "short_name": "Atalanta",
+        "abbreviation": "ATA",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/105.png",
+        "record": "5-3-5",
+        "form": "WWDWD",
+        "color": "1157bf",
+        "link": "https://www.espn.com/soccer/club/_/id/105/atalanta"
+      },
+      "home_score": "1",
+      "away_score": "2",
+      "score": "1-2",
+      "year": 2026,
+      "date": "2026-11-30",
+      "time": "17:30",
+      "time_utc": "17:30 UTC",
+      "date_label": "Mon 30 Nov",
+      "kickoff": "2026-11-30T17:30:00Z",
+      "venue": "Via Del Mare",
+      "overview": "FT",
+      "poster": "",
+      "backdrop": "",
+      "accent": "",
+      "genres": [
+        "Football"
+      ],
+      "meta": "Serie A · Full time 1-2",
       "trailer": "",
       "watch": [],
       "broadcasts": [
@@ -971,7 +1129,7 @@
         }
       ],
       "links": {
-        "fixture": "https://www.espn.com/soccer/match/_/gameId/401875004/bologna-venezia",
+        "fixture": "https://www.espn.com/soccer/match/_/gameId/401875095/atalanta-lecce",
         "recap": "",
         "results": "",
         "boxscore": "",
@@ -979,58 +1137,58 @@
       },
       "sessions": [],
       "lists": [
-        "upcoming"
+        "results"
       ],
-      "href": "https://www.espn.com/soccer/match/_/gameId/401875004/bologna-venezia",
+      "href": "https://www.espn.com/soccer/match/_/gameId/401875095/atalanta-lecce",
       "source": "ESPN",
-      "source_url": "https://www.espn.com/soccer/match/_/gameId/401875004/bologna-venezia",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401875095/atalanta-lecce",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
-      "slug": "401879225-nottingham-forest-vs-chelsea",
-      "id": "espn-401879225",
-      "title": "Nottingham Forest vs Chelsea",
+      "slug": "401875019-cagliari-vs-ac-milan",
+      "id": "espn-401875019",
+      "title": "Cagliari vs AC Milan",
       "kind": "event",
       "group": "football",
       "sport": "Soccer",
-      "league": "Premier League",
-      "league_key": "soccer/eng.1",
+      "league": "Serie A",
+      "league_key": "soccer/ita.1",
       "state": "scheduled",
       "state_label": "Scheduled",
       "status_detail": "Scheduled",
       "badge": "",
       "home": {
-        "name": "Nottingham Forest",
-        "short_name": "Nottm Forest",
-        "abbreviation": "NFO",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-        "record": "2-3-6",
-        "form": "LWLDL",
-        "color": "c8102e",
-        "link": "https://www.espn.com/soccer/club/_/id/393/nottingham-forest"
+        "name": "Cagliari",
+        "short_name": "Cagliari",
+        "abbreviation": "CAG",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2925.png",
+        "record": "5-1-6",
+        "form": "LWLLL",
+        "color": "282846",
+        "link": "https://www.espn.com/soccer/club/_/id/2925/cagliari"
       },
       "away": {
-        "name": "Chelsea",
-        "short_name": "Chelsea",
-        "abbreviation": "CHE",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-        "record": "5-1-5",
-        "form": "DLWLL",
-        "color": "144992",
-        "link": "https://www.espn.com/soccer/club/_/id/363/chelsea"
+        "name": "AC Milan",
+        "short_name": "Milan",
+        "abbreviation": "MIL",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/103.png",
+        "record": "8-3-1",
+        "form": "WWWLW",
+        "color": "e4002b",
+        "link": "https://www.espn.com/soccer/club/_/id/103/ac-milan"
       },
       "home_score": "",
       "away_score": "",
       "score": "",
       "year": 2026,
-      "date": "2026-11-27",
-      "time": "20:00",
-      "time_utc": "20:00 UTC",
-      "date_label": "Fri 27 Nov",
-      "kickoff": "2026-11-27T20:00:00Z",
-      "venue": "The City Ground",
+      "date": "2026-11-30",
+      "time": "19:45",
+      "time_utc": "19:45 UTC",
+      "date_label": "Mon 30 Nov",
+      "kickoff": "2026-11-30T19:45:00Z",
+      "venue": "Unipol Domus",
       "overview": "",
       "poster": "",
       "backdrop": "",
@@ -1038,25 +1196,19 @@
       "genres": [
         "Football"
       ],
-      "meta": "Premier League · Fri 27 Nov, 20:00 UTC",
+      "meta": "Serie A · Mon 30 Nov, 19:45 UTC",
       "trailer": "",
       "watch": [],
       "broadcasts": [
         {
-          "name": "USA Net",
-          "type": "TV",
-          "market": "National",
-          "region": "US"
-        },
-        {
-          "name": "Universo",
+          "name": "Paramount+",
           "type": "STREAMING",
           "market": "National",
           "region": "US"
         }
       ],
       "links": {
-        "fixture": "https://www.espn.com/soccer/match/_/gameId/401879225/chelsea-nottingham-forest",
+        "fixture": "https://www.espn.com/soccer/match/_/gameId/401875019/ac-milan-cagliari",
         "recap": "",
         "results": "",
         "boxscore": "",
@@ -1066,17 +1218,17 @@
       "lists": [
         "upcoming"
       ],
-      "href": "https://www.espn.com/soccer/match/_/gameId/401879225/chelsea-nottingham-forest",
+      "href": "https://www.espn.com/soccer/match/_/gameId/401875019/ac-milan-cagliari",
       "source": "ESPN",
-      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879225/chelsea-nottingham-forest",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401875019/ac-milan-cagliari",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
-      "slug": "401882791-levante-vs-racing-santander",
-      "id": "espn-401882791",
-      "title": "Levante vs Racing Santander",
+      "slug": "401882792-espanyol-vs-getafe",
+      "id": "espn-401882792",
+      "title": "Espanyol vs Getafe",
       "kind": "event",
       "group": "football",
       "sport": "Soccer",
@@ -1087,35 +1239,35 @@
       "status_detail": "Scheduled",
       "badge": "",
       "home": {
-        "name": "Levante",
-        "short_name": "Levante",
-        "abbreviation": "LEV",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
-        "record": "2-6-5",
-        "form": "DWDLL",
-        "color": "C8142F",
-        "link": "https://www.espn.com/soccer/club/_/id/1538/levante"
+        "name": "Espanyol",
+        "short_name": "Espanyol",
+        "abbreviation": "ESP",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",
+        "record": "4-3-6",
+        "form": "WDWLL",
+        "color": "3366CC",
+        "link": "https://www.espn.com/soccer/club/_/id/88/espanyol"
       },
       "away": {
-        "name": "Racing Santander",
-        "short_name": "Racing",
-        "abbreviation": "RAC",
-        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
-        "record": "5-2-6",
-        "form": "WWLWW",
-        "color": "ffffff",
-        "link": "https://www.espn.com/soccer/club/_/id/87/racing-santander"
+        "name": "Getafe",
+        "short_name": "Getafe",
+        "abbreviation": "GET",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
+        "record": "3-3-7",
+        "form": "DLLLW",
+        "color": "0000ff",
+        "link": "https://www.espn.com/soccer/club/_/id/2922/getafe"
       },
       "home_score": "",
       "away_score": "",
       "score": "",
       "year": 2026,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "time": "20:00",
       "time_utc": "20:00 UTC",
-      "date_label": "Fri 27 Nov",
-      "kickoff": "2026-11-27T20:00:00Z",
-      "venue": "Estadi Ciutat de València",
+      "date_label": "Mon 30 Nov",
+      "kickoff": "2026-11-30T20:00:00Z",
+      "venue": "RCDE Stadium",
       "overview": "",
       "poster": "",
       "backdrop": "",
@@ -1123,7 +1275,7 @@
       "genres": [
         "Football"
       ],
-      "meta": "La Liga · Fri 27 Nov, 20:00 UTC",
+      "meta": "La Liga · Mon 30 Nov, 20:00 UTC",
       "trailer": "",
       "watch": [],
       "broadcasts": [
@@ -1141,7 +1293,7 @@
         }
       ],
       "links": {
-        "fixture": "https://www.espn.com/soccer/match/_/gameId/401882791/racing-santander-levante",
+        "fixture": "https://www.espn.com/soccer/match/_/gameId/401882792/getafe-espanyol",
         "recap": "",
         "results": "",
         "boxscore": "",
@@ -1151,17 +1303,17 @@
       "lists": [
         "upcoming"
       ],
-      "href": "https://www.espn.com/soccer/match/_/gameId/401882791/racing-santander-levante",
+      "href": "https://www.espn.com/soccer/match/_/gameId/401882792/getafe-espanyol",
       "source": "ESPN",
-      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882791/racing-santander-levante",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882792/getafe-espanyol",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
-      "slug": "401909326-new-york-knicks-vs-miami-heat",
-      "id": "espn-401909326",
-      "title": "New York Knicks vs Miami Heat",
+      "slug": "401910061-charlotte-hornets-vs-washington-wizards",
+      "id": "espn-401910061",
+      "title": "Charlotte Hornets vs Washington Wizards",
       "kind": "event",
       "group": "basketball",
       "sport": "Basketball",
@@ -1169,38 +1321,38 @@
       "league_key": "basketball/nba",
       "state": "scheduled",
       "state_label": "Scheduled",
-      "status_detail": "11/27 - 7:00 PM EST",
+      "status_detail": "11/30 - 7:00 PM EST",
       "badge": "",
       "home": {
-        "name": "New York Knicks",
-        "short_name": "Knicks",
-        "abbreviation": "NY",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
-        "record": "12-6",
+        "name": "Charlotte Hornets",
+        "short_name": "Hornets",
+        "abbreviation": "CHA",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+        "record": "4-14",
         "form": "",
-        "color": "1d428a",
-        "link": "https://www.espn.com/nba/team/_/name/ny/new-york-knicks"
+        "color": "008ca8",
+        "link": "https://www.espn.com/nba/team/_/name/cha/charlotte-hornets"
       },
       "away": {
-        "name": "Miami Heat",
-        "short_name": "Heat",
-        "abbreviation": "MIA",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
-        "record": "10-7",
+        "name": "Washington Wizards",
+        "short_name": "Wizards",
+        "abbreviation": "WSH",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+        "record": "7-13",
         "form": "",
-        "color": "98002e",
-        "link": "https://www.espn.com/nba/team/_/name/mia/miami-heat"
+        "color": "e31837",
+        "link": "https://www.espn.com/nba/team/_/name/wsh/washington-wizards"
       },
       "home_score": "",
       "away_score": "",
       "score": "",
       "year": 2026,
-      "date": "2026-11-28",
+      "date": "2026-12-01",
       "time": "00:00",
       "time_utc": "00:00 UTC",
-      "date_label": "Sat 28 Nov",
-      "kickoff": "2026-11-28T00:00:00Z",
-      "venue": "Madison Square Garden",
+      "date_label": "Tue 1 Dec",
+      "kickoff": "2026-12-01T00:00:00Z",
+      "venue": "Spectrum Center",
       "overview": "",
       "poster": "",
       "backdrop": "",
@@ -1208,19 +1360,19 @@
       "genres": [
         "Basketball"
       ],
-      "meta": "NBA · Sat 28 Nov, 00:00 UTC",
+      "meta": "NBA · Tue 1 Dec, 00:00 UTC",
       "trailer": "",
       "watch": [],
       "broadcasts": [
         {
-          "name": "Prime Video",
-          "type": "Streaming",
-          "market": "National",
+          "name": "MNMT",
+          "type": "TV",
+          "market": "Away",
           "region": "US"
         }
       ],
       "links": {
-        "fixture": "https://www.espn.com/nba/game/_/gameId/401909326/heat-knicks",
+        "fixture": "https://www.espn.com/nba/game/_/gameId/401910061/wizards-hornets",
         "recap": "",
         "results": "",
         "boxscore": "",
@@ -1230,17 +1382,17 @@
       "lists": [
         "upcoming"
       ],
-      "href": "https://www.espn.com/nba/game/_/gameId/401909326/heat-knicks",
+      "href": "https://www.espn.com/nba/game/_/gameId/401910061/wizards-hornets",
       "source": "ESPN",
-      "source_url": "https://www.espn.com/nba/game/_/gameId/401909326/heat-knicks",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "source_url": "https://www.espn.com/nba/game/_/gameId/401910061/wizards-hornets",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
-      "slug": "401909327-detroit-pistons-vs-milwaukee-bucks",
-      "id": "espn-401909327",
-      "title": "Detroit Pistons vs Milwaukee Bucks",
+      "slug": "401910062-detroit-pistons-vs-denver-nuggets",
+      "id": "espn-401910062",
+      "title": "Detroit Pistons vs Denver Nuggets",
       "kind": "event",
       "group": "basketball",
       "sport": "Basketball",
@@ -1248,593 +1400,24 @@
       "league_key": "basketball/nba",
       "state": "scheduled",
       "state_label": "Scheduled",
-      "status_detail": "11/27 - 7:30 PM EST",
+      "status_detail": "11/30 - 7:00 PM EST",
       "badge": "",
       "home": {
         "name": "Detroit Pistons",
         "short_name": "Pistons",
         "abbreviation": "DET",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
-        "record": "11-6",
+        "record": "12-7",
         "form": "",
         "color": "1d428a",
         "link": "https://www.espn.com/nba/team/_/name/det/detroit-pistons"
-      },
-      "away": {
-        "name": "Milwaukee Bucks",
-        "short_name": "Bucks",
-        "abbreviation": "MIL",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
-        "record": "2-17",
-        "form": "",
-        "color": "00471b",
-        "link": "https://www.espn.com/nba/team/_/name/mil/milwaukee-bucks"
-      },
-      "home_score": "",
-      "away_score": "",
-      "score": "",
-      "year": 2026,
-      "date": "2026-11-28",
-      "time": "00:30",
-      "time_utc": "00:30 UTC",
-      "date_label": "Sat 28 Nov",
-      "kickoff": "2026-11-28T00:30:00Z",
-      "venue": "Little Caesars Arena",
-      "overview": "",
-      "poster": "",
-      "backdrop": "",
-      "accent": "",
-      "genres": [
-        "Basketball"
-      ],
-      "meta": "NBA · Sat 28 Nov, 00:30 UTC",
-      "trailer": "",
-      "watch": [],
-      "broadcasts": [
-        {
-          "name": "MyMi",
-          "type": "TV",
-          "market": "Away",
-          "region": "US"
-        },
-        {
-          "name": "Bucks App",
-          "type": "Streaming",
-          "market": "Away",
-          "region": "US"
-        }
-      ],
-      "links": {
-        "fixture": "https://www.espn.com/nba/game/_/gameId/401909327/bucks-pistons",
-        "recap": "",
-        "results": "",
-        "boxscore": "",
-        "highlights": ""
-      },
-      "sessions": [],
-      "lists": [
-        "upcoming"
-      ],
-      "href": "https://www.espn.com/nba/game/_/gameId/401909327/bucks-pistons",
-      "source": "ESPN",
-      "source_url": "https://www.espn.com/nba/game/_/gameId/401909327/bucks-pistons",
-      "observed_at": "2026-11-27T05:03:11.973Z",
-      "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
-    },
-    {
-      "slug": "401909328-indiana-pacers-vs-philadelphia-76ers",
-      "id": "espn-401909328",
-      "title": "Indiana Pacers vs Philadelphia 76ers",
-      "kind": "event",
-      "group": "basketball",
-      "sport": "Basketball",
-      "league": "NBA",
-      "league_key": "basketball/nba",
-      "state": "scheduled",
-      "state_label": "Scheduled",
-      "status_detail": "11/27 - 7:30 PM EST",
-      "badge": "",
-      "home": {
-        "name": "Indiana Pacers",
-        "short_name": "Pacers",
-        "abbreviation": "IND",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
-        "record": "6-12",
-        "form": "",
-        "color": "0c2340",
-        "link": "https://www.espn.com/nba/team/_/name/ind/indiana-pacers"
-      },
-      "away": {
-        "name": "Philadelphia 76ers",
-        "short_name": "76ers",
-        "abbreviation": "PHI",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-        "record": "15-4",
-        "form": "",
-        "color": "1d428a",
-        "link": "https://www.espn.com/nba/team/_/name/phi/philadelphia-76ers"
-      },
-      "home_score": "",
-      "away_score": "",
-      "score": "",
-      "year": 2026,
-      "date": "2026-11-28",
-      "time": "00:30",
-      "time_utc": "00:30 UTC",
-      "date_label": "Sat 28 Nov",
-      "kickoff": "2026-11-28T00:30:00Z",
-      "venue": "Gainbridge Fieldhouse",
-      "overview": "",
-      "poster": "",
-      "backdrop": "",
-      "accent": "",
-      "genres": [
-        "Basketball"
-      ],
-      "meta": "NBA · Sat 28 Nov, 00:30 UTC",
-      "trailer": "",
-      "watch": [],
-      "broadcasts": [],
-      "links": {
-        "fixture": "https://www.espn.com/nba/game/_/gameId/401909328/76ers-pacers",
-        "recap": "",
-        "results": "",
-        "boxscore": "",
-        "highlights": ""
-      },
-      "sessions": [],
-      "lists": [
-        "upcoming"
-      ],
-      "href": "https://www.espn.com/nba/game/_/gameId/401909328/76ers-pacers",
-      "source": "ESPN",
-      "source_url": "https://www.espn.com/nba/game/_/gameId/401909328/76ers-pacers",
-      "observed_at": "2026-11-27T05:03:11.973Z",
-      "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
-    },
-    {
-      "slug": "401909329-toronto-raptors-vs-brooklyn-nets",
-      "id": "espn-401909329",
-      "title": "Toronto Raptors vs Brooklyn Nets",
-      "kind": "event",
-      "group": "basketball",
-      "sport": "Basketball",
-      "league": "NBA",
-      "league_key": "basketball/nba",
-      "state": "scheduled",
-      "state_label": "Scheduled",
-      "status_detail": "11/27 - 7:30 PM EST",
-      "badge": "",
-      "home": {
-        "name": "Toronto Raptors",
-        "short_name": "Raptors",
-        "abbreviation": "TOR",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
-        "record": "6-11",
-        "form": "",
-        "color": "d91244",
-        "link": "https://www.espn.com/nba/team/_/name/tor/toronto-raptors"
-      },
-      "away": {
-        "name": "Brooklyn Nets",
-        "short_name": "Nets",
-        "abbreviation": "BKN",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-        "record": "4-13",
-        "form": "",
-        "color": "000000",
-        "link": "https://www.espn.com/nba/team/_/name/bkn/brooklyn-nets"
-      },
-      "home_score": "",
-      "away_score": "",
-      "score": "",
-      "year": 2026,
-      "date": "2026-11-28",
-      "time": "00:30",
-      "time_utc": "00:30 UTC",
-      "date_label": "Sat 28 Nov",
-      "kickoff": "2026-11-28T00:30:00Z",
-      "venue": "Scotiabank Arena",
-      "overview": "",
-      "poster": "",
-      "backdrop": "",
-      "accent": "",
-      "genres": [
-        "Basketball"
-      ],
-      "meta": "NBA · Sat 28 Nov, 00:30 UTC",
-      "trailer": "",
-      "watch": [],
-      "broadcasts": [
-        {
-          "name": "DAZN (YES)",
-          "type": "Streaming",
-          "market": "Away",
-          "region": "US"
-        }
-      ],
-      "links": {
-        "fixture": "https://www.espn.com/nba/game/_/gameId/401909329/nets-raptors",
-        "recap": "",
-        "results": "",
-        "boxscore": "",
-        "highlights": ""
-      },
-      "sessions": [],
-      "lists": [
-        "upcoming"
-      ],
-      "href": "https://www.espn.com/nba/game/_/gameId/401909329/nets-raptors",
-      "source": "ESPN",
-      "source_url": "https://www.espn.com/nba/game/_/gameId/401909329/nets-raptors",
-      "observed_at": "2026-11-27T05:03:11.973Z",
-      "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
-    },
-    {
-      "slug": "401909330-boston-celtics-vs-atlanta-hawks",
-      "id": "espn-401909330",
-      "title": "Boston Celtics vs Atlanta Hawks",
-      "kind": "event",
-      "group": "basketball",
-      "sport": "Basketball",
-      "league": "NBA",
-      "league_key": "basketball/nba",
-      "state": "scheduled",
-      "state_label": "Scheduled",
-      "status_detail": "11/27 - 8:00 PM EST",
-      "badge": "",
-      "home": {
-        "name": "Boston Celtics",
-        "short_name": "Celtics",
-        "abbreviation": "BOS",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-        "record": "12-6",
-        "form": "",
-        "color": "008348",
-        "link": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
-      },
-      "away": {
-        "name": "Atlanta Hawks",
-        "short_name": "Hawks",
-        "abbreviation": "ATL",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-        "record": "11-6",
-        "form": "",
-        "color": "c8102e",
-        "link": "https://www.espn.com/nba/team/_/name/atl/atlanta-hawks"
-      },
-      "home_score": "",
-      "away_score": "",
-      "score": "",
-      "year": 2026,
-      "date": "2026-11-28",
-      "time": "01:00",
-      "time_utc": "01:00 UTC",
-      "date_label": "Sat 28 Nov",
-      "kickoff": "2026-11-28T01:00:00Z",
-      "venue": "TD Garden",
-      "overview": "",
-      "poster": "",
-      "backdrop": "",
-      "accent": "",
-      "genres": [
-        "Basketball"
-      ],
-      "meta": "NBA · Sat 28 Nov, 01:00 UTC",
-      "trailer": "",
-      "watch": [],
-      "broadcasts": [],
-      "links": {
-        "fixture": "https://www.espn.com/nba/game/_/gameId/401909330/hawks-celtics",
-        "recap": "",
-        "results": "",
-        "boxscore": "",
-        "highlights": ""
-      },
-      "sessions": [],
-      "lists": [
-        "upcoming"
-      ],
-      "href": "https://www.espn.com/nba/game/_/gameId/401909330/hawks-celtics",
-      "source": "ESPN",
-      "source_url": "https://www.espn.com/nba/game/_/gameId/401909330/hawks-celtics",
-      "observed_at": "2026-11-27T05:03:11.973Z",
-      "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
-    },
-    {
-      "slug": "401909331-minnesota-timberwolves-vs-memphis-grizzlies",
-      "id": "espn-401909331",
-      "title": "Minnesota Timberwolves vs Memphis Grizzlies",
-      "kind": "event",
-      "group": "basketball",
-      "sport": "Basketball",
-      "league": "NBA",
-      "league_key": "basketball/nba",
-      "state": "scheduled",
-      "state_label": "Scheduled",
-      "status_detail": "11/27 - 8:30 PM EST",
-      "badge": "",
-      "home": {
-        "name": "Minnesota Timberwolves",
-        "short_name": "Timberwolves",
-        "abbreviation": "MIN",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
-        "record": "14-5",
-        "form": "",
-        "color": "266092",
-        "link": "https://www.espn.com/nba/team/_/name/min/minnesota-timberwolves"
-      },
-      "away": {
-        "name": "Memphis Grizzlies",
-        "short_name": "Grizzlies",
-        "abbreviation": "MEM",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
-        "record": "14-5",
-        "form": "",
-        "color": "5d76a9",
-        "link": "https://www.espn.com/nba/team/_/name/mem/memphis-grizzlies"
-      },
-      "home_score": "",
-      "away_score": "",
-      "score": "",
-      "year": 2026,
-      "date": "2026-11-28",
-      "time": "01:30",
-      "time_utc": "01:30 UTC",
-      "date_label": "Sat 28 Nov",
-      "kickoff": "2026-11-28T01:30:00Z",
-      "venue": "Target Center",
-      "overview": "",
-      "poster": "",
-      "backdrop": "",
-      "accent": "",
-      "genres": [
-        "Basketball"
-      ],
-      "meta": "NBA · Sat 28 Nov, 01:30 UTC",
-      "trailer": "",
-      "watch": [],
-      "broadcasts": [
-        {
-          "name": "DAZN MIN",
-          "type": "Streaming",
-          "market": "Home",
-          "region": "US"
-        },
-        {
-          "name": "DAZN MEM",
-          "type": "Streaming",
-          "market": "Away",
-          "region": "US"
-        }
-      ],
-      "links": {
-        "fixture": "https://www.espn.com/nba/game/_/gameId/401909331/grizzlies-timberwolves",
-        "recap": "",
-        "results": "",
-        "boxscore": "",
-        "highlights": ""
-      },
-      "sessions": [],
-      "lists": [
-        "upcoming"
-      ],
-      "href": "https://www.espn.com/nba/game/_/gameId/401909331/grizzlies-timberwolves",
-      "source": "ESPN",
-      "source_url": "https://www.espn.com/nba/game/_/gameId/401909331/grizzlies-timberwolves",
-      "observed_at": "2026-11-27T05:03:11.973Z",
-      "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
-    },
-    {
-      "slug": "401909332-phoenix-suns-vs-dallas-mavericks",
-      "id": "espn-401909332",
-      "title": "Phoenix Suns vs Dallas Mavericks",
-      "kind": "event",
-      "group": "basketball",
-      "sport": "Basketball",
-      "league": "NBA",
-      "league_key": "basketball/nba",
-      "state": "scheduled",
-      "state_label": "Scheduled",
-      "status_detail": "11/27 - 9:00 PM EST",
-      "badge": "",
-      "home": {
-        "name": "Phoenix Suns",
-        "short_name": "Suns",
-        "abbreviation": "PHX",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
-        "record": "9-8",
-        "form": "",
-        "color": "29127a",
-        "link": "https://www.espn.com/nba/team/_/name/phx/phoenix-suns"
-      },
-      "away": {
-        "name": "Dallas Mavericks",
-        "short_name": "Mavericks",
-        "abbreviation": "DAL",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-        "record": "11-7",
-        "form": "",
-        "color": "0064b1",
-        "link": "https://www.espn.com/nba/team/_/name/dal/dallas-mavericks"
-      },
-      "home_score": "",
-      "away_score": "",
-      "score": "",
-      "year": 2026,
-      "date": "2026-11-28",
-      "time": "02:00",
-      "time_utc": "02:00 UTC",
-      "date_label": "Sat 28 Nov",
-      "kickoff": "2026-11-28T02:00:00Z",
-      "venue": "Mortgage Matchup Center",
-      "overview": "",
-      "poster": "",
-      "backdrop": "",
-      "accent": "",
-      "genres": [
-        "Basketball"
-      ],
-      "meta": "NBA · Sat 28 Nov, 02:00 UTC",
-      "trailer": "",
-      "watch": [],
-      "broadcasts": [
-        {
-          "name": "Suns Live",
-          "type": "Streaming",
-          "market": "Home",
-          "region": "US"
-        },
-        {
-          "name": "Arizona's Family 3TV",
-          "type": "TV",
-          "market": "Home",
-          "region": "US"
-        },
-        {
-          "name": "KFAA-TV",
-          "type": "TV",
-          "market": "Away",
-          "region": "US"
-        },
-        {
-          "name": "MavsTV",
-          "type": "Streaming",
-          "market": "Away",
-          "region": "US"
-        }
-      ],
-      "links": {
-        "fixture": "https://www.espn.com/nba/game/_/gameId/401909332/mavericks-suns",
-        "recap": "",
-        "results": "",
-        "boxscore": "",
-        "highlights": ""
-      },
-      "sessions": [],
-      "lists": [
-        "upcoming"
-      ],
-      "href": "https://www.espn.com/nba/game/_/gameId/401909332/mavericks-suns",
-      "source": "ESPN",
-      "source_url": "https://www.espn.com/nba/game/_/gameId/401909332/mavericks-suns",
-      "observed_at": "2026-11-27T05:03:11.973Z",
-      "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
-    },
-    {
-      "slug": "401909333-san-antonio-spurs-vs-los-angeles-lakers",
-      "id": "espn-401909333",
-      "title": "San Antonio Spurs vs Los Angeles Lakers",
-      "kind": "event",
-      "group": "basketball",
-      "sport": "Basketball",
-      "league": "NBA",
-      "league_key": "basketball/nba",
-      "state": "scheduled",
-      "state_label": "Scheduled",
-      "status_detail": "11/27 - 9:30 PM EST",
-      "badge": "",
-      "home": {
-        "name": "San Antonio Spurs",
-        "short_name": "Spurs",
-        "abbreviation": "SA",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
-        "record": "15-4",
-        "form": "",
-        "color": "000000",
-        "link": "https://www.espn.com/nba/team/_/name/sa/san-antonio-spurs"
-      },
-      "away": {
-        "name": "Los Angeles Lakers",
-        "short_name": "Lakers",
-        "abbreviation": "LAL",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-        "record": "15-3",
-        "form": "",
-        "color": "552583",
-        "link": "https://www.espn.com/nba/team/_/name/lal/los-angeles-lakers"
-      },
-      "home_score": "",
-      "away_score": "",
-      "score": "",
-      "year": 2026,
-      "date": "2026-11-28",
-      "time": "02:30",
-      "time_utc": "02:30 UTC",
-      "date_label": "Sat 28 Nov",
-      "kickoff": "2026-11-28T02:30:00Z",
-      "venue": "Frost Bank Center",
-      "overview": "",
-      "poster": "",
-      "backdrop": "",
-      "accent": "",
-      "genres": [
-        "Basketball"
-      ],
-      "meta": "NBA · Sat 28 Nov, 02:30 UTC",
-      "trailer": "",
-      "watch": [],
-      "broadcasts": [
-        {
-          "name": "Prime Video",
-          "type": "Streaming",
-          "market": "National",
-          "region": "US"
-        }
-      ],
-      "links": {
-        "fixture": "https://www.espn.com/nba/game/_/gameId/401909333/lakers-spurs",
-        "recap": "",
-        "results": "",
-        "boxscore": "",
-        "highlights": ""
-      },
-      "sessions": [],
-      "lists": [
-        "upcoming"
-      ],
-      "href": "https://www.espn.com/nba/game/_/gameId/401909333/lakers-spurs",
-      "source": "ESPN",
-      "source_url": "https://www.espn.com/nba/game/_/gameId/401909333/lakers-spurs",
-      "observed_at": "2026-11-27T05:03:11.973Z",
-      "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
-    },
-    {
-      "slug": "401909334-utah-jazz-vs-denver-nuggets",
-      "id": "espn-401909334",
-      "title": "Utah Jazz vs Denver Nuggets",
-      "kind": "event",
-      "group": "basketball",
-      "sport": "Basketball",
-      "league": "NBA",
-      "league_key": "basketball/nba",
-      "state": "scheduled",
-      "state_label": "Scheduled",
-      "status_detail": "11/27 - 9:30 PM EST",
-      "badge": "",
-      "home": {
-        "name": "Utah Jazz",
-        "short_name": "Jazz",
-        "abbreviation": "UTAH",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
-        "record": "3-16",
-        "form": "",
-        "color": "4e008e",
-        "link": "https://www.espn.com/nba/team/_/name/utah/utah-jazz"
       },
       "away": {
         "name": "Denver Nuggets",
         "short_name": "Nuggets",
         "abbreviation": "DEN",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
-        "record": "10-6",
+        "record": "11-7",
         "form": "",
         "color": "0e2240",
         "link": "https://www.espn.com/nba/team/_/name/den/denver-nuggets"
@@ -1843,12 +1426,12 @@
       "away_score": "",
       "score": "",
       "year": 2026,
-      "date": "2026-11-28",
-      "time": "02:30",
-      "time_utc": "02:30 UTC",
-      "date_label": "Sat 28 Nov",
-      "kickoff": "2026-11-28T02:30:00Z",
-      "venue": "Delta Center",
+      "date": "2026-12-01",
+      "time": "00:00",
+      "time_utc": "00:00 UTC",
+      "date_label": "Tue 1 Dec",
+      "kickoff": "2026-12-01T00:00:00Z",
+      "venue": "Little Caesars Arena",
       "overview": "",
       "poster": "",
       "backdrop": "",
@@ -1856,25 +1439,12 @@
       "genres": [
         "Basketball"
       ],
-      "meta": "NBA · Sat 28 Nov, 02:30 UTC",
+      "meta": "NBA · Tue 1 Dec, 00:00 UTC",
       "trailer": "",
       "watch": [],
-      "broadcasts": [
-        {
-          "name": "KJZZ-TV",
-          "type": "TV",
-          "market": "Home",
-          "region": "US"
-        },
-        {
-          "name": "Jazz+",
-          "type": "Streaming",
-          "market": "Home",
-          "region": "US"
-        }
-      ],
+      "broadcasts": [],
       "links": {
-        "fixture": "https://www.espn.com/nba/game/_/gameId/401909334/nuggets-jazz",
+        "fixture": "https://www.espn.com/nba/game/_/gameId/401910062/nuggets-pistons",
         "recap": "",
         "results": "",
         "boxscore": "",
@@ -1884,17 +1454,17 @@
       "lists": [
         "upcoming"
       ],
-      "href": "https://www.espn.com/nba/game/_/gameId/401909334/nuggets-jazz",
+      "href": "https://www.espn.com/nba/game/_/gameId/401910062/nuggets-pistons",
       "source": "ESPN",
-      "source_url": "https://www.espn.com/nba/game/_/gameId/401909334/nuggets-jazz",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "source_url": "https://www.espn.com/nba/game/_/gameId/401910062/nuggets-pistons",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
-      "slug": "401909335-la-clippers-vs-new-orleans-pelicans",
-      "id": "espn-401909335",
-      "title": "LA Clippers vs New Orleans Pelicans",
+      "slug": "401910063-brooklyn-nets-vs-oklahoma-city-thunder",
+      "id": "espn-401910063",
+      "title": "Brooklyn Nets vs Oklahoma City Thunder",
       "kind": "event",
       "group": "basketball",
       "sport": "Basketball",
@@ -1902,24 +1472,370 @@
       "league_key": "basketball/nba",
       "state": "scheduled",
       "state_label": "Scheduled",
-      "status_detail": "11/27 - 9:30 PM EST",
+      "status_detail": "11/30 - 7:30 PM EST",
       "badge": "",
       "home": {
-        "name": "LA Clippers",
-        "short_name": "Clippers",
-        "abbreviation": "LAC",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-        "record": "4-13",
+        "name": "Brooklyn Nets",
+        "short_name": "Nets",
+        "abbreviation": "BKN",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+        "record": "5-14",
         "form": "",
-        "color": "12173f",
-        "link": "https://www.espn.com/nba/team/_/name/lac/la-clippers"
+        "color": "000000",
+        "link": "https://www.espn.com/nba/team/_/name/bkn/brooklyn-nets"
+      },
+      "away": {
+        "name": "Oklahoma City Thunder",
+        "short_name": "Thunder",
+        "abbreviation": "OKC",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+        "record": "10-10",
+        "form": "",
+        "color": "007ac1",
+        "link": "https://www.espn.com/nba/team/_/name/okc/oklahoma-city-thunder"
+      },
+      "home_score": "",
+      "away_score": "",
+      "score": "",
+      "year": 2026,
+      "date": "2026-12-01",
+      "time": "00:30",
+      "time_utc": "00:30 UTC",
+      "date_label": "Tue 1 Dec",
+      "kickoff": "2026-12-01T00:30:00Z",
+      "venue": "Barclays Center",
+      "overview": "",
+      "poster": "",
+      "backdrop": "",
+      "accent": "",
+      "genres": [
+        "Basketball"
+      ],
+      "meta": "NBA · Tue 1 Dec, 00:30 UTC",
+      "trailer": "",
+      "watch": [],
+      "broadcasts": [
+        {
+          "name": "KSBI",
+          "type": "TV",
+          "market": "Away",
+          "region": "US"
+        },
+        {
+          "name": "DAZN (YES)",
+          "type": "Streaming",
+          "market": "Home",
+          "region": "US"
+        },
+        {
+          "name": "Thunder App",
+          "type": "Streaming",
+          "market": "Away",
+          "region": "US"
+        }
+      ],
+      "links": {
+        "fixture": "https://www.espn.com/nba/game/_/gameId/401910063/thunder-nets",
+        "recap": "",
+        "results": "",
+        "boxscore": "",
+        "highlights": ""
+      },
+      "sessions": [],
+      "lists": [
+        "upcoming"
+      ],
+      "href": "https://www.espn.com/nba/game/_/gameId/401910063/thunder-nets",
+      "source": "ESPN",
+      "source_url": "https://www.espn.com/nba/game/_/gameId/401910063/thunder-nets",
+      "observed_at": "2026-11-30T19:39:33.456Z",
+      "stale": false,
+      "fetched_at": "2026-11-30T19:39:33.456Z"
+    },
+    {
+      "slug": "401910064-houston-rockets-vs-los-angeles-lakers",
+      "id": "espn-401910064",
+      "title": "Houston Rockets vs Los Angeles Lakers",
+      "kind": "event",
+      "group": "basketball",
+      "sport": "Basketball",
+      "league": "NBA",
+      "league_key": "basketball/nba",
+      "state": "scheduled",
+      "state_label": "Scheduled",
+      "status_detail": "11/30 - 7:30 PM EST",
+      "badge": "",
+      "home": {
+        "name": "Houston Rockets",
+        "short_name": "Rockets",
+        "abbreviation": "HOU",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+        "record": "15-5",
+        "form": "",
+        "color": "ce0e2d",
+        "link": "https://www.espn.com/nba/team/_/name/hou/houston-rockets"
+      },
+      "away": {
+        "name": "Los Angeles Lakers",
+        "short_name": "Lakers",
+        "abbreviation": "LAL",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+        "record": "16-4",
+        "form": "",
+        "color": "552583",
+        "link": "https://www.espn.com/nba/team/_/name/lal/los-angeles-lakers"
+      },
+      "home_score": "",
+      "away_score": "",
+      "score": "",
+      "year": 2026,
+      "date": "2026-12-01",
+      "time": "00:30",
+      "time_utc": "00:30 UTC",
+      "date_label": "Tue 1 Dec",
+      "kickoff": "2026-12-01T00:30:00Z",
+      "venue": "Toyota Center (Houston)",
+      "overview": "",
+      "poster": "",
+      "backdrop": "",
+      "accent": "",
+      "genres": [
+        "Basketball"
+      ],
+      "meta": "NBA · Tue 1 Dec, 00:30 UTC",
+      "trailer": "",
+      "watch": [],
+      "broadcasts": [
+        {
+          "name": "NBCSN",
+          "type": "TV",
+          "market": "National",
+          "region": "US"
+        }
+      ],
+      "links": {
+        "fixture": "https://www.espn.com/nba/game/_/gameId/401910064/lakers-rockets",
+        "recap": "",
+        "results": "",
+        "boxscore": "",
+        "highlights": ""
+      },
+      "sessions": [],
+      "lists": [
+        "upcoming"
+      ],
+      "href": "https://www.espn.com/nba/game/_/gameId/401910064/lakers-rockets",
+      "source": "ESPN",
+      "source_url": "https://www.espn.com/nba/game/_/gameId/401910064/lakers-rockets",
+      "observed_at": "2026-11-30T19:39:33.456Z",
+      "stale": false,
+      "fetched_at": "2026-11-30T19:39:33.456Z"
+    },
+    {
+      "slug": "401910065-dallas-mavericks-vs-boston-celtics",
+      "id": "espn-401910065",
+      "title": "Dallas Mavericks vs Boston Celtics",
+      "kind": "event",
+      "group": "basketball",
+      "sport": "Basketball",
+      "league": "NBA",
+      "league_key": "basketball/nba",
+      "state": "scheduled",
+      "state_label": "Scheduled",
+      "status_detail": "11/30 - 8:00 PM EST",
+      "badge": "",
+      "home": {
+        "name": "Dallas Mavericks",
+        "short_name": "Mavericks",
+        "abbreviation": "DAL",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+        "record": "12-7",
+        "form": "",
+        "color": "0064b1",
+        "link": "https://www.espn.com/nba/team/_/name/dal/dallas-mavericks"
+      },
+      "away": {
+        "name": "Boston Celtics",
+        "short_name": "Celtics",
+        "abbreviation": "BOS",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+        "record": "12-8",
+        "form": "",
+        "color": "008348",
+        "link": "https://www.espn.com/nba/team/_/name/bos/boston-celtics"
+      },
+      "home_score": "",
+      "away_score": "",
+      "score": "",
+      "year": 2026,
+      "date": "2026-12-01",
+      "time": "01:00",
+      "time_utc": "01:00 UTC",
+      "date_label": "Tue 1 Dec",
+      "kickoff": "2026-12-01T01:00:00Z",
+      "venue": "American Airlines Center",
+      "overview": "",
+      "poster": "",
+      "backdrop": "",
+      "accent": "",
+      "genres": [
+        "Basketball"
+      ],
+      "meta": "NBA · Tue 1 Dec, 01:00 UTC",
+      "trailer": "",
+      "watch": [],
+      "broadcasts": [
+        {
+          "name": "KFAA-TV",
+          "type": "TV",
+          "market": "Home",
+          "region": "US"
+        },
+        {
+          "name": "MavsTV",
+          "type": "Streaming",
+          "market": "Home",
+          "region": "US"
+        }
+      ],
+      "links": {
+        "fixture": "https://www.espn.com/nba/game/_/gameId/401910065/celtics-mavericks",
+        "recap": "",
+        "results": "",
+        "boxscore": "",
+        "highlights": ""
+      },
+      "sessions": [],
+      "lists": [
+        "upcoming"
+      ],
+      "href": "https://www.espn.com/nba/game/_/gameId/401910065/celtics-mavericks",
+      "source": "ESPN",
+      "source_url": "https://www.espn.com/nba/game/_/gameId/401910065/celtics-mavericks",
+      "observed_at": "2026-11-30T19:39:33.456Z",
+      "stale": false,
+      "fetched_at": "2026-11-30T19:39:33.456Z"
+    },
+    {
+      "slug": "401910066-milwaukee-bucks-vs-san-antonio-spurs",
+      "id": "espn-401910066",
+      "title": "Milwaukee Bucks vs San Antonio Spurs",
+      "kind": "event",
+      "group": "basketball",
+      "sport": "Basketball",
+      "league": "NBA",
+      "league_key": "basketball/nba",
+      "state": "scheduled",
+      "state_label": "Scheduled",
+      "status_detail": "11/30 - 8:00 PM EST",
+      "badge": "",
+      "home": {
+        "name": "Milwaukee Bucks",
+        "short_name": "Bucks",
+        "abbreviation": "MIL",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+        "record": "3-18",
+        "form": "",
+        "color": "00471b",
+        "link": "https://www.espn.com/nba/team/_/name/mil/milwaukee-bucks"
+      },
+      "away": {
+        "name": "San Antonio Spurs",
+        "short_name": "Spurs",
+        "abbreviation": "SA",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+        "record": "17-4",
+        "form": "",
+        "color": "000000",
+        "link": "https://www.espn.com/nba/team/_/name/sa/san-antonio-spurs"
+      },
+      "home_score": "",
+      "away_score": "",
+      "score": "",
+      "year": 2026,
+      "date": "2026-12-01",
+      "time": "01:00",
+      "time_utc": "01:00 UTC",
+      "date_label": "Tue 1 Dec",
+      "kickoff": "2026-12-01T01:00:00Z",
+      "venue": "Fiserv Forum",
+      "overview": "",
+      "poster": "",
+      "backdrop": "",
+      "accent": "",
+      "genres": [
+        "Basketball"
+      ],
+      "meta": "NBA · Tue 1 Dec, 01:00 UTC",
+      "trailer": "",
+      "watch": [],
+      "broadcasts": [
+        {
+          "name": "MyMi",
+          "type": "TV",
+          "market": "Home",
+          "region": "US"
+        },
+        {
+          "name": "Bucks App",
+          "type": "Streaming",
+          "market": "Home",
+          "region": "US"
+        },
+        {
+          "name": "DAZN SAS",
+          "type": "Streaming",
+          "market": "Away",
+          "region": "US"
+        }
+      ],
+      "links": {
+        "fixture": "https://www.espn.com/nba/game/_/gameId/401910066/spurs-bucks",
+        "recap": "",
+        "results": "",
+        "boxscore": "",
+        "highlights": ""
+      },
+      "sessions": [],
+      "lists": [
+        "upcoming"
+      ],
+      "href": "https://www.espn.com/nba/game/_/gameId/401910066/spurs-bucks",
+      "source": "ESPN",
+      "source_url": "https://www.espn.com/nba/game/_/gameId/401910066/spurs-bucks",
+      "observed_at": "2026-11-30T19:39:33.456Z",
+      "stale": false,
+      "fetched_at": "2026-11-30T19:39:33.456Z"
+    },
+    {
+      "slug": "401910067-sacramento-kings-vs-new-orleans-pelicans",
+      "id": "espn-401910067",
+      "title": "Sacramento Kings vs New Orleans Pelicans",
+      "kind": "event",
+      "group": "basketball",
+      "sport": "Basketball",
+      "league": "NBA",
+      "league_key": "basketball/nba",
+      "state": "scheduled",
+      "state_label": "Scheduled",
+      "status_detail": "11/30 - 10:00 PM EST",
+      "badge": "",
+      "home": {
+        "name": "Sacramento Kings",
+        "short_name": "Kings",
+        "abbreviation": "SAC",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+        "record": "2-17",
+        "form": "",
+        "color": "5a2d81",
+        "link": "https://www.espn.com/nba/team/_/name/sac/sacramento-kings"
       },
       "away": {
         "name": "New Orleans Pelicans",
         "short_name": "Pelicans",
         "abbreviation": "NO",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-        "record": "5-14",
+        "record": "6-15",
         "form": "",
         "color": "0a2240",
         "link": "https://www.espn.com/nba/team/_/name/no/new-orleans-pelicans"
@@ -1928,12 +1844,12 @@
       "away_score": "",
       "score": "",
       "year": 2026,
-      "date": "2026-11-28",
-      "time": "02:30",
-      "time_utc": "02:30 UTC",
-      "date_label": "Sat 28 Nov",
-      "kickoff": "2026-11-28T02:30:00Z",
-      "venue": "Intuit Dome",
+      "date": "2026-12-01",
+      "time": "03:00",
+      "time_utc": "03:00 UTC",
+      "date_label": "Tue 1 Dec",
+      "kickoff": "2026-12-01T03:00:00Z",
+      "venue": "Golden 1 Center",
       "overview": "",
       "poster": "",
       "backdrop": "",
@@ -1941,16 +1857,10 @@
       "genres": [
         "Basketball"
       ],
-      "meta": "NBA · Sat 28 Nov, 02:30 UTC",
+      "meta": "NBA · Tue 1 Dec, 03:00 UTC",
       "trailer": "",
       "watch": [],
       "broadcasts": [
-        {
-          "name": "ClipperVision",
-          "type": "Streaming",
-          "market": "Home",
-          "region": "US"
-        },
         {
           "name": "GCSEN",
           "type": "Streaming",
@@ -1965,7 +1875,7 @@
         }
       ],
       "links": {
-        "fixture": "https://www.espn.com/nba/game/_/gameId/401909335/pelicans-clippers",
+        "fixture": "https://www.espn.com/nba/game/_/gameId/401910067/pelicans-kings",
         "recap": "",
         "results": "",
         "boxscore": "",
@@ -1975,82 +1885,69 @@
       "lists": [
         "upcoming"
       ],
-      "href": "https://www.espn.com/nba/game/_/gameId/401909335/pelicans-clippers",
+      "href": "https://www.espn.com/nba/game/_/gameId/401910067/pelicans-kings",
       "source": "ESPN",
-      "source_url": "https://www.espn.com/nba/game/_/gameId/401909335/pelicans-clippers",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "source_url": "https://www.espn.com/nba/game/_/gameId/401910067/pelicans-kings",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     },
     {
-      "slug": "401909336-portland-trail-blazers-vs-golden-state-warriors",
-      "id": "espn-401909336",
-      "title": "Portland Trail Blazers vs Golden State Warriors",
+      "slug": "401879221-coventry-city-vs-ipswich-town",
+      "id": "espn-401879221",
+      "title": "Coventry City vs Ipswich Town",
       "kind": "event",
-      "group": "basketball",
-      "sport": "Basketball",
-      "league": "NBA",
-      "league_key": "basketball/nba",
+      "group": "football",
+      "sport": "Soccer",
+      "league": "Premier League",
+      "league_key": "soccer/eng.1",
       "state": "scheduled",
       "state_label": "Scheduled",
-      "status_detail": "11/27 - 9:30 PM EST",
+      "status_detail": "Scheduled",
       "badge": "",
       "home": {
-        "name": "Portland Trail Blazers",
-        "short_name": "Trail Blazers",
-        "abbreviation": "POR",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
-        "record": "12-6",
-        "form": "",
-        "color": "e03a3e",
-        "link": "https://www.espn.com/nba/team/_/name/por/portland-trail-blazers"
+        "name": "Coventry City",
+        "short_name": "Coventry",
+        "abbreviation": "COV",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+        "record": "4-0-8",
+        "form": "LWLWL",
+        "color": "87cced",
+        "link": "https://www.espn.com/soccer/club/_/id/388/coventry-city"
       },
       "away": {
-        "name": "Golden State Warriors",
-        "short_name": "Warriors",
-        "abbreviation": "GS",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-        "record": "10-8",
-        "form": "",
-        "color": "fdb927",
-        "link": "https://www.espn.com/nba/team/_/name/gs/golden-state-warriors"
+        "name": "Ipswich Town",
+        "short_name": "Ipswich",
+        "abbreviation": "IPS",
+        "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+        "record": "3-3-6",
+        "form": "DLLDD",
+        "color": "0000fa",
+        "link": "https://www.espn.com/soccer/club/_/id/373/ipswich-town"
       },
       "home_score": "",
       "away_score": "",
       "score": "",
       "year": 2026,
-      "date": "2026-11-28",
-      "time": "02:30",
-      "time_utc": "02:30 UTC",
-      "date_label": "Sat 28 Nov",
-      "kickoff": "2026-11-28T02:30:00Z",
-      "venue": "Moda Center",
+      "date": "2026-12-01",
+      "time": "20:00",
+      "time_utc": "20:00 UTC",
+      "date_label": "Tue 1 Dec",
+      "kickoff": "2026-12-01T20:00:00Z",
+      "venue": "Coventry Building Society Arena",
       "overview": "",
       "poster": "",
       "backdrop": "",
       "accent": "",
       "genres": [
-        "Basketball"
+        "Football"
       ],
-      "meta": "NBA · Sat 28 Nov, 02:30 UTC",
+      "meta": "Premier League · Tue 1 Dec, 20:00 UTC",
       "trailer": "",
       "watch": [],
-      "broadcasts": [
-        {
-          "name": "KUNP 16",
-          "type": "TV",
-          "market": "Home",
-          "region": "US"
-        },
-        {
-          "name": "BlazerVision",
-          "type": "Streaming",
-          "market": "Home",
-          "region": "US"
-        }
-      ],
+      "broadcasts": [],
       "links": {
-        "fixture": "https://www.espn.com/nba/game/_/gameId/401909336/warriors-trail-blazers",
+        "fixture": "https://www.espn.com/soccer/match/_/gameId/401879221/ipswich-town-coventry-city",
         "recap": "",
         "results": "",
         "boxscore": "",
@@ -2060,12 +1957,12 @@
       "lists": [
         "upcoming"
       ],
-      "href": "https://www.espn.com/nba/game/_/gameId/401909336/warriors-trail-blazers",
+      "href": "https://www.espn.com/soccer/match/_/gameId/401879221/ipswich-town-coventry-city",
       "source": "ESPN",
-      "source_url": "https://www.espn.com/nba/game/_/gameId/401909336/warriors-trail-blazers",
-      "observed_at": "2026-11-27T05:03:11.973Z",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879221/ipswich-town-coventry-city",
+      "observed_at": "2026-11-30T19:39:33.456Z",
       "stale": false,
-      "fetched_at": "2026-11-27T05:03:11.973Z"
+      "fetched_at": "2026-11-30T19:39:33.456Z"
     }
   ],
   "league_status": [
@@ -2088,14 +1985,14 @@
       "label": "Serie A",
       "group": "football",
       "status": "fresh",
-      "count": 1
+      "count": 2
     },
     {
       "path": "soccer/ger.1",
       "label": "Bundesliga",
       "group": "football",
       "status": "fresh",
-      "count": 1
+      "count": 3
     },
     {
       "path": "soccer/uefa.champions",
@@ -2109,7 +2006,7 @@
       "label": "NBA",
       "group": "basketball",
       "status": "fresh",
-      "count": 11
+      "count": 7
     },
     {
       "path": "racing/f1",

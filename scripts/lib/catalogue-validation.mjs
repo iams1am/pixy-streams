@@ -2,7 +2,7 @@
 
 import { SPORTS_STATES } from "./sports-model.mjs";
 
-const KINDS = new Set(["movie", "series", "anime", "event"]);
+const KINDS = new Set(["movie", "series", "anime", "event", "book"]);
 const LISTS = new Set(["live", "results", "upcoming", "trending", "new_releases", "seasonal", "top_rated"]);
 
 function isHttpUrl(value) {
@@ -68,6 +68,19 @@ export function validateCatalogue(name, data) {
 
     for (const entry of item.watch || []) {
       if (!entry?.name || !isHttpUrl(entry.url)) fail(`${where}: watch entry needs a name and http(s) url`);
+    }
+
+    if (item.kind === "book") {
+      // Books link out to Gutenberg and stream audio from the Internet Archive
+      // only; anything else in committed data is a pipeline bug.
+      for (const key of ["read_url", "epub_url", "kindle_url", "text_url"]) {
+        if (item[key] && !/^https:\/\/www\.gutenberg\.org\//.test(item[key])) fail(`${where}: ${key} must be an https gutenberg.org URL`);
+      }
+      if (item.poster && !/^https:\/\/(covers\.openlibrary\.org|archive\.org)\//.test(item.poster)) fail(`${where}: poster must come from Open Library or archive.org`);
+      for (const section of item.audiobook?.sections || []) {
+        if (!/^https:\/\/([a-z0-9-]+\.)*archive\.org\//i.test(section?.url || "")) fail(`${where}: audiobook chapters must stream from archive.org over https`);
+      }
+      return;
     }
 
     if (item.kind !== "event") return;

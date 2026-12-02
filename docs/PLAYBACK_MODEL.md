@@ -41,7 +41,7 @@ the source is open everywhere (`available`) or limited to named regions
 visitor inside those regions. Trailers and where-to-watch links stay in the
 catalogue: they are discovery data, not playback permission.
 
-The committed registry contains three Internet Archive films that are public
+The committed registry contains six Internet Archive films that are public
 domain in the United States, and they are listed at `/watch/`. The Hugo mirror of
 the classifier is `themes/alert/layouts/_partials/playback-state.html`; it reads
 `playbackRegion` from `hugo.toml` (default `US`) and is what renders the state
@@ -141,7 +141,7 @@ TMDB/JustWatch listing or an AniList `externalLinks` entry.
 
 ## Current status
 
-The committed registry contains **3 verified sources**, all Internet Archive
+The committed registry contains **6 verified sources**, all Internet Archive
 films that are public domain in the United States:
 
 | Title | Identifier | Verified file | Region |
@@ -149,11 +149,15 @@ films that are public domain in the United States:
 | His Girl Friday (1940) | `his_girl_friday` | `his_girl_friday.mp4` | US |
 | The General (1926) | `TheGeneral1926` | `The_General_1926_720p_512kb.mp4` | US |
 | The Cabinet of Dr. Caligari (1920) | `the-cabinet-of-dr.-caligari-1920.` | `The Cabinet Of Dr. Caligari (1920)..mp4` | US |
+| Night of the Living Dead (1968) | `night-of-the-living-dead_1968` | `Night of the Living Dead - (1968).mp4` | US |
+| Detour (1945) | `Detour_66` | `DetourPresentedByMoviePowder_512kb.mp4` | US |
+| The Little Shop of Horrors (1960) | `TheLittleShopOfHorrors1960` | `The-Little-Shop-of-Horrors_512kb.mp4` | US |
 
-All three records use `internet_archive_mp4`, so `/watch/` streams the pinned
+All six records use `internet_archive_mp4`, so `/watch/` streams the pinned
 file with native controls. The earlier embed adapter remains available for
 other Internet Archive records. Availability and playback were checked on
-2026-11-20; Internet Archive throughput varies by data node, so a slow stream is
-a provider limitation rather than a rights change. When no metadata arrives
+2026-11-20 for the first three records and 2026-12-01 for Night of the Living
+Dead, Detour and The Little Shop of Horrors; Internet Archive throughput varies by data node, so a slow
+stream is a provider limitation rather than a rights change. When no metadata arrives
 within 20 seconds the page says the stream is slow and links to the official
 player; a failed source replaces the player with an error message instead.

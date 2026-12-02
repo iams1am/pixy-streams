@@ -1,0 +1,74 @@
+{{- $catalog := site.Data.catalog.sports -}}
+{{- $items := slice -}}
+{{- with $catalog -}}{{- $items = .items -}}{{- end -}}
+{{- $stamp := now.UTC.Format "20060102T150405Z" -}}
+{{- $source := "the provider" -}}
+{{- with $catalog -}}{{- with .source -}}{{- $source = . -}}{{- end -}}{{- end -}}
+{{- $description := printf "Fixture data from %s. Schedules can move; check the official competition or broadcaster. Pixy Streams reports scores and schedules; it does not host or link to live sports video." $source -}}
+{{- $events := slice -}}
+{{- range $items -}}
+  {{- if eq .state "scheduled" -}}
+    {{- $item := . -}}
+    {{- $page := site.GetPage (printf "sports/%s" $item.slug) -}}
+    {{- $url := printf "%ssports/%s/" site.BaseURL $item.slug -}}
+    {{- with $page -}}{{- $url = .Permalink -}}{{- end -}}
+    {{- $venue := $item.venue | default "" -}}
+    {{- $league := $item.league | default "Sports" -}}
+    {{- $sessionCount := 0 -}}
+    {{- range $item.sessions -}}
+      {{- $label := .label -}}
+      {{- with .kickoff -}}
+        {{- $duration := "PT1H" -}}
+        {{- if and (eq $item.group "motorsport") (eq $label "Race") -}}{{- $duration = "PT2H" -}}{{- end -}}
+        {{- $events = $events | append (dict
+          "summary" (printf "%s: %s" $item.title $label)
+          "start" .
+          "duration" $duration
+          "uid" (printf "%s#%s" $url ($label | urlize))
+          "url" $url
+          "venue" $venue
+          "league" $league) -}}
+        {{- $sessionCount = add $sessionCount 1 -}}
+      {{- end -}}
+    {{- end -}}
+    {{- if eq $sessionCount 0 -}}
+      {{- with $item.kickoff -}}
+        {{- $events = $events | append (dict
+          "summary" $item.title
+          "start" .
+          "duration" "PT2H"
+          "uid" $url
+          "url" $url
+          "venue" $venue
+          "league" $league) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Pixy Streams//Sports fixtures//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Pixy Streams fixtures
+X-WR-CALDESC:{{ partial "ics-text.html" $description }}
+X-WR-TIMEZONE:UTC
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+{{ range $events -}}
+BEGIN:VEVENT
+UID:{{ .uid }}
+DTSTAMP:{{ $stamp }}
+DTSTART:{{ (time .start).UTC.Format "20060102T150405Z" }}
+DURATION:{{ .duration }}
+SUMMARY:{{ partial "ics-text.html" .summary }}
+DESCRIPTION:{{ partial "ics-text.html" $description }}
+CATEGORIES:{{ partial "ics-text.html" .league }}
+TRANSP:TRANSPARENT
+URL:{{ .url }}
+{{ with .venue -}}
+LOCATION:{{ partial "ics-text.html" . }}
+{{ end -}}
+END:VEVENT
+{{ end -}}
+END:VCALENDAR

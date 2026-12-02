@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated_at": "2026-11-20T00:00:00.000Z",
-  "notes": "Only full-content playback sources with verified rights belong here. The three Internet Archive films are public domain in the United States and play from verified MP4 derivatives; no other source is approved. See docs/PLAYBACK_MODEL.md before adding a source.",
+  "updated_at": "2026-12-01T00:00:00.000Z",
+  "notes": "Only full-content playback sources with verified rights belong here. The six Internet Archive films are public domain in the United States and play from verified MP4 derivatives; no other source is approved. See docs/PLAYBACK_MODEL.md before adding a source.",
   "sources": [
     {
       "id": "ia-his-girl-friday",
@@ -128,6 +128,137 @@
       "language": "en",
       "captions": [],
       "last_verified": "2026-11-20T00:00:00.000Z"
+    },
+    {
+      "id": "ia-night-of-the-living-dead",
+      "content_id": "sample-night-of-the-living-dead",
+      "media_type": "movie",
+      "episode_id": null,
+      "provider": "internet_archive",
+      "method": "internet_archive_mp4",
+      "identifier": "night-of-the-living-dead_1968",
+      "file": "Night of the Living Dead - (1968).mp4",
+      "url": "https://archive.org/download/night-of-the-living-dead_1968/Night%20of%20the%20Living%20Dead%20-%20(1968).mp4",
+      "availability": {
+        "status": "region_restricted",
+        "regions": ["US"],
+        "checked_at": "2026-12-01T00:00:00.000Z"
+      },
+      "rights": {
+        "verified": true,
+        "basis": "public_domain",
+        "terms": "Public domain in the United States. Internet Archive hosts the film and its verified MP4 derivative. Check local law outside the US.",
+        "approved_by": "Pixy Streams editorial review",
+        "evidence": [
+          {
+            "source": "Internet Archive item metadata, including licenseurl",
+            "url": "https://archive.org/metadata/night-of-the-living-dead_1968",
+            "checked_at": "2026-12-01T00:00:00.000Z"
+          },
+          {
+            "source": "Creative Commons public domain mark recorded for the item",
+            "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "checked_at": "2026-12-01T00:00:00.000Z"
+          },
+          {
+            "source": "Internet Archive blog explaining the missing copyright notice",
+            "url": "https://blog.archive.org/2020/02/24/love-zombies-thank-the-public-domain/",
+            "checked_at": "2026-12-01T00:00:00.000Z"
+          },
+          {
+            "source": "Internet Archive item page and playable MP4 derivative",
+            "url": "https://archive.org/details/night-of-the-living-dead_1968",
+            "checked_at": "2026-12-01T00:00:00.000Z"
+          }
+        ]
+      },
+      "language": "en",
+      "captions": [],
+      "last_verified": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "ia-detour",
+      "content_id": "sample-detour",
+      "media_type": "movie",
+      "episode_id": null,
+      "provider": "internet_archive",
+      "method": "internet_archive_mp4",
+      "identifier": "Detour_66",
+      "file": "DetourPresentedByMoviePowder_512kb.mp4",
+      "url": "https://archive.org/download/Detour_66/DetourPresentedByMoviePowder_512kb.mp4",
+      "availability": {
+        "status": "region_restricted",
+        "regions": ["US"],
+        "checked_at": "2026-12-01T00:00:00.000Z"
+      },
+      "rights": {
+        "verified": true,
+        "basis": "public_domain",
+        "terms": "Public domain in the United States. Internet Archive hosts the film and its verified MP4 derivative. Check local law outside the US.",
+        "approved_by": "Pixy Streams editorial review",
+        "evidence": [
+          {
+            "source": "Internet Archive item metadata, including licenseurl",
+            "url": "https://archive.org/metadata/Detour_66",
+            "checked_at": "2026-12-01T00:00:00.000Z"
+          },
+          {
+            "source": "Creative Commons public-domain certification linked from the item license URL",
+            "url": "https://creativecommons.org/publicdomain/certification/1.0/us/",
+            "checked_at": "2026-12-01T00:00:00.000Z"
+          },
+          {
+            "source": "Internet Archive item page and playable MP4 derivative",
+            "url": "https://archive.org/details/Detour_66",
+            "checked_at": "2026-12-01T00:00:00.000Z"
+          }
+        ]
+      },
+      "language": "en",
+      "captions": [],
+      "last_verified": "2026-12-01T00:00:00.000Z"
+    },
+    {
+      "id": "ia-the-little-shop-of-horrors",
+      "content_id": "sample-the-little-shop-of-horrors",
+      "media_type": "movie",
+      "episode_id": null,
+      "provider": "internet_archive",
+      "method": "internet_archive_mp4",
+      "identifier": "TheLittleShopOfHorrors1960",
+      "file": "The-Little-Shop-of-Horrors_512kb.mp4",
+      "url": "https://archive.org/download/TheLittleShopOfHorrors1960/The-Little-Shop-of-Horrors_512kb.mp4",
+      "availability": {
+        "status": "region_restricted",
+        "regions": ["US"],
+        "checked_at": "2026-12-01T00:00:00.000Z"
+      },
+      "rights": {
+        "verified": true,
+        "basis": "public_domain",
+        "terms": "Public domain in the United States. Internet Archive hosts the film and its verified MP4 derivative. Check local law outside the US.",
+        "approved_by": "Pixy Streams editorial review",
+        "evidence": [
+          {
+            "source": "Internet Archive item metadata, including licenseurl",
+            "url": "https://archive.org/metadata/TheLittleShopOfHorrors1960",
+            "checked_at": "2026-12-01T00:00:00.000Z"
+          },
+          {
+            "source": "Creative Commons public domain mark recorded for the item",
+            "url": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "checked_at": "2026-12-01T00:00:00.000Z"
+          },
+          {
+            "source": "Internet Archive item page and playable MP4 derivative",
+            "url": "https://archive.org/details/TheLittleShopOfHorrors1960",
+            "checked_at": "2026-12-01T00:00:00.000Z"
+          }
+        ]
+      },
+      "language": "en",
+      "captions": [],
+      "last_verified": "2026-12-01T00:00:00.000Z"
     }
   ]
 }

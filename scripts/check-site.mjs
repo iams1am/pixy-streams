@@ -78,7 +78,7 @@ const basePath = (() => {
 const pages = htmlFiles(OUT);
 
 check('required files', () => {
-  for (const file of ['index.html', '404.html', 'search.json', 'sitemap.xml', 'robots.txt', 'search/index.html']) {
+  for (const file of ['index.html', '404.html', 'search.json', 'sitemap.xml', 'robots.txt', 'search/index.html', 'sports/calendar.ics', 'fonts/OFL-Inter.txt', 'fonts/OFL-SpaceGrotesk.txt']) {
     if (!existsSync(path.join(OUT, file))) fail(`missing ${file}`);
   }
 });
@@ -90,6 +90,31 @@ check('robots.txt', () => {
   if (!sitemap.startsWith('https://') || !sitemap.includes(basePath)) {
     fail(`robots.txt: sitemap is not an absolute deployment URL (${sitemap || 'missing'})`);
   }
+});
+
+check('not-found recovery', () => {
+  const file = path.join(OUT, '404.html');
+  if (!existsSync(file)) return;
+
+  const html = readFileSync(file, 'utf8');
+  const routes = ['', 'movies/', 'tv/', 'anime/', 'sports/', 'watch/', 'genres/', 'search/'];
+  const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  for (const route of routes) {
+    const href = basePath + route;
+    const pattern = new RegExp(`href=(?:"${escape(href)}"|${escape(href)})(?=[\\s>])`);
+    if (!pattern.test(html)) fail(`404: missing recovery link to ${href}`);
+  }
+
+  const cards = (html.match(/class=(?:"quick-link-card"|quick-link-card)/g) || []).length;
+  if (cards !== routes.length) fail(`404: expected ${routes.length} recovery cards, found ${cards}`);
+
+  const form = html.match(/<form[^>]*class=(?:"[^"]*not-found-search[^"]*"|not-found-search)[^>]*>/)?.[0] || '';
+  if (!form.includes(`action=${basePath}search/`) && !form.includes(`action="${basePath}search/"`)) {
+    fail('404: search form does not submit to the search page');
+  }
+  if (!/<input[^>]*name=(?:"q"|q)(?=[\s>])/.test(html)) fail('404: search form field is not named q');
+  if (!/<label[^>]*for=(?:"not-found-query"|not-found-query)/.test(html)) fail('404: search field has no label');
 });
 
 check('search page', () => {
@@ -154,6 +179,46 @@ check('sports calendars', () => {
   }
 
   if (count) checks.push({ name: 'calendar files', failures: 0, note: String(count) });
+});
+
+check('fixtures calendar feed', () => {
+  const file = path.join(OUT, 'sports', 'calendar.ics');
+  if (!existsSync(file)) {
+    fail('missing sports/calendar.ics');
+    return;
+  }
+
+  const ics = readFileSync(file, 'utf8');
+  for (const marker of ['BEGIN:VCALENDAR', 'BEGIN:VEVENT', 'END:VEVENT', 'END:VCALENDAR']) {
+    if (!ics.includes(marker)) fail(`sports/calendar.ics: missing ${marker}`);
+  }
+  if (!/^X-WR-CALNAME:Pixy Streams fixtures$/m.test(ics)) fail('sports/calendar.ics: unexpected X-WR-CALNAME');
+  if (!/^REFRESH-INTERVAL;VALUE=DURATION:PT12H$/m.test(ics)) fail('sports/calendar.ics: no refresh interval');
+
+  const events = (ics.match(/BEGIN:VEVENT/g) || []).length;
+  const scheduled = pages.filter((page) => relative(page).startsWith('sports/') && /data-event-state=(?:"scheduled"|scheduled)/.test(readFileSync(page, 'utf8'))).length;
+  if (scheduled > 0 && !events) fail(`sports/calendar.ics: no events for ${scheduled} scheduled fixtures`);
+  if (events < scheduled) fail(`sports/calendar.ics: ${events} events for ${scheduled} scheduled fixtures`);
+
+  const uids = [...ics.matchAll(/^UID:(.+)$/gm)].map((match) => match[1].trim());
+  if (uids.length !== events) fail('sports/calendar.ics: every event needs a UID');
+  if (new Set(uids).size !== uids.length) fail('sports/calendar.ics: duplicate UIDs');
+
+  const starts = [...ics.matchAll(/^DTSTART:(.+)$/gm)].map((match) => match[1].trim());
+  if (starts.length !== events) fail('sports/calendar.ics: every event needs a DTSTART');
+  if (starts.some((value) => !/^\d{8}T\d{6}Z$/.test(value))) fail('sports/calendar.ics: DTSTART must be a UTC timestamp');
+
+  const urls = [...ics.matchAll(/^URL:(.+)$/gm)].map((match) => match[1].trim());
+  if (urls.length !== events) fail('sports/calendar.ics: every event needs a URL');
+  if (urls.some((value) => !value.startsWith('https://'))) fail('sports/calendar.ics: event URLs must be absolute');
+
+  if (scheduled > 0) {
+    const sports = readFileSync(path.join(OUT, 'sports', 'index.html'), 'utf8');
+    if (!sports.includes(`${basePath}sports/calendar.ics`)) fail('sports page: no fixtures calendar link');
+    if (!sports.includes('type=text/calendar')) fail('sports page: no calendar alternate link');
+  }
+
+  checks.push({ name: 'fixtures feed events', failures: 0, note: `${events} for ${scheduled} fixtures` });
 });
 
 check('internal links resolve', () => {
@@ -472,6 +537,85 @@ check('playback states', () => {
 
   if (declared === 0) fail('no page declares a playback state');
   checks.push({ name: 'playback states', failures: 0, note: String(declared) });
+});
+
+check('content security policy', () => {
+  // Host allowlists come from hugo.toml, the same lists the CSP meta tag is
+  // built from. Every remote image, media file and frame a page can load must
+  // be https and on its list, so a new data source cannot silently break the
+  // policy or quietly widen it.
+  const config = readFileSync(path.join(ROOT, 'hugo.toml'), 'utf8').replace(/\r\n/g, '\n');
+  const block = config.match(/\[params\.security\]\n([\s\S]*?)(?:\n\[|$)/)?.[1] || '';
+  const list = (name) => [...((block.match(new RegExp(`${name}\\s*=\\s*\\[([\\s\\S]*?)\\]`)) || [])[1] || '').matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+  const allow = { img: list('imgHosts'), media: list('mediaHosts'), frame: list('frameHosts') };
+  if (!allow.img.length || !allow.media.length || !allow.frame.length) {
+    fail('hugo.toml: [params.security] needs imgHosts, mediaHosts and frameHosts');
+    return;
+  }
+
+  const permitted = (raw, kind) => {
+    const value = raw.replace(/&amp;/g, '&').trim();
+    if (!value || value.startsWith('/') || value.startsWith('#')) return true; // same origin
+    let url;
+    try {
+      url = new URL(value);
+    } catch {
+      return false;
+    }
+    if (url.protocol !== 'https:') return false;
+    return allow[kind].some((entry) => {
+      const match = entry.match(/^https:\/\/(\*\.)?([^/]+)$/);
+      if (!match) return false;
+      return match[1] ? url.hostname.endsWith(`.${match[2]}`) : url.hostname === match[2];
+    });
+  };
+
+  const attr = (tag, name) => {
+    const match = tag.match(new RegExp(`\\s${name}=(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'));
+    return match ? (match[1] ?? match[2] ?? match[3] ?? '') : null;
+  };
+
+  const problems = new Map();
+  let scanned = 0;
+  for (const file of pages) {
+    const html = readFileSync(file, 'utf8');
+    const name = relative(file);
+    if (!/http-equiv=(?:"Content-Security-Policy"|Content-Security-Policy)/i.test(html)) {
+      problems.set(`${name}: no Content-Security-Policy meta tag`, true);
+    }
+    const note = (url, kind) => {
+      scanned++;
+      if (!permitted(url, kind)) problems.set(`${name}: ${kind} host not allowed → ${url.slice(0, 90)}`, true);
+    };
+    for (const [tag, element] of html.matchAll(/<(img|video|audio|source|iframe|div|button|a)\b[^>]*>/gi)) {
+      const type = element.toLowerCase();
+      if (type === 'img') {
+        const src = attr(tag, 'src');
+        if (src) note(src, 'img');
+        const srcset = attr(tag, 'srcset');
+        if (srcset) srcset.split(',').map((part) => part.trim().split(/\s+/)[0]).filter(Boolean).forEach((url) => note(url, 'img'));
+      } else if (type === 'video' || type === 'audio' || type === 'source') {
+        const src = attr(tag, 'src');
+        if (src) note(src, 'media');
+        const poster = attr(tag, 'poster');
+        if (poster) note(poster, 'img');
+      } else if (type === 'iframe') {
+        const src = attr(tag, 'src');
+        if (src) note(src, 'frame');
+      } else if (type === 'div') {
+        const art = attr(tag, 'data-billboard-src');
+        if (art) note(art, 'img');
+      } else if (type === 'button') {
+        const chapter = attr(tag, 'data-chapter-src');
+        if (chapter) note(chapter, 'media');
+      } else if (type === 'a') {
+        const trailer = attr(tag, 'data-trailer');
+        if (trailer && trailer.includes('/embed/')) note(trailer, 'frame');
+      }
+    }
+  }
+  for (const line of [...problems.keys()].slice(0, 12)) fail(line);
+  checks.push({ name: 'csp resources', failures: 0, note: String(scanned) });
 });
 
 check('no leaked credentials', () => {

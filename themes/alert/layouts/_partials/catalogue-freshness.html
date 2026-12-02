@@ -17,7 +17,7 @@
     {{- end -}}
   {{- end -}}
   {{- if .partial -}}
-  <span class="catalogue-stale">Partial refresh: cached fixtures fill failed leagues.</span>
+  <span class="catalogue-stale">{{ $.partialNote | default "Partial refresh: cached entries fill in for the parts of the source that failed." }}</span>
   {{- end -}}
 </p>
 {{- end -}}

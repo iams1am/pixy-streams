@@ -1,6 +1,7 @@
 {{ define "main" }}
 <div class="page-header">
   <div class="container">
+    <p class="hero-eyebrow">Film catalogue</p>
     <h1>{{ .Title }}</h1>
     {{ with .Params.description }}<p class="page-description">{{ . }}</p>{{ end }}
   </div>
@@ -11,6 +12,16 @@
   <div class="container">{{ partial "catalogue-freshness.html" (dict "catalog" $catalog "maxAge" 60) }}</div>
 
   {{ partial "category-filter.html" (dict "items" $catalog.items) }}
+
+  {{/* Full films that play right here lead the page. */}}
+  {{ with partial "sample-items.html" . }}
+    {{ partial "rail.html" (dict
+      "id" "free-movies"
+      "title" "Free full movies"
+      "subtitle" "Public-domain films with a verified rights record, playing on this site"
+      "href" "/watch/"
+      "items" .) }}
+  {{ end }}
 
   {{ partial "rail.html" (dict
     "id" "trending"

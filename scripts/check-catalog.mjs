@@ -17,8 +17,8 @@ import { fileURLToPath } from "node:url";
 import { validateCatalogue } from "./lib/catalogue-validation.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const NAMES = ["movies", "series", "anime", "sports"];
-const STALE_DAYS = { movies: 60, series: 60, anime: 30, sports: 7 };
+const NAMES = ["movies", "series", "anime", "sports", "books"];
+const STALE_DAYS = { movies: 60, series: 60, anime: 30, sports: 7, books: 90 };
 const LIVE_STALE_HOURS = 6;
 const strict = process.argv.includes("--strict");
 
@@ -63,7 +63,11 @@ for (const name of NAMES) {
     for (const item of items) {
       if (item.state) states.set(item.state, (states.get(item.state) || 0) + 1);
     }
-    const detail = name === "sports" ? ` · ${[...states].map(([state, count]) => `${state} ${count}`).join(", ")}` : "";
+    const detail = name === "sports"
+      ? ` · ${[...states].map(([state, count]) => `${state} ${count}`).join(", ")}`
+      : name === "books"
+        ? ` · ${items.filter((item) => item.has_audio).length} with audiobooks`
+        : "";
     console.log(`✓ ${name.padEnd(7)} ${String(items.length).padStart(3)} items · ${data.source || "unknown source"}${detail}`);
   }
 

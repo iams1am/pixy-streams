@@ -158,6 +158,8 @@ try {
       "--disable-gpu",
       "--no-sandbox",
       "--disable-dev-shm-usage",
+      "--disable-extensions",
+      "--disable-component-extensions-with-background-pages",
       "--no-first-run",
       "--no-default-browser-check",
       "--remote-allow-origins=*",
@@ -324,7 +326,7 @@ try {
       series: chips.find((chip) => chip.type === 'series')
     };
   })()`);
-  check("search page shows type filters with result counts", filterState.chips.length === 6 && filterState.all?.pressed === "true" && filterState.all?.count > 8 && filterState.series?.count > 0 && filterState.all?.label === `All: ${filterState.all?.count} results`, filterState);
+  check("search page shows type filters with result counts", filterState.chips.length === 7 && filterState.all?.pressed === "true" && filterState.all?.count > 8 && filterState.series?.count > 0 && filterState.all?.label === `All: ${filterState.all?.count} results`, filterState);
 
   await cdp.evaluate(`document.querySelector('[data-search-page-type="series"]').click()`);
   await waitFor("document.querySelector('[data-search-page-type=\"series\"]')?.getAttribute('aria-pressed') === 'true'");
@@ -406,6 +408,159 @@ try {
   })`);
   check("genre buttons run a full-catalogue search", genreSearch.count > 0 && genreSearch.value.length > 0 && genreSearch.value !== "zzzznotathing" && /results? for/.test(genreSearch.status), genreSearch);
 
+  await width(1440, 950);
+  await goto(`${BASE}`);
+  await waitFor("document.querySelector('[data-search]')?.dataset.searchReady === 'true'");
+  await cdp.evaluate("localStorage.removeItem('pixy:search:recent')");
+  await cdp.evaluate(`(() => { const input = document.querySelector('[data-search-input]'); input.value = 'hitorigoto'; input.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await waitFor("document.querySelector('.search-result-alias') !== null");
+  const aliasHeader = await cdp.evaluate(`({
+    count: document.querySelectorAll('.search-result').length,
+    titles: [...document.querySelectorAll('.search-result-title')].map((node) => node.textContent),
+    aliases: [...document.querySelectorAll('.search-result-alias')].map((node) => node.textContent),
+    aliasMarks: [...document.querySelectorAll('.search-result-alias mark.search-hit')].map((mark) => mark.textContent),
+    href: document.querySelector('.search-result')?.getAttribute('href') || '',
+    status: document.querySelector('[data-search-status]').textContent
+  })`);
+  check(
+    "header search finds original titles and explains the match",
+    aliasHeader.count === 3 &&
+      aliasHeader.titles.every((title) => title.startsWith("The Apothecary Diaries")) &&
+      aliasHeader.aliases.length === 3 &&
+      aliasHeader.aliases.every((line) => line.startsWith("Also known as Kusuriya no Hitorigoto")) &&
+      aliasHeader.aliasMarks.length === 3 &&
+      aliasHeader.aliasMarks.every((mark) => mark === "Hitorigoto") &&
+      /\/anime\/the-apothecary-diaries-season-2\/$/.test(aliasHeader.href) &&
+      /^3 results for hitorigoto\.$/.test(aliasHeader.status),
+    aliasHeader,
+  );
+
+  await cdp.evaluate("document.querySelector('.search-result').click()");
+  await sleep(700);
+  const headerRecent = await cdp.evaluate("localStorage.getItem('pixy:search:recent')");
+  check("opening a header result remembers the query", Boolean(headerRecent && /hitorigoto/.test(headerRecent)), headerRecent);
+
+  await waitFor("document.querySelector('[data-search]')?.dataset.searchReady === 'true'");
+  await cdp.evaluate("document.querySelector('[data-search-input]').focus()");
+  await waitFor("document.querySelector('[data-search-recent-query]') !== null");
+  const headerRecentUi = await cdp.evaluate(`({
+    hidden: document.querySelector('[data-search-results]').hidden,
+    items: [...document.querySelectorAll('[data-search-recent-query]')].map((button) => button.textContent),
+    hasClear: Boolean(document.querySelector('[data-search-recent-clear]'))
+  })`);
+  check(
+    "the empty header drawer offers the last completed search",
+    headerRecentUi.hidden === false &&
+      headerRecentUi.items.length === 1 &&
+      headerRecentUi.items[0] === "hitorigoto" &&
+      headerRecentUi.hasClear,
+    headerRecentUi,
+  );
+
+  await cdp.evaluate("document.querySelector('[data-search-recent-query]').click()");
+  await waitFor("document.querySelectorAll('.search-result').length === 3");
+  const headerRecentRun = await cdp.evaluate(`({
+    value: document.querySelector('[data-search-input]').value,
+    count: document.querySelectorAll('.search-result').length,
+    status: document.querySelector('[data-search-status]').textContent
+  })`);
+  check("a header recent search reruns its query", headerRecentRun.value === "hitorigoto" && headerRecentRun.count === 3 && /^3 results for hitorigoto\.$/.test(headerRecentRun.status), headerRecentRun);
+
+  await cdp.evaluate("document.querySelector('[data-search-input]').value = ''");
+  await cdp.evaluate("document.querySelector('[data-search-input]').dispatchEvent(new Event('input', { bubbles: true }))");
+  await waitFor("document.querySelector('[data-search-recent-clear]') !== null");
+  await cdp.evaluate("document.querySelector('[data-search-recent-clear]').click()");
+  const headerRecentCleared = await cdp.evaluate(`({
+    recent: document.querySelectorAll('[data-search-recent-query]').length,
+    clear: Boolean(document.querySelector('[data-search-recent-clear]')),
+    stored: localStorage.getItem('pixy:search:recent')
+  })`);
+  check("clearing from the header removes the shared record", headerRecentCleared.recent === 0 && headerRecentCleared.clear === false && headerRecentCleared.stored === null, headerRecentCleared);
+
+  await goto(`${BASE}`);
+  await waitFor("document.querySelector('[data-search]')?.dataset.searchReady === 'true'");
+  await cdp.evaluate(`(() => { const input = document.querySelector('[data-search-input]'); input.value = 'atletico'; input.dispatchEvent(new Event('input', { bubbles: true })); })()`);
+  await waitFor("document.querySelector('.search-result') !== null");
+  const accentSearch = await cdp.evaluate(`({
+    count: document.querySelectorAll('.search-result').length,
+    title: document.querySelector('.search-result-title')?.textContent || '',
+    marks: [...document.querySelectorAll('.search-result-title mark.search-hit')].map((mark) => mark.textContent),
+    href: document.querySelector('.search-result')?.getAttribute('href') || '',
+    status: document.querySelector('[data-search-status]').textContent
+  })`);
+  check(
+    "search folds accents, so atletico finds Atlético",
+    accentSearch.count === 1 &&
+      accentSearch.title === "Atlético Madrid vs Viking FK" &&
+      accentSearch.marks.length === 1 &&
+      accentSearch.marks[0] === "Atlético" &&
+      /\/sports\/401915291-atletico-madrid-vs-viking-fk\/$/.test(accentSearch.href) &&
+      /^1 result for atletico\.$/.test(accentSearch.status),
+    accentSearch,
+  );
+
+  await goto(`${BASE}search/?q=dune`);
+  await waitFor("document.querySelector('[data-search-page]')?.dataset.searchPageReady === 'true'");
+  const literalPage = await cdp.evaluate(`({
+    count: document.querySelectorAll('.search-page-result').length,
+    marks: [...document.querySelectorAll('.search-page-result .search-result-title mark.search-hit')].map((mark) => mark.textContent),
+    title: document.querySelector('.search-page-result .search-result-title')?.textContent || ''
+  })`);
+  check(
+    "full search page highlights the literal query match",
+    literalPage.count >= 1 &&
+      literalPage.title.startsWith("Dune") &&
+      literalPage.marks.length === 1 &&
+      literalPage.marks[0].toLowerCase() === "dune",
+    literalPage,
+  );
+  await cdp.evaluate("localStorage.removeItem('pixy:search:recent')");
+
+  await goto(`${BASE}search/?q=hitorigoto`);
+  await waitFor("document.querySelector('[data-search-page]')?.dataset.searchPageReady === 'true'");
+  const aliasPage = await cdp.evaluate(`({
+    count: document.querySelectorAll('.search-page-result').length,
+    titles: [...document.querySelectorAll('.search-page-result .search-result-title')].map((node) => node.textContent),
+    aliases: [...document.querySelectorAll('.search-page-result .search-result-alias')].map((node) => node.textContent),
+    aliasMarks: [...document.querySelectorAll('.search-page-result .search-result-alias mark.search-hit')].map((mark) => mark.textContent),
+    status: document.querySelector('[data-search-page-status]').textContent
+  })`);
+  check(
+    "full search page keeps original-title matches visible",
+    aliasPage.count === 3 &&
+      aliasPage.titles.every((title) => title.startsWith("The Apothecary Diaries")) &&
+      aliasPage.aliases.length === 3 &&
+      aliasPage.aliases.every((line) => line.startsWith("Also known as Kusuriya no Hitorigoto")) &&
+      aliasPage.aliasMarks.length === 3 &&
+      aliasPage.aliasMarks.every((mark) => mark === "Hitorigoto") &&
+      aliasPage.status === '3 results for "hitorigoto".',
+    aliasPage,
+  );
+
+  await goto(`${BASE}search/`);
+  await waitFor("document.querySelector('[data-search-page]')?.dataset.searchPageReady === 'true'");
+  const recentSearches = await cdp.evaluate(`({
+    hidden: document.querySelector('[data-search-page-recent]').hidden,
+    items: [...document.querySelectorAll('[data-search-page-recent-list] button')].map((button) => button.textContent),
+    stored: localStorage.getItem('pixy:search:recent')
+  })`);
+  check(
+    "the empty search page offers the last completed search",
+    recentSearches.hidden === false &&
+      recentSearches.items.length === 1 &&
+      recentSearches.items[0] === "hitorigoto" &&
+      /hitorigoto/.test(recentSearches.stored || ""),
+    recentSearches,
+  );
+
+  await cdp.evaluate("document.querySelector('[data-search-page-recent-clear]').click()");
+  const clearedRecent = await cdp.evaluate(`({
+    hidden: document.querySelector('[data-search-page-recent]').hidden,
+    count: document.querySelectorAll('[data-search-page-recent-list] button').length,
+    stored: localStorage.getItem('pixy:search:recent')
+  })`);
+  check("clearing recent searches removes them", clearedRecent.hidden === true && clearedRecent.count === 0 && clearedRecent.stored === null, clearedRecent);
+
   await width(390, 844);
   await goto(`${BASE}`);
   await waitFor("document.querySelector('[data-search]')?.dataset.searchReady === 'true'");
@@ -435,6 +590,37 @@ try {
   })`);
   check("genre hub lists count cards without check icons", genres.cards >= 20 && genres.icons === 0, genres);
 
+  const mastheads = {};
+  for (const route of ["movies/", "tv/", "anime/", "sports/", "watch/", "search/"]) {
+    await goto(`${BASE}${route}`, 350);
+    mastheads[route] = await cdp.evaluate("(document.querySelector('.page-header .hero-eyebrow, .search-page-hero .hero-eyebrow')?.textContent || '').trim()");
+  }
+  check(
+    "browse, watch and search mastheads carry a descriptive eyebrow",
+    mastheads["movies/"] === "Film catalogue" &&
+      mastheads["tv/"] === "Series catalogue" &&
+      mastheads["anime/"] === "Anime catalogue" &&
+      mastheads["sports/"] === "Scores & fixtures" &&
+      mastheads["watch/"] === "Public domain · Verified rights" &&
+      mastheads["search/"] === "Catalogue",
+    mastheads,
+  );
+
+  await goto(`${BASE}404.html`);
+  const notFound = await cdp.evaluate(`({
+    labels: [...document.querySelectorAll('.quick-link-card h2')].map((node) => node.textContent.trim()),
+    hrefs: [...document.querySelectorAll('.quick-link-card')].map((link) => link.getAttribute('href'))
+  })`);
+  const notFoundRoutes = ['', 'movies/', 'tv/', 'anime/', 'sports/', 'watch/', 'genres/', 'search/']
+    .map((route) => new URL(BASE).pathname + route);
+  check(
+    "the 404 page links every browse destination",
+    notFound.hrefs.length === notFoundRoutes.length &&
+      notFound.hrefs.every((href, index) => href === notFoundRoutes[index]) &&
+      notFound.labels.join(',') === "Home,Movies,TV,Anime,Sports,Watch Free,Genres,Search",
+    notFound,
+  );
+
   await goto(`${BASE}`);
   const stamp = Date.now();
   await cdp.evaluate(`(() => {
@@ -455,8 +641,8 @@ try {
   await goto(`${BASE}sports/`, 1200);
   const eventHref = await cdp.evaluate(`document.querySelector('.rail-card.is-event')?.getAttribute('href') || ''`);
   const eventRoute = eventHref ? new URL(eventHref, BASE).pathname.replace(new URL(BASE).pathname, "") : "";
-  for (const [label, route] of [["home", ""], ["sports", "sports/"], ["event", eventRoute], ["detail", "movies/dune-part-two/"], ["search", "search/?q=drama"]]) {
-    if (!route) continue;
+  for (const [label, route] of [["home", ""], ["movies", "movies/"], ["sports", "sports/"], ["event", eventRoute], ["detail", "movies/dune-part-two/"], ["search", "search/?q=drama"]]) {
+    if (!route && label !== "home") continue;
     await goto(`${BASE}${route}`, 900);
     const overflow = await cdp.evaluate("document.documentElement.scrollWidth - innerWidth");
     check(`${label} has no horizontal overflow at 390px`, overflow <= 0, overflow);
@@ -486,6 +672,56 @@ try {
       calendar,
     );
   }
+
+  await goto(`${BASE}sports/`, 900);
+  const fixturesFeed = await cdp.evaluate(`(async () => {
+    const link = document.querySelector('a[href$="sports/calendar.ics"]');
+    if (!link) return { found: false };
+    const response = await fetch(link.href);
+    const text = await response.text();
+    return {
+      found: true,
+      href: link.getAttribute('href'),
+      status: response.status,
+      vcalendar: text.includes('BEGIN:VCALENDAR'),
+      events: (text.match(/BEGIN:VEVENT/g) || []).length,
+      calname: text.includes('X-WR-CALNAME:Pixy Streams fixtures'),
+      hasAlternate: Boolean(document.querySelector('link[rel="alternate"][type="text/calendar"]'))
+    };
+  })()`);
+  check(
+    "sports page offers the combined fixtures feed",
+    fixturesFeed.found &&
+      fixturesFeed.status === 200 &&
+      fixturesFeed.vcalendar &&
+      fixturesFeed.events > 0 &&
+      fixturesFeed.calname &&
+      fixturesFeed.href.includes(new URL(BASE).pathname) &&
+      fixturesFeed.hasAlternate,
+    fixturesFeed,
+  );
+
+  await goto(`${BASE}404.html`, 500);
+  await cdp.evaluate(`(() => {
+    const form = document.querySelector('.not-found-search');
+    const input = form?.querySelector('input[name="q"]');
+    if (!form || !input) return;
+    input.value = 'drama';
+    form.requestSubmit();
+  })()`);
+  await sleep(900);
+  await waitFor("document.querySelector('[data-search-page]')?.dataset.searchPageReady === 'true'");
+  const recovered = await cdp.evaluate(`({
+    path: location.pathname,
+    query: location.search,
+    count: document.querySelectorAll('.search-page-result').length,
+    value: document.querySelector('[data-search-page-input]')?.value || ''
+  })`);
+  check(
+    "the 404 search form recovers to full results",
+    recovered.path.endsWith('/search/') && recovered.query.includes('q=drama') && recovered.count > 0 && recovered.count === fullSearch.count && recovered.value === 'drama',
+    recovered,
+  );
 
   check("no uncaught page errors", pageErrors.length === 0, pageErrors.slice(0, 3));
   cdp.close();

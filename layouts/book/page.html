@@ -1,0 +1,180 @@
+{{ define "main" }}
+{{ $audio := .Params.audiobook }}
+{{ $genres := .Params.book_genres | default slice }}
+
+{{/* Structured data: the book, free to read, plus its audiobook when one exists. */}}
+{{ $schema := dict
+  "@context" "https://schema.org"
+  "@type" "Book"
+  "name" .Title
+  "url" .Permalink
+  "author" (dict "@type" "Person" "name" (.Params.author | default "Anonymous"))
+  "isAccessibleForFree" true
+  "inLanguage" (index (.Params.languages | default (slice "en")) 0)
+  "genre" $genres
+  "sameAs" .Params.source_url }}
+{{ with .Params.overview }}{{ $schema = merge $schema (dict "description" .) }}{{ end }}
+{{ with .Params.poster }}{{ $schema = merge $schema (dict "image" .) }}{{ end }}
+{{ with $audio }}
+  {{ $schema = merge $schema (dict "workExample" (dict
+    "@type" "Audiobook"
+    "name" .title
+    "url" .url
+    "readBy" (apply (.readers | default slice) "dict" "@type" "Person" "name" ".")
+    "isAccessibleForFree" true)) }}
+{{ end }}
+<script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" (slice
+  (dict "@type" "ListItem" "position" 1 "name" "Books" "item" (printf "%sbooks/" site.Home.Permalink))
+  (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink)) | jsonify | safeJS }}</script>
+
+<article class="book-detail">
+  <header class="book-hero">
+    {{ with .Params.poster }}
+    <img class="catalog-hero-art is-ambient" src="{{ . }}" alt="" width="230" height="345" decoding="async">
+    {{ end }}
+    <div class="container catalog-hero-inner book-hero-inner">
+      <div class="catalog-poster book-cover">
+        {{ with .Params.poster }}
+        <img src="{{ . }}" alt="Cover of {{ $.Title }}" width="230" height="345" loading="eager" decoding="async">
+        {{ else }}
+        {{ partial "poster-fallback.html" (dict "title" .Title "accent" "#7c5cff") }}
+        {{ end }}
+      </div>
+      <div class="catalog-hero-text">
+        <nav class="catalog-breadcrumb" aria-label="Breadcrumb">
+          <a href="{{ partial "link.html" "/books/" }}">Books</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{{ .Title }}</span>
+        </nav>
+        <p class="hero-eyebrow">Free book{{ if $audio }} + audiobook{{ end }} · Project Gutenberg</p>
+        <h1>{{ .Title }}</h1>
+        {{ with .Params.author }}
+        <p class="book-byline">by <strong>{{ . }}</strong>{{ with $.Params.author_years }} <span>({{ . }})</span>{{ end }}</p>
+        {{ end }}
+        <p class="hero-meta">
+          <span class="pill pill-free">Free</span>
+          {{ range first 3 $genres }}<span class="pill">{{ . }}</span>{{ end }}
+          {{ with $audio }}<span class="pill">Audiobook · {{ .total_time }}</span>{{ end }}
+        </p>
+        <div class="hero-actions">
+          {{ with .Params.read_url }}
+          <a class="btn btn-primary" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+            Read now<span class="visually-hidden"> on Project Gutenberg</span>
+          </a>
+          {{ end }}
+          {{ if $audio }}
+          <a class="btn btn-ghost" href="#listen">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg>
+            Listen free
+          </a>
+          {{ end }}
+          {{ with .Params.epub_url }}
+          <a class="btn btn-ghost" href="{{ . }}" target="_blank" rel="noopener noreferrer">EPUB<span class="visually-hidden"> download from Project Gutenberg</span></a>
+          {{ end }}
+          <button type="button" class="btn btn-ghost save-button" data-save aria-pressed="false">
+            <svg class="save-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"></path>
+            </svg>
+            <span data-save-label>Save to My List</span>
+          </button>
+          <script type="application/json" data-save-data>{{ dict
+            "title" .Title
+            "url" .RelPermalink
+            "poster" (.Params.poster | default "")
+            "accent" ""
+            "meta" (.Params.meta | default "")
+            "kind" "book"
+            "genres" $genres | jsonify | safeJS }}</script>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container page-content">
+    <div class="content-main">
+      {{ with .Params.overview }}
+      <h2>About this book</h2>
+      <p>{{ . }}</p>
+      {{ end }}
+
+      {{ with $audio }}
+      <h2 id="listen">Listen free</h2>
+      <section class="audio-player" data-audiobook data-audiobook-id="{{ $.Params.catalog_id }}" aria-label="{{ $.Title }} audiobook">
+        <div class="audio-player-head">
+          {{ with .cover }}
+          <div class="audio-player-art"><img src="{{ . }}" alt="" width="64" height="64" loading="lazy" decoding="async"></div>
+          {{ end }}
+          <div class="audio-player-now">
+            <p class="audio-player-label" data-audiobook-label>LibriVox recording · {{ .chapters }} chapters · {{ .total_time }}</p>
+            <p class="audio-player-title" data-audiobook-title>{{ (index .sections 0).title }}</p>
+            <p class="audio-player-reader" data-audiobook-reader>{{ with (index .sections 0).reader }}Read by {{ . }}{{ end }}</p>
+          </div>
+        </div>
+        <audio controls preload="none" data-audiobook-audio src="{{ (index .sections 0).url }}">
+          Your browser cannot play this recording. <a href="{{ .url }}">Listen on LibriVox</a>.
+        </audio>
+        <ol class="chapter-list">
+          {{ range $i, $section := .sections }}
+          {{ $s := int $section.seconds }}
+          <li>
+            <button type="button" class="chapter-button" data-chapter-src="{{ $section.url }}" data-chapter-title="{{ $section.title }}" data-chapter-reader="{{ $section.reader }}"{{ if eq $i 0 }} aria-current="true"{{ end }}>
+              <span class="chapter-number">{{ $section.n }}</span>
+              <span class="chapter-title">{{ $section.title }}</span>
+              <span class="chapter-time">{{ if ge $s 3600 }}{{ printf "%d:%02d:%02d" (div $s 3600) (div (mod $s 3600) 60) (mod $s 60) }}{{ else }}{{ printf "%d:%02d" (div $s 60) (mod $s 60) }}{{ end }}</span>
+            </button>
+          </li>
+          {{ end }}
+        </ol>
+      </section>
+      <p class="watch-player-note">Recorded by LibriVox volunteers and dedicated to the public domain. Chapters stream from the <a href="{{ .archive_url }}" target="_blank" rel="noopener noreferrer">Internet Archive</a>; your place is saved in this browser only. <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">This recording on LibriVox</a>.</p>
+      {{ end }}
+
+      <h2>Read or download</h2>
+      <div class="read-actions">
+        {{ with .Params.read_url }}<a class="btn btn-secondary btn-sm" href="{{ . }}" target="_blank" rel="noopener noreferrer">Read online (HTML)</a>{{ end }}
+        {{ with .Params.epub_url }}<a class="btn btn-secondary btn-sm" href="{{ . }}" target="_blank" rel="noopener noreferrer">EPUB</a>{{ end }}
+        {{ with .Params.kindle_url }}<a class="btn btn-secondary btn-sm" href="{{ . }}" target="_blank" rel="noopener noreferrer">Kindle</a>{{ end }}
+        {{ with .Params.text_url }}<a class="btn btn-secondary btn-sm" href="{{ . }}" target="_blank" rel="noopener noreferrer">Plain text</a>{{ end }}
+      </div>
+
+      <dl class="book-facts">
+        <div><dt>Rights</dt><dd>{{ .Params.rights | default "Public domain in the USA" }}</dd></div>
+        {{ with .Params.downloads }}<div><dt>Downloads (30 days)</dt><dd>{{ lang.FormatNumber 0 . }}</dd></div>{{ end }}
+        {{ with .Params.languages }}<div><dt>Language</dt><dd>{{ delimit (apply . "upper" ".") ", " }}</dd></div>{{ end }}
+        {{ with .Params.gutenberg_id }}<div><dt>Gutenberg ebook</dt><dd><a href="{{ $.Params.source_url }}" target="_blank" rel="noopener noreferrer">#{{ . }}</a></dd></div>{{ end }}
+        {{ with $audio }}{{ with .readers }}<div><dt>Read by</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}{{ end }}
+      </dl>
+
+      {{ with .Params.subjects }}
+      <div class="book-subjects" aria-label="Subjects">
+        {{ range first 8 . }}<span class="chip">{{ . }}</span>{{ end }}
+      </div>
+      {{ end }}
+
+      <p class="catalog-note">
+        Text from Project Gutenberg, which marks this ebook as not under copyright in
+        the United States. Check the law where you live before downloading if you are
+        outside the US. Pixy Streams links to gutenberg.org and does not copy or host
+        the text.
+      </p>
+    </div>
+  </div>
+</article>
+
+{{/* More books from the same shelf. */}}
+{{ $primary := "" }}
+{{ with $genres }}{{ $primary = index . 0 }}{{ end }}
+{{ $related := slice }}
+{{ with site.Data.catalog.books }}
+  {{ range .items }}
+    {{ if and (ne .id $.Params.catalog_id) (in (.genres | default slice) $primary) (lt (len $related) 16) }}
+      {{ $related = $related | append . }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with $related }}
+  {{ partial "rail.html" (dict "title" "More books like this" "subtitle" (printf "Free %s books" (lower $primary)) "href" "/books/" "items" .) }}
+{{ end }}
+{{ end }}

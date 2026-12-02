@@ -213,8 +213,8 @@ test("the committed registry and sample library validate together", () => {
 
   assert.deepEqual(validateRegistry(registry, catalogue).errors, []);
   assert.deepEqual(validateSamples(samples, registry).errors, []);
-  assert.equal(registry.sources.length, 3);
-  assert.equal(samples.items.length, 3);
+  assert.equal(registry.sources.length, 6);
+  assert.equal(samples.items.length, 6);
   assert.ok(
     registry.sources.every((source) => source.method === "internet_archive_mp4" && source.file),
     "every committed source must play a verified Internet Archive MP4",

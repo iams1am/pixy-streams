@@ -1,6 +1,7 @@
 ---
 title: "Sports"
 description: "Fixtures, results, score states and official highlights across football, basketball and motorsport."
+outputs: ["HTML", "fixtures"]
 ---
 
 The next fixtures and the last results from the Premier League, La Liga, Serie A,

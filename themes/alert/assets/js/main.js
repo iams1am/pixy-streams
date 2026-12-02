@@ -100,7 +100,7 @@
   // ===========================
   const navbarToggle = document.querySelector('.navbar-toggle');
   const navbarMenu = document.querySelector('.navbar-menu');
-  const mobileNavQuery = window.matchMedia('(max-width: 1279px)');
+  const mobileNavQuery = window.matchMedia('(max-width: 1023px)');
 
   // Keep body scroll locked only while a modal surface is actually open.
   const syncBodyScrollLock = () => {
@@ -545,11 +545,52 @@
       showPanel();
     };
 
+    const renderRecent = () => {
+      const queries = searchApi.readRecentSearches();
+      if (!queries.length) return;
+
+      const section = document.createElement('div');
+      section.className = 'search-recent';
+      section.dataset.searchRecent = '';
+
+      const head = document.createElement('div');
+      head.className = 'search-recent-head';
+
+      const label = document.createElement('p');
+      label.className = 'search-discovery-label';
+      label.textContent = 'Recent searches';
+
+      const clear = document.createElement('button');
+      clear.type = 'button';
+      clear.className = 'search-recent-clear';
+      clear.dataset.searchRecentClear = '';
+      clear.setAttribute('aria-label', 'Clear recent searches');
+      clear.textContent = 'Clear';
+      head.append(label, clear);
+
+      const suggestions = document.createElement('div');
+      suggestions.className = 'search-suggestions';
+
+      queries.forEach(query => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'search-suggestion';
+        button.dataset.searchRecentQuery = query;
+        button.setAttribute('aria-label', 'Search again for ' + query);
+        button.textContent = query;
+        suggestions.append(button);
+      });
+
+      section.append(head, suggestions);
+      searchPanel.append(section);
+    };
+
     const renderDiscovery = (data) => {
       searchPanel.textContent = '';
       searchPanel.removeAttribute('aria-busy');
       searchInput.removeAttribute('aria-activedescendant');
       activeResult = -1;
+      renderRecent();
 
       if (indexFailed) {
         renderMessage('Search is unavailable right now.');
@@ -668,7 +709,7 @@
 
           const title = document.createElement('span');
           title.className = 'search-result-title';
-          title.textContent = entry.title;
+          searchApi.appendHighlighted(title, entry.title, query);
           main.append(title);
 
           if (entry.meta) {
@@ -678,10 +719,20 @@
             main.append(meta);
           }
 
+          const alias = searchApi.matchedAlias(entry, query);
+          if (alias) {
+            const aliasLine = document.createElement('span');
+            aliasLine.className = 'search-result-alias';
+            aliasLine.append(document.createTextNode('Also known as '));
+            searchApi.appendHighlighted(aliasLine, alias, query);
+            main.append(aliasLine);
+          }
+
           const kind = document.createElement('span');
           kind.className = 'search-result-kind';
           kind.textContent = kindLabels[entry.kind] || 'Title';
 
+          link.addEventListener('click', () => searchApi.rememberSearch(query));
           link.append(main, kind);
           searchPanel.append(link);
         });
@@ -695,6 +746,7 @@
           link.tabIndex = -1;
           link.setAttribute('role', 'option');
           link.setAttribute('aria-selected', String(activeResult === results.length));
+          link.addEventListener('click', () => searchApi.rememberSearch(query));
           searchPanel.append(link);
         }
       }
@@ -767,6 +819,7 @@
       const entry = results[position] || results[0];
       if (!entry) return;
 
+      searchApi.rememberSearch(searchInput.value);
       if (entry.external) window.open(entry.url, '_blank', 'noopener');
       else window.location.href = entry.url;
     };
@@ -815,6 +868,7 @@
       if (event.key === 'Enter') {
         event.preventDefault();
         if (hasMore && activeResult === results.length) {
+          searchApi.rememberSearch(searchInput.value);
           window.location.href = searchPageUrl + '?q=' + encodeURIComponent(searchInput.value.trim());
         } else {
           openResult(activeResult >= 0 ? activeResult : 0);
@@ -826,6 +880,7 @@
       searchForm.addEventListener('submit', function(event) {
         event.preventDefault();
         if (resultTotal > results.length && searchPageUrl && activeResult === results.length) {
+          searchApi.rememberSearch(searchInput.value);
           window.location.href = searchPageUrl + '?q=' + encodeURIComponent(searchInput.value.trim());
         } else if (results.length) {
           openResult(activeResult >= 0 ? activeResult : 0);
@@ -834,6 +889,23 @@
     }
 
     searchPanel.addEventListener('click', function(event) {
+      const recentQuery = event.target.closest('[data-search-recent-query]');
+      if (recentQuery) {
+        searchInput.value = recentQuery.dataset.searchRecentQuery || '';
+        searchApi.rememberSearch(searchInput.value);
+        searchInput.focus();
+        runSearch();
+        return;
+      }
+
+      const recentClear = event.target.closest('[data-search-recent-clear]');
+      if (recentClear) {
+        searchApi.clearRecentSearches();
+        renderDiscovery(searchIndex || []);
+        searchInput.focus();
+        return;
+      }
+
       const suggestion = event.target.closest('[data-search-suggestion]');
       if (!suggestion) return;
 
@@ -1281,7 +1353,12 @@
 
         const frame = document.createElement('iframe');
         frame.src = embed;
-        frame.title = link.closest('.catalog-hero')?.querySelector('h1')?.textContent.trim() + ' trailer' || 'Trailer';
+        const trailerTitle = link.dataset.trailerTitle
+          || ((link.closest('.catalog-hero')?.querySelector('h1')?.textContent || '').trim() + ' trailer').trim()
+          || 'Trailer';
+        frame.title = trailerTitle;
+        const titleNode = trailerDialog.querySelector('[data-trailer-title]');
+        if (titleNode) titleNode.textContent = trailerTitle;
         frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
         frame.allowFullscreen = true;
         frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
@@ -1439,7 +1516,7 @@
     remove.className = 'my-list-remove';
     remove.dataset.remove = item.url;
     remove.setAttribute('aria-label', 'Remove ' + item.title + ' from My List');
-    remove.innerHTML = '&times;';
+    remove.textContent = '×';
 
     wrapper.append(link, remove);
     return wrapper;
@@ -1774,143 +1851,36 @@
   }
 
   // ===========================
-  // Scroll to Top Button (Optional)
+  // Header: glass on scroll
   // ===========================
-  function createScrollToTopButton() {
-    const button = document.createElement('button');
-    button.classList.add('scroll-to-top');
-    button.setAttribute('aria-label', 'Scroll to top');
-    button.innerHTML = `
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <polyline points="18 15 12 9 6 15"></polyline>
-      </svg>
-    `;
-    
-    document.body.appendChild(button);
-    
-    // Show/hide button based on scroll position
+  // The header floats over artwork at the top of the page and turns into a
+  // frosted bar once the page scrolls. A class keeps the styling in CSS.
+  const siteHeader = document.querySelector('.site-header');
+
+  if (siteHeader) {
+    let ticking = false;
+    const syncHeader = () => {
+      siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+      ticking = false;
+    };
+
     window.addEventListener('scroll', () => {
-      if (window.pageYOffset > 300) {
-        button.classList.add('visible');
-      } else {
-        button.classList.remove('visible');
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(syncHeader);
       }
-    });
-    
-    // Scroll to top on click
-    button.addEventListener('click', () => {
-      window.scrollTo({
-        top: 0,
-        behavior: motionBehavior()
-      });
-    });
-  }
-  
-  // Uncomment to enable scroll-to-top button
-  // createScrollToTopButton();
-
-  // ===========================
-  // Header Scroll Effect
-  // ===========================
-  let lastScroll = 0;
-  const header = document.querySelector('.site-header');
-  
-  if (header) {
-    window.addEventListener('scroll', () => {
-      const currentScroll = window.pageYOffset;
-      
-      // Add shadow on scroll
-      if (currentScroll > 10) {
-        header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
-      } else {
-        header.style.boxShadow = '';
-      }
-      
-      lastScroll = currentScroll;
-    });
+    }, { passive: true });
+    syncHeader();
   }
 
   // ===========================
-  // Animate Elements on Scroll (Fade In)
-  // ===========================
-  if ('IntersectionObserver' in window) {
-    const animationObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('fade-in');
-          animationObserver.unobserve(entry.target);
-        }
-      });
-    }, {
-      threshold: 0.1,
-      rootMargin: '0px 0px -50px 0px'
-    });
-
-    // Observe elements that should animate
-    document.querySelectorAll('.feature-card, .post-card, .section-item-card, .stat-item, .specialty-item').forEach(el => {
-      animationObserver.observe(el);
-    });
-  }
-
-  // ===========================
-  // Form Validation (if forms are added later)
-  // ===========================
-  const forms = document.querySelectorAll('form[data-validate]');
-  
-  forms.forEach(form => {
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-      
-      // Basic validation
-      const inputs = form.querySelectorAll('input[required], textarea[required]');
-      let isValid = true;
-      
-      inputs.forEach(input => {
-        if (!input.value.trim()) {
-          isValid = false;
-          input.classList.add('error');
-        } else {
-          input.classList.remove('error');
-        }
-      });
-      
-      if (isValid) {
-        // Submit form or handle submission
-        console.log('Form is valid, submitting...');
-        // form.submit();
-      }
-    });
-  });
-
-  // ===========================
-  // Prefers Reduced Motion
-  // ===========================
-  const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  
-  if (mediaQuery.matches) {
-    // Disable animations for users who prefer reduced motion
-    document.documentElement.style.scrollBehavior = 'auto';
-  }
-
-  // ===========================
-  // External Links - Open in New Tab
+  // External links open safely
   // ===========================
   document.querySelectorAll('a[href^="http"]').forEach(link => {
-    if (!link.hostname.includes(window.location.hostname)) {
+    if (link.hostname && link.hostname !== window.location.hostname) {
       link.setAttribute('target', '_blank');
       link.setAttribute('rel', 'noopener noreferrer');
     }
   });
-
-  // ===========================
-  // Console Welcome Message
-  // ===========================
-  console.log('%cPixy Streams', 'font-size: 16px; font-weight: bold; color: #ff6b35;');
-  console.log('%cMovies, TV, anime and sport in one place.', 'font-size: 12px; color: #6b6b6b;');
-
-  // ===========================
-  // Initialize
-  // ===========================
-  console.log('Pixy Streams initialized successfully!');
 
 })();

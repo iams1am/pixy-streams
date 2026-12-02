@@ -20,6 +20,9 @@
   const genresRoot = root.querySelector('[data-search-page-genres]');
   const filters = root.querySelector('[data-search-page-filters]');
   const typesRoot = root.querySelector('[data-search-page-types]');
+  const recent = root.querySelector('[data-search-page-recent]');
+  const recentList = root.querySelector('[data-search-page-recent-list]');
+  const recentClear = root.querySelector('[data-search-page-recent-clear]');
   const indexUrl = root.dataset.index;
   const siteTitle = root.dataset.siteTitle || 'Pixy Streams';
   const validTypes = Object.keys(searchApi.kindLabels);
@@ -59,6 +62,29 @@
     if (!filters || !typesRoot) return;
     filters.hidden = true;
     typesRoot.textContent = '';
+  };
+
+  const hideRecent = () => {
+    if (recent) recent.hidden = true;
+  };
+
+  const renderRecent = () => {
+    if (!recent || !recentList) return;
+
+    const items = searchApi.readRecentSearches();
+    recentList.textContent = '';
+
+    items.forEach(query => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'search-suggestion';
+      button.dataset.searchPageRecentQuery = query;
+      button.setAttribute('aria-label', 'Search again for ' + query);
+      button.textContent = query;
+      recentList.append(button);
+    });
+
+    recent.hidden = items.length === 0;
   };
 
   const renderFilters = (matches) => {
@@ -167,6 +193,7 @@
       setUrl(query);
     }
 
+    hideRecent();
     resultsRoot.textContent = '';
     if (discovery) discovery.hidden = true;
     renderFilters(matches);
@@ -203,7 +230,7 @@
 
       const title = document.createElement('span');
       title.className = 'search-result-title';
-      title.textContent = entry.title;
+      searchApi.appendHighlighted(title, entry.title, query);
       main.append(title);
 
       if (entry.meta) {
@@ -213,10 +240,20 @@
         main.append(meta);
       }
 
+      const alias = searchApi.matchedAlias(entry, query);
+      if (alias) {
+        const aliasLine = document.createElement('span');
+        aliasLine.className = 'search-result-alias';
+        aliasLine.append(document.createTextNode('Also known as '));
+        searchApi.appendHighlighted(aliasLine, alias, query);
+        main.append(aliasLine);
+      }
+
       const kind = document.createElement('span');
       kind.className = 'search-result-kind';
       kind.textContent = searchApi.kindLabels[entry.kind] || 'Title';
 
+      link.addEventListener('click', () => searchApi.rememberSearch(query));
       link.append(main, kind);
       item.append(link);
       list.append(item);
@@ -229,6 +266,7 @@
 
   const showDiscovery = async (message) => {
     const requestId = ++request;
+    renderRecent();
     resultsRoot.textContent = '';
     hideFilters();
     setStatus(message || 'Type at least two characters to search, or browse by genre.');
@@ -280,6 +318,7 @@
     input.value = initial;
 
     if (initial.trim().length >= 2) {
+      searchApi.rememberSearch(initial);
       await run(initial, false);
     } else {
       activeType = 'all';
@@ -293,6 +332,7 @@
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       clearTimeout(timer);
+      searchApi.rememberSearch(input.value);
       run(input.value);
     });
   }
@@ -318,6 +358,7 @@
       if (!button) return;
 
       input.value = button.dataset.searchPageGenre || '';
+      searchApi.rememberSearch(input.value);
       run(input.value);
       input.focus();
     });
@@ -330,10 +371,31 @@
 
       const type = button.dataset.searchPageType || 'all';
       activeType = validTypes.includes(type) ? type : 'all';
+      searchApi.rememberSearch(input.value);
       run(input.value).then(() => {
         const current = typesRoot.querySelector('[data-search-page-type="' + activeType + '"]');
         if (current) current.focus();
       });
+    });
+  }
+
+  if (recentList) {
+    recentList.addEventListener('click', function (event) {
+      const button = event.target.closest('[data-search-page-recent-query]');
+      if (!button) return;
+
+      input.value = button.dataset.searchPageRecentQuery || '';
+      searchApi.rememberSearch(input.value);
+      run(input.value);
+      input.focus();
+    });
+  }
+
+  if (recentClear) {
+    recentClear.addEventListener('click', function () {
+      searchApi.clearRecentSearches();
+      renderRecent();
+      input.focus();
     });
   }
 

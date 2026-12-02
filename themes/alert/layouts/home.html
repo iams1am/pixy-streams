@@ -7,94 +7,158 @@
   "@type" "WebSite"
   "name" site.Title
   "url" site.Home.Permalink
-  "description" site.Params.description | jsonify | safeJS }}</script>
+  "description" site.Params.description
+  "potentialAction" (dict
+    "@type" "SearchAction"
+    "target" (printf "%ssearch/?q={query}" site.Home.Permalink)
+    "query-input" "required name=query") | jsonify | safeJS }}</script>
 
-{{/* The featured slot follows the live catalogue when there is one. */}}
 {{ $movies := site.Data.catalog.movies }}
 {{ $series := site.Data.catalog.series }}
 {{ $anime := site.Data.catalog.anime }}
 {{ $sports := site.Data.catalog.sports }}
+{{ $books := site.Data.catalog.books }}
 
-{{ $candidates := slice }}
-{{ with $movies }}
-  {{ range partial "catalog-items.html" (dict "items" .items "list" "trending" "limit" 5) }}{{ $candidates = $candidates | append . }}{{ end }}
-{{ end }}
-{{ with $series }}
-  {{ range partial "catalog-items.html" (dict "items" .items "list" "trending" "limit" 5) }}{{ $candidates = $candidates | append . }}{{ end }}
-{{ end }}
-{{ with $anime }}
-  {{ range partial "catalog-items.html" (dict "items" .items "list" "trending" "limit" 5) }}{{ $candidates = $candidates | append . }}{{ end }}
-{{ end }}
+{{ $slides := partial "billboard-items.html" . }}
 
-{{ $feature := false }}
-{{ range $candidates }}{{ if and (not $feature) .backdrop }}{{ $feature = . }}{{ end }}{{ end }}
-{{ if not $feature }}{{ range $candidates }}{{ if not $feature }}{{ $feature = . }}{{ end }}{{ end }}{{ end }}
-
-{{ if $feature }}
-<!-- Featured title from the catalogue -->
-<section class="hero hero-featured"{{ with $feature.backdrop }} style="--hero-backdrop: url('{{ . }}')"{{ end }}>
-  <div class="hero-content">
-    <div class="hero-text">
-      <p class="hero-eyebrow">Featured today{{ with $feature.source }} · {{ . }}{{ end }}</p>
-      <h1 class="hero-title">{{ $feature.title }}</h1>
-      <p class="hero-meta">
-        {{ with $feature.meta }}<span>{{ . }}</span>{{ end }}
-        {{ with $feature.score }}<span>{{ . }}/10</span>{{ end }}
-      </p>
-      {{ with $feature.overview }}<p class="hero-subtitle">{{ . | truncate 220 }}</p>{{ end }}
-      <div class="hero-actions">
-        <a href="{{ partial "item-url.html" $feature }}" class="btn btn-primary">View details</a>
-        {{ with $feature.trailer }}<a href="{{ . }}" class="btn btn-ghost" target="_blank" rel="noopener">Watch trailer</a>{{ end }}
+{{ if $slides }}
+<!-- Billboard: featured titles, rotating -->
+<section class="hero hero-featured" data-billboard data-autoplay="true" aria-roledescription="carousel" aria-label="Featured titles">
+  <h1 class="visually-hidden">{{ site.Title }}: {{ site.Params.tagline }}</h1>
+  <div class="billboard-slides">
+    {{ range $i, $s := $slides }}
+    {{ $art := $s.backdrop | default $s.poster }}
+    <article class="billboard-slide{{ if eq $i 0 }} is-active{{ end }}{{ if $s.backdrop }} has-backdrop{{ end }}" id="billboard-slide-{{ $i }}" aria-roledescription="slide" aria-label="{{ add $i 1 }} of {{ len $slides }}: {{ $s.title }}" data-billboard-slide{{ if ne $i 0 }} aria-hidden="true" inert{{ end }}>
+      <div class="billboard-media{{ if not $s.backdrop }} is-poster{{ end }}"{{ if ne $i 0 }} data-billboard-src="{{ $art }}"{{ end }}>
+        {{ if eq $i 0 }}<img src="{{ $art }}" alt="" width="1280" height="720" fetchpriority="high" decoding="async">{{ end }}
       </div>
-    </div>
+      {{ if and (not $s.backdrop) $s.poster }}
+      <div class="billboard-poster" aria-hidden="true">
+        <img src="{{ $s.poster }}" alt="" width="300" height="450" loading="{{ if eq $i 0 }}eager{{ else }}lazy{{ end }}" decoding="async">
+      </div>
+      {{ end }}
+      <div class="hero-content container">
+        <div class="hero-text">
+          <p class="hero-eyebrow">{{ $s.eyebrow }}</p>
+          <h2 class="hero-title">{{ $s.title }}</h2>
+          <p class="hero-meta">
+            {{ with $s.score }}<span class="pill pill-rating">★ {{ . }}</span>{{ end }}
+            {{ if $s.free }}<span class="pill pill-free">Free</span>{{ end }}
+            {{ with $s.byline }}<span>{{ . }}</span>{{ end }}
+            {{ with $s.year }}<span>{{ . }}</span>{{ end }}
+            {{ with $s.format }}<span>{{ . }}</span>{{ end }}
+            {{ with $s.genres }}<span>{{ delimit . " · " }}</span>{{ end }}
+          </p>
+          {{ with $s.overview }}<p class="hero-subtitle">{{ . | plainify | truncate 240 }}</p>{{ end }}
+          <div class="hero-actions">
+            <a href="{{ $s.url }}" class="btn btn-primary">
+              {{ if eq $s.actionIcon "play" }}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              {{ else if eq $s.actionIcon "book" }}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+              {{ else }}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><line x1="12" y1="11" x2="12" y2="16.5"/><circle cx="12" cy="7.6" r="0.6" fill="currentColor"/></svg>
+              {{ end }}
+              {{ $s.action }}<span class="visually-hidden">: {{ $s.title }}</span>
+            </a>
+            {{ with $s.trailer }}
+            {{ $embed := partial "trailer-embed.html" . }}
+            <a href="{{ . }}" class="btn btn-ghost" target="_blank" rel="noopener noreferrer"{{ with $embed }} data-trailer="{{ . }}" data-trailer-title="{{ $s.title }} trailer"{{ end }}>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+              Trailer<span class="visually-hidden">: {{ $s.title }}</span>
+            </a>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    </article>
+    {{ end }}
   </div>
-  <div class="hero-overlay"></div>
+  {{ if gt (len $slides) 1 }}
+  <div class="billboard-controls container">
+    <div class="billboard-dots">
+      {{ range $i, $s := $slides }}
+      <button type="button" class="billboard-dot" data-billboard-dot="{{ $i }}" aria-controls="billboard-slide-{{ $i }}" aria-label="Show {{ $s.title }}"{{ if eq $i 0 }} aria-current="true"{{ end }}><span></span></button>
+      {{ end }}
+    </div>
+    <button type="button" class="billboard-toggle" data-billboard-toggle aria-pressed="false" aria-label="Pause featured titles">
+      <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4.5" width="4" height="15" rx="1"/><rect x="14" y="4.5" width="4" height="15" rx="1"/></svg>
+      <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+    </button>
+  </div>
+  {{ end }}
 </section>
 {{ else }}
-<!-- Hero Section -->
-<section class="hero hero-featured"{{ with $hero.backdrop }} style="--hero-backdrop: url('{{ . }}')"{{ end }}>
-  <div class="hero-content">
-    <div class="hero-text">
-      {{ with $hero.eyebrow }}<p class="hero-eyebrow">{{ . }}</p>{{ end }}
-      <h1 class="hero-title">{{ $hero.title }}</h1>
-      {{ with $hero.meta }}<p class="hero-meta">{{ . }}</p>{{ end }}
-      <p class="hero-subtitle">{{ $hero.subtitle }}</p>
-      {{ with $hero.tagline }}<p class="hero-tagline">{{ . }}</p>{{ end }}
-      <div class="hero-actions">
-        {{ with $hero.cta_text }}<a href="{{ partial "link.html" $hero.cta_link }}" class="btn btn-primary">{{ . }}</a>{{ end }}
-        {{ with $hero.secondary_text }}<a href="{{ partial "link.html" $hero.secondary_link }}" class="btn btn-ghost">{{ . }}</a>{{ end }}
+<!-- Fallback hero when the catalogue is empty -->
+<section class="hero hero-featured">
+  <div class="billboard-slides">
+    <div class="billboard-slide is-active">
+      <div class="hero-content container">
+        <div class="hero-text">
+          {{ with $hero.eyebrow }}<p class="hero-eyebrow">{{ . }}</p>{{ end }}
+          <h1 class="hero-title">{{ $hero.title }}</h1>
+          {{ with $hero.meta }}<p class="hero-meta">{{ . }}</p>{{ end }}
+          <p class="hero-subtitle">{{ $hero.subtitle }}</p>
+          <div class="hero-actions">
+            {{ with $hero.cta_text }}<a href="{{ partial "link.html" $hero.cta_link }}" class="btn btn-primary">{{ . }}</a>{{ end }}
+            {{ with $hero.secondary_text }}<a href="{{ partial "link.html" $hero.secondary_link }}" class="btn btn-ghost">{{ . }}</a>{{ end }}
+          </div>
+        </div>
       </div>
     </div>
   </div>
-  <div class="hero-overlay"></div>
 </section>
 {{ end }}
 
-{{/* Personal rails are hidden until the browser finds real local data. */}}
-{{ partial "home-continue.html" . }}
-
-<!-- Catalog rails -->
+{{/* Catalogue rails, assembled once so the category filter can count them. */}}
 {{ $rails := slice }}
-{{ with partial "sample-items.html" . }}
-  {{ $rails = $rails | append (dict "id" "free-films" "title" "Free to watch" "subtitle" "Public-domain films with a verified rights record" "href" "/watch/" "items" .) }}
+
+{{/* Top 10: the trending lists interleaved, artwork first. */}}
+{{ $top := slice }}
+{{ $topPools := slice }}
+{{ with $series }}{{ $topPools = $topPools | append (dict "items" (partial "catalog-items.html" (dict "items" .items "list" "trending" "limit" 10))) }}{{ end }}
+{{ with $anime }}{{ $topPools = $topPools | append (dict "items" (partial "catalog-items.html" (dict "items" .items "list" "trending" "limit" 10))) }}{{ end }}
+{{ with $movies }}{{ $topPools = $topPools | append (dict "items" (partial "catalog-items.html" (dict "items" .items "list" "trending" "limit" 10))) }}{{ end }}
+{{ range $round := seq 0 9 }}
+  {{ range $topPools }}
+    {{ $pool := .items }}
+    {{ if gt (len $pool) $round }}
+      {{ $candidate := index $pool $round }}
+      {{ if and $candidate.poster (lt (len $top) 10) }}{{ $top = $top | append $candidate }}{{ end }}
+    {{ end }}
+  {{ end }}
 {{ end }}
+{{ if ge (len $top) 5 }}
+  {{ $rails = $rails | append (dict "id" "top-10" "title" "Top 10 today" "subtitle" "The most-watched series, anime and films right now" "variant" "top10" "items" $top) }}
+{{ end }}
+
+{{ with partial "sample-items.html" . }}
+  {{ $rails = $rails | append (dict "id" "free-films" "title" "Free to watch" "subtitle" "Full films in the public domain, playing right here" "href" "/watch/" "items" .) }}
+{{ end }}
+
 {{ $trending := slice }}
 {{ with $movies }}
-  {{ range partial "catalog-items.html" (dict "items" .items "list" "trending" "limit" 14) }}
-    {{ $trending = $trending | append . }}
-  {{ end }}
+  {{ range partial "catalog-items.html" (dict "items" .items "list" "trending" "limit" 14) }}{{ $trending = $trending | append . }}{{ end }}
 {{ end }}
 {{ with $series }}
-  {{ range partial "catalog-items.html" (dict "items" .items "list" "trending" "limit" 14) }}
-    {{ $trending = $trending | append . }}
-  {{ end }}
+  {{ range partial "catalog-items.html" (dict "items" .items "list" "trending" "limit" 14) }}{{ $trending = $trending | append . }}{{ end }}
 {{ end }}
 {{ with $trending }}
-  {{ $rails = $rails | append (dict "id" "trending" "title" "Trending now" "subtitle" "Films and series everyone is watching this week" "href" "/movies/#trending" "items" .) }}
+  {{ $rails = $rails | append (dict "id" "trending" "title" "Trending now" "subtitle" "Films and series everyone is watching this week" "href" "/tv/" "items" .) }}
 {{ end }}
+
 {{ with $anime }}
   {{ with partial "catalog-items.html" (dict "items" .items "list" "seasonal" "limit" 14) }}
     {{ $rails = $rails | append (dict "id" "anime" "title" "Anime this season" "subtitle" (printf "Airing now · %s" $anime.season) "href" "/anime/#seasonal" "items" .) }}
+  {{ end }}
+{{ end }}
+
+{{ with $books }}
+  {{ with partial "catalog-items.html" (dict "items" .items "list" "popular" "limit" 16) }}
+    {{ $rails = $rails | append (dict "id" "books" "title" "Free books" "subtitle" "Classics from Project Gutenberg, free to read and download" "href" "/books/" "items" .) }}
+  {{ end }}
+  {{ with partial "catalog-items.html" (dict "items" .items "list" "audiobooks" "limit" 16) }}
+    {{ $rails = $rails | append (dict "id" "audiobooks" "title" "Listen free" "subtitle" "Public-domain audiobooks read by LibriVox volunteers" "href" "/books/#audiobooks" "items" .) }}
   {{ end }}
 {{ end }}
 
@@ -128,6 +192,7 @@
 {{ with first 14 $fresh }}
   {{ $rails = $rails | append (dict "id" "new-additions" "title" "New additions" "subtitle" "Recent films and the newest series and anime in the catalogue" "items" .) }}
 {{ end }}
+
 {{ with $sports }}
   {{ with partial "catalog-items.html" (dict "items" .items "list" "live" "limit" 14) }}
     {{ $rails = $rails | append (dict "id" "sports-live" "title" "Live scores" "subtitle" "Score state at the last refresh" "note" "Live score, not live video. Pixy Streams does not link to live sports streams." "href" "/sports/#live-scores" "items" .) }}
@@ -141,81 +206,71 @@
   {{ $railItems := slice }}
   {{ range $rails }}{{ range .items }}{{ $railItems = $railItems | append . }}{{ end }}{{ end }}
   {{ partial "category-filter.html" (dict "items" $railItems) }}
+  {{ partial "home-continue.html" . }}
   {{ range $rails }}{{ partial "rail.html" . }}{{ end }}
 {{ else }}
+  {{ partial "home-continue.html" . }}
   {{ range $homeData.rows }}{{ partial "rail.html" . }}{{ end }}
 {{ end }}
 
 {{ partial "home-recommend.html" . }}
 
-<!-- About the catalog -->
-{{ with .Content }}
+<!-- What Pixy Streams is -->
 <section class="mission-section">
   <div class="container">
-    <h2>What is Pixy Streams?</h2>
-    <div class="mission-content">
-      {{ . }}
-    </div>
-  </div>
-</section>
-{{ end }}
-
-
-<!-- Stats -->
-{{ with $homeData.stats }}
-<section class="stats-section">
-  <div class="container">
-    <div class="stats-grid">
-      {{ range . }}
-      <div class="stat-item">
-        <div class="stat-number">{{ .number }}</div>
-        <div class="stat-label">{{ .label }}</div>
-      </div>
-      {{ end }}
-    </div>
-  </div>
-</section>
-{{ end }}
-
-<!-- Quick Links -->
-{{ with $homeData.quick_links }}
-<section class="quick-links-section">
-  <div class="container">
-    <h2>Jump back in</h2>
-    <div class="quick-links-grid">
-      {{ range . }}
-      <a href="{{ partial "link.html" .url }}" class="quick-link-card">
-        <div class="quick-link-icon">
-          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            {{ if eq .icon "film" }}
-            <rect x="2" y="3" width="20" height="18" rx="2"></rect>
-            <line x1="7" y1="3" x2="7" y2="21"></line>
-            <line x1="17" y1="3" x2="17" y2="21"></line>
-            <line x1="2" y1="12" x2="22" y2="12"></line>
-            {{ else if eq .icon "sparkles" }}
-            <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"></path>
-            <path d="M18 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1L15 18l2.1-.9z"></path>
-            {{ else if eq .icon "trophy" }}
-            <path d="M8 21h8"></path>
-            <path d="M12 17v4"></path>
-            <path d="M7 4h10v5a5 5 0 0 1-10 0z"></path>
-            <path d="M17 5h3v2a3 3 0 0 1-3 3"></path>
-            <path d="M7 5H4v2a3 3 0 0 0 3 3"></path>
-            {{ else if eq .icon "bookmark" }}
-            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
-            {{ else }}
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="16" x2="12" y2="12"></line>
-            <line x1="12" y1="8" x2="12.01" y2="8"></line>
-            {{ end }}
-          </svg>
+    <div class="promise-band">
+      <div>
+        <p class="hero-eyebrow">Open source · Free · No accounts</p>
+        <h2>Everything worth watching, reading and following, in one place</h2>
+        {{ with .Content }}<div class="mission-content">{{ . }}</div>{{ end }}
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ partial "link.html" "/watch/" }}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+            Watch something free
+          </a>
+          <a class="btn btn-ghost" href="{{ partial "link.html" "/about/" }}">How it works</a>
         </div>
-        <h3>{{ .title }}</h3>
-      </a>
-      {{ end }}
+      </div>
+      {{/* Counted from the catalogue at build time, so the numbers stay true. */}}
+      {{ $titleCount := 0 }}
+      {{ range slice $movies $series $anime }}{{ with . }}{{ $titleCount = add $titleCount (len .items) }}{{ end }}{{ end }}
+      {{ $freeFilms := 0 }}
+      {{ with site.Data.playback.samples }}{{ $freeFilms = len .items }}{{ end }}
+      {{ $bookCount := 0 }}
+      {{ $audioCount := 0 }}
+      {{ with $books }}{{ $bookCount = len .items }}{{ $audioCount = len (where .items "has_audio" true) }}{{ end }}
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">{{ $titleCount }}</div>
+          <div class="stat-label">Films, series and anime</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">{{ $bookCount }}</div>
+          <div class="stat-label">Free books{{ with $audioCount }}, {{ . }} with audiobooks{{ end }}</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">{{ $freeFilms }}</div>
+          <div class="stat-label">Full films free to watch</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">0</div>
+          <div class="stat-label">Accounts, ads or trackers</div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
-{{ end }}
 
+<dialog class="trailer-dialog" data-trailer-dialog aria-label="Trailer">
+  <div class="trailer-dialog-head">
+    <p class="trailer-dialog-title" data-trailer-title>Trailer</p>
+    <button type="button" class="trailer-close" data-trailer-close aria-label="Close trailer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+  </div>
+  <div class="trailer-frame" data-trailer-frame></div>
+</dialog>
 {{ end }}

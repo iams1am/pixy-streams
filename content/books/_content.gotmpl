@@ -1,0 +1,35 @@
+{{ $catalog := site.Data.catalog.books }}
+{{ if and $catalog $catalog.items }}
+{{ range $index, $item := $catalog.items }}
+{{ $.AddPage (dict
+  "path" $item.slug
+  "title" $item.title
+  "type" "book"
+  "params" (dict
+    "catalog_id" $item.id
+    "catalog" "book"
+    "gutenberg_id" $item.gutenberg_id
+    "author" $item.author
+    "author_years" $item.author_years
+    "original_title" $item.original_title
+    "book_genres" $item.genres
+    "subjects" $item.subjects
+    "languages" $item.languages
+    "overview" $item.overview
+    "poster" $item.poster
+    "meta" $item.meta
+    "downloads" $item.downloads
+    "read_url" $item.read_url
+    "epub_url" $item.epub_url
+    "kindle_url" $item.kindle_url
+    "text_url" $item.text_url
+    "has_audio" $item.has_audio
+    "audiobook" $item.audiobook
+    "rights" $item.rights
+    "source" $item.source
+    "source_url" $item.source_url
+    "weight" $index
+  )
+) }}
+{{ end }}
+{{ end }}

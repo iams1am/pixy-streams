@@ -1,386 +1,482 @@
 # Pixy Streams
 
-A movie, TV series, anime and sport discovery site. Static, fast, and built to be
-hosted free on GitHub Pages.
+**A static discovery site for films, TV series, anime, books, audiobooks and sport.**
 
-Pixy Streams is a **discovery layer**: it shows metadata, artwork, trailers and
-where-to-watch links. It does not host or stream copyrighted video. Full-length
-playback is added only through the verified-rights registry described below.
+Pixy Streams brings catalogue metadata, artwork, trailers and where-to-watch
+links into one interface. It plays public-domain films and audiobooks, links
+public-domain books to Project Gutenberg, and reports sports fixtures and
+scores from public scoreboards. It does not host, mirror or embed copyrighted
+video from unofficial sources, and it never presents a score as a live stream.
+
+The site is built with Hugo and deployed to GitHub Pages. There is no
+application server, account system or analytics; personal lists, watch progress
+and preferences stay in the visitor's browser.
+
+## Features
+
+| Area | What it provides |
+|---|---|
+| Catalogue | Films, TV series, anime, books and sports in one responsive interface, with artwork, ratings, genres, trailers and where-to-watch links |
+| Free films | A verified public-domain library on `/watch/`, native HTML5 playback, resume prompts and a Continue Watching rail |
+| Books and audio | Project Gutenberg reading links, Open Library covers, and a LibriVox chapter player with saved position |
+| Sport | Fixtures, results and score states from public scoreboards, per-event pages, local kick-off times and calendar exports |
+| Search | A build-time index with original-title matching, accent folding, in-place match highlighting, type filters, genre discovery and recent searches |
+| Personalization | My List, watch history, audiobook progress, recent searches and theme choice, all stored locally |
+| Delivery | Static HTML, self-hosted variable fonts, an app manifest, a strict Content Security Policy and no client-side framework |
 
 ## Stack
 
 | Piece | Choice |
 |---|---|
-| Static site generator | Hugo (extended, v0.154+) |
-| Theme | `alert` - custom, in `themes/alert/` |
-| Styling | Hand-written CSS with light/dark tokens, no framework |
+| Static site generator | Hugo extended 0.154+ |
+| Theme | `alert`, a custom theme in `themes/alert/` |
+| Styling | Hand-written CSS with light and dark tokens; no framework |
 | Hosting | GitHub Pages, built and published by GitHub Actions |
-| Catalogue build | `node scripts/fetch-catalog.mjs` (no dependencies) |
-| Data | TMDB (film and TV), AniList (anime), ESPN + TheSportsDB (sport) |
-| Fonts | Inter and Space Grotesk, self-hosted variable WOFF2 |
+| Catalogue build | `node scripts/fetch-catalog.mjs`, using Node built-ins only |
+| Data | TMDB, TVmaze, AniList, Gutendex/Project Gutenberg, Open Library, LibriVox and ESPN/TheSportsDB |
+| Fonts | Inter and Space Grotesk, self-hosted variable WOFF2 under the SIL Open Font License |
+| Security | Content Security Policy with Trusted Types, Subresource Integrity and pinned CI actions |
 
-## Structure
+## Quick start
 
-```
-hugo.toml                   site config, navigation, taxonomies
-scripts/fetch-catalog.mjs   build-time catalogue fetch and normalisation
-scripts/check-site.mjs      post-build links, navigation, metadata and a11y checks
-scripts/check-playback.mjs  validates the verified-rights playback registry
-scripts/check-catalog.mjs   offline validation of the committed catalogue
-scripts/check-config.mjs    Hugo config, required files and secret hygiene
-scripts/check-browser.mjs   headless Chrome smoke test (no npm dependencies)
-scripts/lib/playback-model.mjs  shared playback states, resolver and validation
-scripts/lib/sports-model.mjs    fixture normalisation, score states and merging
-scripts/lib/catalogue-validation.mjs  catalogue schema validation
-data/catalog/               generated: anime.json, movies.json, series.json, sports.json
-data/playback/registry.json verified full-content sources (3 public-domain films)
-data/playback/samples.json  the curated free-film library those records cover
-data/home.yaml              hero fallback, stats, quick links
-docs/PLAYBACK_MODEL.md      playback schema, states and rights requirements
-docs/BACKEND_DECISION.md    proposed content-request backend decision (Phase 5.1, not built)
-docs/PHASE_STATUS.md        per-phase implementation and verification record
-docs/RELEASE_REPORT.md      Phase 6 release-readiness evidence and limitations
-docs/DEPLOYMENT.md          deployment, rollback and troubleshooting guide
-content/
-  _index.md                 homepage copy
-  movies/_content.gotmpl    generates one page per movie
-  tv/_content.gotmpl        generates one page per TV series
-  anime/_content.gotmpl     generates one page per anime title
-  movies/ tv/ anime/ sports/ my-list/ about/
-  search/_index.md          full search results page
-layouts/
-  catalog/page.html         title page for a generated catalogue entry
-  sport-event/page.html     sports event detail page
-  sport-event/page.calendar.ics   build-time calendar for scheduled fixtures
-  movies|tv|anime|sports/section.html   rails for each vertical
-  search/section.html       full search page shell
-  robots.txt                crawler rules and the absolute sitemap URL
-  _partials/ics-text.html   iCalendar text escaping
-  term.html taxonomy.html   genre browsing
-themes/alert/               design system: CSS, JS, shared partials
-  assets/js/search-core.js  shared query matcher for header and full page
-  assets/js/search-page.js  full-page results and genre discovery
-```
+### Requirements
 
-## Local development
+- Hugo extended 0.154 or newer
+- Node.js 22 or newer for catalogue refreshes and the check scripts
+- Chrome or Edge for the headless browser test
+
+There is no `npm install` step. The scripts use Node built-ins and the generated
+catalogue is committed, so a plain `hugo` build works without Node or network
+access.
+
+### Local preview
 
 ```bash
-node scripts/fetch-catalog.mjs    # refresh data/catalog/*.json
-hugo server -D                    # http://localhost:1313
-hugo --gc --minify                # production build into public/
-node scripts/check-config.mjs     # config, required files and secret scan
-node scripts/check-catalog.mjs    # committed catalogue schema and freshness
-node scripts/check-site.mjs       # links, base path, nav, a11y and metadata
-node scripts/check-playback.mjs   # playback registry and rights records
-node scripts/check-browser.mjs    # real Chrome smoke test (needs Chrome or Edge)
-node --test scripts/*.test.mjs    # sports and playback model tests
+git clone https://github.com/iams1am/pixy-streams.git
+cd pixy-streams
+hugo server -D
 ```
 
-Node 22+ is needed for the checks and the browser test. The generated JSON is
-committed, so a plain `hugo` build works without Node or network access.
-
-`check-site.mjs` fails on dead or un-prefixed internal links, wrong
-`aria-current`, missing width/height on images, heading-order jumps, missing
-skip links or landmark ids, duplicate ids, a malformed search index and leaked
-credentials. `check-browser.mjs` drives the built site in headless Chrome to
-prove search, keyboard flow, the mobile drawer, genre discovery and local watch
-history. The deploy workflow runs both before uploading, so a broken build never
-publishes.
-
-## Catalogue pipeline
-
-`scripts/fetch-catalog.mjs` talks to each source, normalises the results into one
-shape, and writes `data/catalog/<vertical>.json`. Templates read those files; Hugo
-then generates the rails, section pages and one page per title.
-
-| Source | Needs a key | Provides |
-|---|---|---|
-| AniList GraphQL | no | seasonal, trending and top anime, films, trailers, official streaming links |
-| ESPN scoreboards | no | football, NBA and F1 fixtures, results, team crests |
-| TMDB | yes | trending, top-rated and now-playing films, plus trending, top-rated and on-air TV series with artwork, runtime, trailers, season guides and regional watch availability |
-| TheSportsDB | optional | fallback fixtures source when ESPN is unavailable |
+The development server prints the local URL, normally
+<http://localhost:1313/>. For a production build:
 
 ```bash
-node scripts/fetch-catalog.mjs                  # everything
+hugo --gc --minify
+```
+
+The output is written to `public/`. Internal links use the site base path, so
+the same build works from a project subpath such as `/pixy-streams/`.
+
+### Refresh the catalogue
+
+```bash
+node scripts/fetch-catalog.mjs                  # all verticals
 node scripts/fetch-catalog.mjs --only=anime     # one vertical
 node scripts/fetch-catalog.mjs --only=movies    # films (needs a TMDB key)
-node scripts/fetch-catalog.mjs --only=series    # TV series (needs a TMDB key)
+node scripts/fetch-catalog.mjs --only=series    # TV (TMDB, or TVmaze without a key)
+node scripts/fetch-catalog.mjs --only=books     # Gutenberg, Open Library and LibriVox
+node scripts/fetch-catalog.mjs --status         # coverage report, no writes
 ```
 
-Environment variables: `TMDB_API_KEY` (or `TMDB_READ_TOKEN`), `TMDB_REGION`
-(optional ISO 3166-1 watch region, default `US`), `SPORTSDB_KEY`.
-Put them in a `.env` file at the repo root - copy `.env.example`, which is the
-committed template while `.env` itself is git-ignored. Shell values win over the
-file. The deploy workflow reads `TMDB_REGION` from a repository variable with the
-same name; leave it unset to use `US`.
+## Configuration
 
-Without a TMDB key the movies vertical keeps the curated seed in
-`data/catalog/movies.json` and the script reports `kept … cached items` instead of
-failing. With a key it replaces the seed with live trending, top-rated and
-now-playing films, complete with posters, backdrops, runtime, official trailers
-and regional watch availability. A source that errors also leaves its previous
-JSON untouched, so a flaky API never breaks a build. If only a per-movie detail
-request fails, the previous trailer, provider and runtime values for that title
-are kept where available.
+Configuration is read from the environment and, when present, a local `.env`
+file. Copy `.env.example` to `.env`; `.env` is git-ignored and shell values take
+precedence over the file.
 
-The TV vertical follows the same pattern with `series.json`. Episode guides are
-deliberately bounded: the first six series in catalogue order, their two latest
-regular seasons, and at most 20 episodes per season. Cached guides are reused on
-later runs, and a failed season request never removes an existing guide. Season
-summaries for every series come from the single detail request.
+| Variable | Required | Default | Purpose |
+|---|---|---|---|
+| `TMDB_API_KEY` | One of the two TMDB values | — | TMDB v3 API key for film and TV metadata |
+| `TMDB_READ_TOKEN` | One of the two TMDB values | — | TMDB v4 read token; an alternative to the v3 key |
+| `TMDB_REGION` | No | `US` | ISO 3166-1 region for watch-provider availability |
+| `SPORTSDB_KEY` | No | `123` | TheSportsDB fallback key; the public test key is rate-limited |
 
-Keys are read at build time only. Nothing secret is shipped to the browser, which
-is why this is a build step rather than client-side `fetch()`.
+Keys are used at build time only. No API key is shipped to the browser, which
+is why the catalogue is fetched by a build step rather than by client-side
+`fetch()` calls.
 
-## Getting a TMDB key
+### Getting a TMDB key
 
-TMDB is free for non-commercial use and needs an account:
+TMDB is free for non-commercial use and requires an account.
 
-1. Sign in at <https://www.themoviedb.org>, open **Settings → API**, and request a
-   developer key.
-2. Copy **either** the *API Key (v3 auth)* — 32 hex characters — **or** the *API
-   Read Access Token (v4 auth)*, a JWT that starts with `eyJ`.
-3. Put it in `.env` (copy `.env.example` first). A v3 key goes in `TMDB_API_KEY`;
-   the v4 token goes in `TMDB_READ_TOKEN`. Set `TMDB_REGION` to your ISO 3166-1
-   country code if it is not `US`.
-4. Check the wiring before running anything expensive:
+1. Sign in at <https://www.themoviedb.org>, open **Settings → API**, and request
+   a developer key.
+2. Copy either the **API Key (v3 auth)**, a 32-character hex string, or the
+   **API Read Access Token (v4 auth)**, a JWT beginning with `eyJ`.
+3. Add the value to `.env` as `TMDB_API_KEY` or `TMDB_READ_TOKEN`. Set
+   `TMDB_REGION` if the default `US` region is not appropriate.
+4. Verify the configuration before refreshing a large vertical:
 
    ```bash
    node scripts/fetch-catalog.mjs --status
    ```
 
    The report shows whether TMDB is configured, which region is active, and how
-   many items in the committed catalogue have posters, trailers, watch links and
-   episode guides. A key in the wrong variable is rejected by name, so a swapped
-   pair never surfaces as a bare 401.
-5. Refresh one vertical and inspect the result:
+   many catalogue entries have posters, trailers, watch links and episode
+   guides. A key in the wrong variable is rejected by name, so a swapped pair
+   does not surface as a bare `401`.
 
-   ```bash
-   node scripts/fetch-catalog.mjs --only=movies
-   node scripts/fetch-catalog.mjs --only=series
-   ```
+For GitHub Actions, add `TMDB_API_KEY` or `TMDB_READ_TOKEN` as a repository
+secret and `TMDB_REGION` as an optional repository variable. The deploy log
+prints the same coverage report on every run.
 
-For the deployed site, add `TMDB_API_KEY` or `TMDB_READ_TOKEN` under **Settings →
-Secrets and variables → Actions → Secrets**, and optionally `TMDB_REGION` under
-**Variables**. The workflow prints the same coverage report on every run, so a
-missing or malformed secret is visible in the log.
+Without a TMDB key, the movies vertical keeps its curated seed and the series
+vertical uses TVmaze. A missing key therefore degrades gracefully rather than
+failing the build.
 
-Once a key is active, movie and series pages gain live artwork, official
-trailers, regional watch providers and episode guides. Until then the curated
-seed is served, which is why film cards currently show monograms instead of
-posters.
+## Catalogue pipeline
 
-## Playback sources
+`scripts/fetch-catalog.mjs` talks to each source, normalizes the result into one
+shape, and writes `data/catalog/<vertical>.json`. Hugo reads those files and
+generates the rails, section pages and one page per title.
+
+| Source | Key | Data |
+|---|---|---|
+| TMDB | Yes | Trending, top-rated and now-playing films; trending, top-rated and on-air TV; artwork, runtime, trailers, season guides and regional watch availability |
+| TVmaze | No | TV catalogue when TMDB is not configured: shows airing this week, top-rated classics, posters, size-capped backdrops, ratings, network links and episode guides |
+| AniList | No | Seasonal, trending and top anime; films, trailers and official streaming links |
+| Gutendex / Project Gutenberg | No | Most-read public-domain books, shelved by subject, with read-online and EPUB/Kindle links |
+| Open Library | No | Book covers and first-publication years, cached for 90 days |
+| LibriVox | No | Public-domain audiobook recordings matched to books by Gutenberg ebook number; chapters stream from the Internet Archive |
+| ESPN | No | Football, NBA and Formula 1 fixtures, results, score states and team crests |
+| TheSportsDB | Optional | Fallback fixtures source when ESPN is unavailable |
+
+Free and volunteer-run services are called sequentially with a delay between
+requests. TVmaze allows 20 calls per 10 seconds; Gutendex, Open Library and
+LibriVox are queried conservatively. Gutendex filter queries are uncached and can
+take a minute, so shelves are built locally from the popular pages' subjects.
+
+### Reliability
+
+Every fetch has a 25-second timeout, two retries and honours `Retry-After` with a
+20-second cap. A source that fails leaves its previous JSON file untouched, so a
+temporary provider outage never replaces valid data with an empty catalogue.
+Sports refreshes merge per league and mark carried fixtures as cached. A failed
+per-title detail request keeps the cached trailer, providers, runtime and
+episode guide for that title.
+
+`scripts/check-catalog.mjs` validates the committed files: schema, duplicate
+ids and slugs, score states, fixture links and freshness. Movie, TV, anime and
+book pages show the snapshot time and warn when a cache is older than its
+freshness window.
+
+## Playback and rights
 
 Playback status is separate from catalogue metadata. Every title resolves to one
-of four states: `play_here`, `official_provider`, `trailer_only` or
-`unavailable`. Only a record in `data/playback/registry.json` can produce
-`play_here`; TMDB availability and AniList links never do.
+of four states:
 
-The committed registry holds three Internet Archive films that are public domain
-in the United States. `/watch/` plays each one from its verified MP4 derivative
-with native HTML5 controls, and every page also links to the archive's official
-player. The native player stores progress in `localStorage`, offers a resume
-prompt, and lists in-progress films in a Continue Watching rail on `/watch/`.
-Cards show "N% watched" with a bottom progress track, or "Watched" when the film
-was finished; completed titles leave Continue Watching. A confirmed "Clear watch
-history" control removes both progress and completed records. If a stream
-delivers no metadata within 20 seconds, the page shows a slow-stream notice with
-the official-player link; a hard source error replaces the player. Everything
-else on the site is discovery only.
+| State | Meaning |
+|---|---|
+| `play_here` | A verified full-length source is available on this site |
+| `official_provider` | The title is available from an official rights holder |
+| `trailer_only` | Only an official trailer is available |
+| `unavailable` | No verified playback source is recorded |
 
-Adding a source requires a recorded rights basis, HTTPS evidence, a named
-reviewer, an availability region and a provider/method pair that matches.
+Only a record in `data/playback/registry.json` can produce `play_here`. TMDB
+availability and AniList links never do. The registry currently holds a
+public-domain film library including *Night of the Living Dead* (1968), *Detour*
+(1945) and *The Little Shop of Horrors* (1960).
+
+A playback record must include a recorded rights basis, HTTPS evidence, a named
+reviewer, an availability region, and a provider/method pair that matches.
 Internet Archive sources may use the official embed or a native MP4 record; a
-native record must name the exact file that its download URL points at.
-`node scripts/check-playback.mjs` fails the build if any of that is missing, and
-`docs/PLAYBACK_MODEL.md` documents the full schema. The state line on every title
-page is generated by `themes/alert/layouts/_partials/playback-state.html`, which
-mirrors the model and reads the region from `playbackRegion` in `hugo.toml`.
+native record must name the exact file its download URL points at.
+`node scripts/check-playback.mjs` fails the build when any required evidence is
+missing. The full schema and review rules are in `docs/PLAYBACK_MODEL.md`.
+
+On `/watch/`, films play with native HTML5 controls and every page also links to
+the archive's official player. The player stores progress in `localStorage`,
+offers a resume prompt and lists in-progress films in Continue Watching. Cards
+show a watched percentage or a completed state; a confirmed **Clear watch
+history** control removes both. If a stream provides no metadata within 20
+seconds, the page shows a slow-stream notice and the official-player link; a
+hard source error replaces the player.
 
 ## Sports desk
 
-`/sports/` shows fixtures, results and score states from the ESPN scoreboards,
-with TheSportsDB as a fallback. Each event has a page with the scoreline, team
-records and form where the provider supplies them, venue, sessions, fixture
-links, official highlights and broadcaster listings. Kick-off times are stored
-in UTC and converted to the visitor's device time by `main.js`; without
-JavaScript the UTC value remains readable.
+`/sports/` shows fixtures, results and score states from ESPN scoreboards, with
+TheSportsDB as a fallback. Each event page includes the scoreline, team records
+and form where the provider supplies them, venue, sessions, fixture links,
+official highlights and broadcaster listings. Kick-off times are stored in UTC
+and converted to the visitor's local time by `main.js`; without JavaScript the
+UTC value remains readable.
 
-The page separates **live scores** from **live video**. A score is an
-informational snapshot from the last catalogue build; Pixy Streams does not
+The page keeps **live scores** and **live video** separate. A score is an
+informational snapshot from the last catalogue build. Pixy Streams does not
 host, mirror or link to live sports streams. Broadcaster names are listings
 only, and a broadcaster link is rendered only when the provider publishes one.
 The section also shows the refresh time, per-league counts, cached league
 statuses and an explicit partial-refresh note.
 
-Scheduled event pages add an **Add to calendar** download. The `.ics` file is
+Scheduled event pages offer an **Add to calendar** download. The `.ics` file is
 generated at build time from the same UTC kick-off data; motorsport weekends
-include each session. It is a schedule export, not a stream or a rights claim.
+include each session. The sports desk also publishes
+`/sports/calendar.ics`, one combined feed of every scheduled fixture with the
+same times and session handling. Both are schedule exports, not streams or
+rights claims.
 
-`normaliseKickoff` adds seconds to provider timestamps before Hugo parses them,
-and `mergeSportsSnapshot` keeps cached fixtures for leagues that failed without
-overwriting healthy leagues. `node --test scripts/*.test.mjs` covers score
-states, kick-off normalisation, broadcaster links, partial recovery and
-catalogue validation.
+## Search and personalization
 
-## Catalogue reliability
+The header search reads a build-time `/search.json` index. Focusing the field
+shows the most common genres with counts and a link to `/genres/`. Typing two or
+more characters returns categorized results (Movie, TV Series, Anime, Sport,
+Free film) with a live result count.
 
-Every fetch has a 25-second timeout, two retries and honours `Retry-After` (capped
-at 20 seconds). A source that fails leaves its previous JSON file untouched, so a
-temporary provider outage never replaces valid data with an empty catalogue.
-Sports refreshes merge per league and mark carried fixtures as cached; movie and
-series detail failures keep the cached trailer, providers, runtime and episode
-guide for that title. `check-catalog.mjs` validates the committed files (schema,
-duplicate ids/slugs, score states, fixture links, freshness), and the movie, TV
-and anime pages show the snapshot time and a warning when a cache is older than
-its freshness window.
-
-## Performance
-
-Measured cold in headless Edge on the local production build at 1440×950, DPR 1,
-with remote artwork enabled. These are desktop lab numbers, not field data:
-
-| Page | Before | After |
-|---|---|---|
-| Home | 2,089 KB · LCP 1,400 ms · CLS 0.13 | 1,131 KB · LCP 288 ms · CLS 0 |
-| Title detail | 2,439 KB · LCP 140 ms | 839 KB · LCP 84 ms |
-| Sports | 1,311 KB · LCP 132 ms · CLS 0.013 | 1,727 KB · LCP 120 ms · CLS 0 |
-| Movies | 173 KB · LCP 180 ms | 181 KB · LCP 92 ms |
-
-Changes that produced the numbers: the same Inter and Space Grotesk families are
-now self-hosted as two variable WOFF2 files (69 KB total) and preloaded, removing
-the render-blocking Google Fonts stylesheet and the font-swap layout shift; anime
-covers use a 230 px `poster_small` in a `srcset` (460 px on 2× screens) instead of
-loading 460 px artwork into 168 px cards; every image has intrinsic dimensions;
-CSS and JS are fingerprinted and load deferred. At 390 px the home LCP is 312 ms
-and the sports and detail LCPs are under 110 ms, with no horizontal overflow.
-
-The watch page's largest-contentful-paint is not representative when the media
-request is blocked: the player waits for metadata and the measurement sees the
-later error state. The initial document, CSS, JS and fonts total about 172 KB;
-the film itself streams only when the visitor plays it.
-
-Home still downloads roughly 0.9 MB of catalogue artwork because several rails
-are within the lazy-loading threshold. It is bounded by the catalogue size and
-uses smaller variants, not by a speculative layout rewrite.
-
-## Editing the homepage
-
-`data/home.yaml` covers what is not in the catalogue:
-
-- `hero` - fallback hero, used only when the catalogue has no featured title
-- `rows` - fallback rails, used only when `data/catalog/` is empty
-- `stats` - the four-number strip
-- `quick_links` - the jump-back-in cards (icon: `film`, `sparkles`, `trophy`, `bookmark`)
-
-The featured hero, the rails and the genre chips are all derived from the
-catalogue and the `genres` taxonomy, so they need no manual editing.
-
-## Navigation
-
-Top-level items live in `[[menu.main]]`. Dropdowns are created by giving a child
-entry `parent = "<identifier>"`; the header renders `MenuEntry.Children`.
-
-```toml
-[[menu.main]]
-  identifier = "movies"
-  name = "Movies"
-  url = "/movies/"
-  weight = 2
-
-[[menu.main]]
-  parent = "movies"
-  name = "Trending Now"
-  url = "/movies/#trending"
-  weight = 1
-```
-
-Internal links in templates go through `partials/link.html`, which prefixes the
-site base path so the site works from the `/pixy-streams/` subpath. The current
-page gets `aria-current="page"`; the home link only matches the site root exactly
-so it does not also mark every page under the base path.
-
-## Search and personalisation
-
-The header search reads the build-time `/search.json` index. Focusing it shows
-the most common genres with counts and a link to `/genres/`; typing two or more
-characters returns categorised results (Movie, TV Series, Anime, Sport, Free
-film) with a live result count. Arrow keys, Home, End, Enter and Escape work
-without leaving the field, and `/` focuses search from anywhere. On mobile the
-shortcut opens the menu first. Loading, no-match and unavailable states are
-explicit rather than silent.
-
-When a query has more than eight matches, the header adds a "View all N results"
-option at the end of the keyboard list. It opens `/search/?q=...`, a shareable
-full-results page that uses the same matcher, lists every match and offers genre
-discovery when the query is empty or has no results. A single-select type filter
-narrows the matches to All, Movie, TV Series, Anime, Sport or Free film; counts
-follow the current query, the choice is kept in `&type=...`, and a type with no
-matches keeps the filter visible so All can restore the full set. The page
-updates its URL and document title as you type, supports Escape to clear, and has
-a no-JavaScript fallback linking to the catalogues and genre hub. `/search/` is
-also linked from the footer under Browse.
+- **Original titles.** The index carries alternate titles, so a romanized anime
+  title such as "Kusuriya no Hitorigoto" finds *The Apothecary Diaries* and the
+  matching result shows the source title.
+- **Accent folding.** `atletico` finds *Atlético Madrid* without changing the
+  displayed title.
+- **Match highlighting.** Matches are wrapped in `<mark>` elements in both the
+  header and the full results page, including original-title lines. The
+  highlighter maps folded characters back to the source text, so an
+  accent-folded hit still marks the accented characters.
+- **Recent searches.** Up to six queries are stored locally, newest first, and
+  shown when the field is empty. Choosing one reruns it; Clear removes the
+  shared record.
+- **Keyboard support.** Arrow keys, Home, End, Enter and Escape work without
+  leaving the field, and `/` focuses search from anywhere. On mobile the
+  shortcut opens the menu first.
+- **Full results.** When a query has more than eight matches, the header offers
+  "View all N results" and opens `/search/?q=...`. The page supports a
+  single-select type filter (`All`, `Movie`, `TV Series`, `Anime`, `Sport`,
+  `Free film`), keeps the filter in `&type=...`, updates the URL and document
+  title as you type, and has a no-JavaScript fallback.
 
 Local records are versioned and read defensively:
 
 | Key | Shape | Purpose |
 |---|---|---|
-| `pixy-my-list` | `{ version: 1, items: [...] }` | saved titles |
-| `pixy:watch:progress:<id>` | `{ version: 1, t, d, at }` | native-player position |
-| `pixy:watch:completed` | `{ version: 1, items: [...] }` | finished films |
+| `pixy-my-list` | `{ version: 1, items: [...] }` | Saved titles |
+| `pixy:watch:progress:<id>` | `{ version: 1, t, d, at }` | Native-player position |
+| `pixy:watch:completed` | `{ version: 1, items: [...] }` | Finished films |
+| `pixy:search:recent` | `{ version: 1, items: [...] }` | Recent search queries |
+| `pixy:listen:<book id>` | `{ version: 1, chapter, t, at }` | Audiobook chapter and position |
+| `theme` | `"dark"` or `"light"` | Saved theme choice |
 
-Earlier raw arrays and objects are still accepted; malformed or blocked storage
-falls back to empty data. Completed titles are excluded from Continue Watching
-and recommendations, and personal rails stay hidden until real local data
-exists. There are no accounts or cloud synchronization.
+Malformed or blocked storage falls back to empty data. Completed titles are
+excluded from Continue Watching and recommendations, and personal rails stay
+hidden until local data exists. There are no accounts or cloud synchronization.
+
+## Architecture
+
+```text
+hugo.toml                     site config, menus, taxonomies and CSP hosts
+scripts/
+  fetch-catalog.mjs           catalogue fetch and normalization
+  check-config.mjs            config, required files and secret scan
+  check-catalog.mjs           offline catalogue validation
+  check-site.mjs              post-build links, metadata, accessibility and CSP
+  check-playback.mjs          verified-rights playback registry
+  check-browser.mjs           headless Chrome smoke test
+  lib/                        shared playback, sports and catalogue models
+  sources/                    TVmaze and books/audiobook adapters
+data/catalog/                 generated anime, books, movies, series and sports JSON
+data/playback/                rights registry and curated sample library
+docs/                         deployment, playback, phase status and planning
+content/                      homepage, generated catalogue pages and section copy
+layouts/                      catalogue, sport, book, search and 404 templates
+themes/alert/
+  assets/css/main.css         "Pixy Cinema" tokens and components
+  assets/js/                  navigation, search, billboard, player and theme init
+  layouts/                    shared header, footer, cards, rails and security meta
+static/
+  fonts/                      Inter and Space Grotesk variable WOFF2 plus their OFL texts
+  icons/                      generated app icons and favicon
+  manifest.webmanifest        web app manifest
+```
+
+### Design system
+
+`themes/alert/assets/css/main.css` is a token-based system. Dark is the default;
+`[data-theme="light"]` swaps surfaces and text. Artwork-backed areas such as the
+billboard, title heroes and mastheads stay dark in both themes. One accent,
+Pixy ember, is used for calls to action, with dark ink text for contrast.
+
+Inter handles interface and body text, Space Grotesk handles display text, and a
+fluid `clamp()` scale controls type. Rails run edge to edge with scroll snapping
+and gutter-aligned padding. Motion is disabled under `prefers-reduced-motion`,
+including billboard auto-rotation.
+
+### Performance
+
+The production build self-hosts Inter and Space Grotesk as two variable WOFF2
+files, preloads the fonts, and uses responsive anime cover variants with
+intrinsic image dimensions. CSS and JavaScript are fingerprinted and deferred.
+Cold-load lab measurements at 1440×950 and DPR 1 reduced the home page from
+2,089 KB, LCP 1,400 ms and CLS 0.13 to 1,131 KB, 288 ms and 0. These are local
+lab numbers, not field data. At 390 px the home LCP is 312 ms, the sports and
+detail LCPs are under 110 ms, and there is no horizontal overflow.
+
+### Security and privacy
+
+The site is static, has no accounts and stores nothing about visitors on a
+server.
+
+- **Content Security Policy.** `_partials/security-headers.html` limits scripts
+  to the site itself, images, media and frames to the hosts listed in
+  `hugo.toml` under `[params.security]`, and forms to the site. Production builds
+  add `require-trusted-types-for 'script'`.
+- **Subresource Integrity.** Fingerprinted stylesheets and scripts carry SRI
+  hashes in production.
+- **Referrer and external links.** The referrer policy is
+  `strict-origin-when-cross-origin`; external links use
+  `rel="noopener noreferrer"`; trailers use `youtube-nocookie.com`.
+- **Build-time keys.** TMDB credentials are read from GitHub Actions secrets and
+  never reach the browser. `check-config.mjs` and `check-site.mjs` scan for
+  leaked credentials.
+- **Validated data.** API text is reduced to plain text, URLs must be HTTPS, book
+  links must point at `gutenberg.org` and audio at `archive.org`.
+- **CI supply chain.** Actions are pinned to commit SHAs, checkout credentials
+  are not persisted, the build job is read-only and only the deploy job can
+  publish. Dependabot proposes action updates.
+
+GitHub Pages cannot send custom response headers, so `frame-ancestors`, HSTS
+preload and CSP reporting are unavailable there. A CDN or custom domain would
+allow them.
 
 ## Deployment
 
-Live at <https://iams1am.github.io/pixy-streams/>, deployed by
-`.github/workflows/deploy.yml`. Every push to `main` runs the unit tests, the
-configuration/secret scan and the catalogue validation, refreshes the catalogue,
-builds with Hugo, runs the site, playback and browser checks, then publishes
-through GitHub Pages. A daily `cron` run at 05:00 UTC does the same so fixtures
-and seasonal anime do not go stale, and `workflow_dispatch` covers manual runs.
-The build also emits `robots.txt` with the sitemap URL and an `event.ics` for
-every scheduled fixture.
+The site is live at <https://iams1am.github.io/pixy-streams/>. The workflow in
+`.github/workflows/deploy.yml` runs on every push to `main`, daily at 05:00 UTC
+and on manual dispatch. It:
+
+1. runs the unit tests and the configuration/secret scan;
+2. refreshes the catalogue;
+3. validates the committed catalogue;
+4. builds with Hugo;
+5. runs the site, playback and browser checks;
+6. uploads the Pages artifact and deploys it.
+
+Pages uses `build_type: workflow`, so `actions/deploy-pages` publishes the
+artifact; no `gh-pages` branch is required. A missing source secret leaves that
+source on its committed JSON, so the site still builds. The build emits
+`robots.txt`, a per-event `event.ics` for each scheduled fixture and the
+combined `sports/calendar.ics` feed.
 
 See `docs/DEPLOYMENT.md` for the full flow, required secrets, local previews,
-rollback and troubleshooting. In short: the workflow reads `TMDB_API_KEY`,
-`TMDB_READ_TOKEN`, `SPORTSDB_KEY` and the optional `TMDB_REGION` variable from
-repository settings; a missing secret leaves that source on its committed JSON,
-so the site still builds. Pages uses `build_type: workflow`, which allows
-`actions/deploy-pages` to publish the artifact; no `gh-pages` branch is needed.
+rollback and troubleshooting.
+
+## Quality checks
+
+```bash
+node scripts/check-config.mjs     # config, required files and secret scan
+node scripts/check-catalog.mjs    # catalogue schema and freshness
+node scripts/check-site.mjs       # links, base path, metadata, a11y and CSP
+node scripts/check-playback.mjs   # registry, evidence and playback states
+node scripts/check-browser.mjs    # headless browser smoke test
+node --test scripts/*.test.mjs    # unit tests
+```
+
+`check-site.mjs` fails on dead or unprefixed internal links, incorrect
+`aria-current`, missing image dimensions, heading-order jumps, missing skip
+links or landmark ids, duplicate ids, a malformed search index, CSP host
+violations and leaked credentials. `check-browser.mjs` drives the built site in
+headless Chrome or Edge to prove search, keyboard flow, the mobile drawer, genre
+discovery, local watch history and the 404 recovery path.
+
+The deploy workflow runs the unit tests, the secret scan, the catalogue
+validation, the site checks, the playback checks and the browser suite before
+uploading, so a broken or leaking build never publishes.
+
+## License and attribution
+
+Original source code is licensed under the **MIT License**. See [`LICENSE`](LICENSE).
+The MIT license does not apply to third-party data, artwork or fonts.
+
+### Fonts
+
+Inter and Space Grotesk are self-hosted variable WOFF2 files licensed under the
+**SIL Open Font License, Version 1.1**:
+
+- [`static/fonts/OFL-Inter.txt`](static/fonts/OFL-Inter.txt)
+  — Copyright (c) 2016 The Inter Project Authors
+- [`static/fonts/OFL-SpaceGrotesk.txt`](static/fonts/OFL-SpaceGrotesk.txt)
+  — Copyright 2020 The Space Grotesk Project Authors
+
+Both files reproduce the official OFL 1.1 text from
+<https://openfontlicense.org/>. The license text ships alongside the font files
+in the built site under `/fonts/`.
+
+### Interface icons
+
+Some inline SVG icons are adapted from [Feather](https://feathericons.com/),
+Copyright (c) 2013–2023 Cole Bemis, under the MIT License. See
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the full notice.
+
+### Data and artwork
+
+Pixy Streams aggregates metadata, artwork and links from third-party services.
+It does not claim ownership of that material; posters, backdrops, crests, book
+covers and provider marks remain the property of their respective rights
+holders and are displayed for identification and discovery.
+
+- **TMDB** supplies film and TV metadata and artwork. *This product uses the
+  TMDB API but is not endorsed or certified by TMDB.*
+- **TVmaze** supplies TV data under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). TVmaze data in
+  `data/catalog/series.json` is normalized and truncated for display and remains
+  subject to that license; it is not covered by the MIT code license.
+- **AniList**, **Project Gutenberg**, **Open Library**, **LibriVox**, the
+  **Internet Archive**, **ESPN** and **TheSportsDB** are attributed in the site
+  footer and on the About page. Their terms and the rights status of individual
+  items continue to apply.
+
+See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the full attribution
+and provider notes. Provider terms can change; review them before commercial use
+or redistribution.
 
 ## Roadmap
 
-- **Done** - rebrand, streaming homepage, rails, genres, nav dropdowns
-- **Done** - build-time catalogue fetch, generated title pages, live posters
-- **Done** - client-side search over a build-time index, My List in `localStorage`
-- **Done** - trailer modal on title pages, scheduled catalogue refresh workflow
-- **Done** - TV catalogue, browse-all grids with sorting, post-build checks in CI
-- **Done** - playback model, rights registry, three verified public-domain films on `/watch/` with native MP4 playback and Continue Watching
-- **Done** - Phase 4 premium UX: search discovery and keyboard support, server-rendered navigation state, versioned My List/watch history, reduced-motion and accessibility polish
-- **Done** - Phase 6.1 sports desk: upcoming fixtures, league status, styled event pages, local times and a hard live-score/live-video boundary
-- **Done** - Phase 6.2 catalogue reliability: retries, cache preservation, partial sports recovery, schema validation and freshness indicators
-- **Done** - Phase 6.3 measured performance: self-hosted variable fonts, responsive cover art, intrinsic image dimensions, zero measured layout shift
-- **Done** - Phase 6.4 QA: 35 unit tests, config/secret scan, stricter site checks and a 14-assertion headless-browser smoke test in CI
-- **Done** - Phase 6.5 documentation and release report
-- **Done** - Phase 7 full search: shared matcher, keyboard-accessible "View all", `/search/` results page with shareable queries and genre discovery
-- **Done** - Phase 8 search type filters: query-aware counts, `&type=` URL state, filtered empty states and keyboard focus retention
-- **Done** - Phase 9 sports calendars: build-time `.ics` downloads for scheduled fixtures, session events for motorsport, and `robots.txt` with the sitemap URL
-- **Skipped by owner** - Phase 5 content-request backend (5.1-5.4); the proposed Cloudflare Workers + D1 decision remains in `docs/BACKEND_DECISION.md` and nothing was deployed
-- **Blocked** - live TMDB credentials for movie artwork, film trailers and episode guides
-- **Later** - more verified public-domain films, and Vimeo/self-hosted playback when authorized content needs it
+**Implemented**
 
-## Attribution
+- Static Hugo catalogue with generated film, TV, anime, book, sport and watch pages
+- Verified-rights playback registry, native player, resume prompts and Continue Watching
+- Project Gutenberg books, Open Library covers and a LibriVox audiobook player
+- ESPN fixtures, results, score states, per-event pages and calendar exports
+- Search with original titles, accent folding, highlighting, type filters, genre discovery and recent searches
+- "Pixy Cinema" design system, billboard, rails, mobile tab bar and reduced-motion support
+- CSP with Trusted Types, SRI, pinned CI actions, Dependabot, app manifest and generated icons
 
-Film data and artwork come from TMDB. This product uses the TMDB API but is not
-endorsed or certified by TMDB. Anime data from AniList, fixtures from ESPN, with
-TheSportsDB as a fallback.
+**Next**
 
-## Licence
+- Free-film expansion with a two-source rights check (Internet Archive license plus Wikidata copyright status)
+- Open movies, NASA videos, official live channels and sports highlights, subject to recorded rights
 
-Site code: MIT. Metadata and artwork belong to their respective sources and
-rights holders.
+**Skipped by owner**
+
+- Phase 5 content-request backend (5.1–5.4). The proposed Cloudflare Workers + D1 decision remains in `docs/BACKEND_DECISION.md` and nothing was deployed.
+
+**Blocked**
+
+- Live TMDB credentials for movie artwork, film trailers and episode guides.
+
+**Later**
+
+- More verified public-domain films, and Vimeo or self-hosted playback when authorized content requires it.
+
+See `docs/PHASE_STATUS.md` for the per-phase implementation and verification
+record, and `docs/MODERNIZATION_PLAN.md` for the current redesign and free-source
+plan.
+
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Deployment flow, secrets, previews, rollback and troubleshooting |
+| [`docs/PLAYBACK_MODEL.md`](docs/PLAYBACK_MODEL.md) | Playback states, registry schema and rights requirements |
+| [`docs/PHASE_STATUS.md`](docs/PHASE_STATUS.md) | Per-phase implementation and verification record |
+| [`docs/MODERNIZATION_PLAN.md`](docs/MODERNIZATION_PLAN.md) | Redesign, free sources, security and publishing plan |
+| [`docs/RELEASE_REPORT.md`](docs/RELEASE_REPORT.md) | Phase 6 release-readiness evidence and limitations |
+| [`docs/BACKEND_DECISION.md`](docs/BACKEND_DECISION.md) | Proposed content-request backend decision, not built |
+
+## Contributing
+
+- Keep the rights boundary: never add a playable source without recorded rights
+  evidence, a named reviewer and a matching provider/method record.
+- Never invent playback sources, permissions or rights evidence, and never
+  present a sports score as a live stream.
+- Preserve valid cached catalogue data when a provider or network request fails.
+- Run the unit tests, the configuration/secret scan and the site checks before
+  opening a pull request.
+- Do not commit credentials, `.env` files or generated `public/` output.
